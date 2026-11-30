@@ -2,6 +2,8 @@
 
 Completar una fila por prueba ejecutada.
 
+Resultados de la ejecución del 29-nov-2026: [Evidencias/2026-11-29/PRUEBAS-EP3-RESULTADOS.md](Evidencias/2026-11-29/PRUEBAS-EP3-RESULTADOS.md).
+
 ## Continuidad EP2
 
 | # | Entrada | Esperado | Obtenido | Evidencia |
