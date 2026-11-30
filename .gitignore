@@ -36,6 +36,9 @@ infra/ec2/ms-solicitudes.env
 # Excepción: láminas del deck EP2 (sí se versionan)
 !entregables/presentacion-ep2/img/capturas/
 !entregables/presentacion-ep2/img/capturas/**
+# Excepción: evidencias EP3 de Skarlett (29-nov-2026)
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-11-29/capturas/
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-11-29/capturas/**
 __pycache__/
 _draw_arquitectura.py
 
