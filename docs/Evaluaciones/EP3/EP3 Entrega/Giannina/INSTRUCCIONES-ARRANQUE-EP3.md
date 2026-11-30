@@ -9,7 +9,7 @@
 
 Estas instrucciones dicen en qué orden se levanta el sistema y qué variable usa cada borde. No incluyen contraseñas, tokens ni IDs de Entra. Esos valores viven en `.env` local o en el canal privado del equipo.
 
-Las Elastic IP, la IP privada de Kafka y la invoke URL todavía no están en el inventario de Ari. Donde el texto dice `<...>`, se copia el valor de [`../Ari/Inventario_AWS_EP3.md`](../Ari/Inventario_AWS_EP3.md) cuando Ari lo complete. No se inventa una IP.
+Las direcciones de cloud salen de [`../Ari/Inventario_AWS_EP3.md`](../Ari/Inventario_AWS_EP3.md), actualización del 28-nov-2026. Es la misma cuenta Learner Lab de la EP2. Si Ari cambia una EIP después de un reinicio del lab, se copia el valor nuevo de ese inventario. No se inventa una IP.
 
 ---
 
@@ -21,7 +21,7 @@ Las Elastic IP, la IP privada de Kafka y la invoke URL todavía no están en el 
 | RabbitMQ `categoria.creada` | Copia de la categoría, como en la EP2 | **EC2 C**, puerto **5672** |
 | Kafka, 3 tópicos | Seguimiento operativo nuevo | **EC2 D**, puerto **9092** |
 
-El Gateway es pass-through: no valida el JWT. El BFF sí lo valida. Una llamada a la invoke URL sin token debe responder **401**. Con token de Entra y rol correcto, **200**.
+El Gateway es pass-through: no valida el JWT. La ruta publicada es **`ANY /{proxy+}`**, integrada a `http://184.196.102.98:8080/{proxy}`. Con esa ruta quedan cubiertos `/v1` y `/v2`. El BFF, en la EC2 A puerto 8080, valida el token y el rol. Sin token debe responder **401**. Con token de Entra (`access_as_user`) y rol correcto, **200**. Rol insuficiente: **403**.
 
 ---
 
@@ -31,13 +31,13 @@ Copiar `env.example` de la raíz a `.env`. No commitear `.env`.
 
 | Variable | Local | Cloud |
 | --- | --- | --- |
-| `REACT_APP_API_BASE_URL` | `http://localhost:8080` | Invoke URL del HTTP API, sin `/` final |
+| `REACT_APP_API_BASE_URL` | `http://localhost:8080` | `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com` |
 | `MS_CATALOGO_URL` | `http://localhost:8082` | `http://127.0.0.1:8082` en la EC2 A (el BFF está en la misma máquina) |
-| `MS_SOLICITUDES_URL` | `http://localhost:8081` | `http://<privada B>:8081` desde la EC2 A |
-| `SOLICITUDES_DATASOURCE_URL` | `jdbc:postgresql://localhost:5433/mesatech_solicitudes` | Endpoint RDS Solicitudes, puerto 5432 |
-| `CATALOGO_DATASOURCE_URL` | `jdbc:postgresql://localhost:5433/mesatech_catalogo` | Endpoint RDS Catálogo, puerto 5432 |
-| `RABBITMQ_HOST` | `localhost` | **IP privada** de la EC2 C |
-| `KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092` | **IP privada** de la EC2 D, puerto 9092 |
+| `MS_SOLICITUDES_URL` | `http://localhost:8081` | `http://172.31.23.125:8081` desde la EC2 A |
+| `SOLICITUDES_DATASOURCE_URL` | `jdbc:postgresql://localhost:5433/mesatech_solicitudes` | `jdbc:postgresql://mesatech-ep2-solicitudes.cg33a3yt7ns0.us-east-1.rds.amazonaws.com:5432/mesatech_solicitudes` |
+| `CATALOGO_DATASOURCE_URL` | `jdbc:postgresql://localhost:5433/mesatech_catalogo` | `jdbc:postgresql://mesatech-ep2-catalogo.cg33a3yt7ns0.us-east-1.rds.amazonaws.com:5432/mesatech_catalogo` |
+| `RABBITMQ_HOST` | `localhost` | `172.31.18.133` |
+| `KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092` | `172.31.19.10:9092` |
 
 En cloud, Rabbit y Kafka se anuncian con la IP privada. La Elastic IP sirve para SSH y para la integración pública del Gateway hacia el BFF. No se usa como bootstrap de Kafka.
 
@@ -70,22 +70,30 @@ Grupos de consumo, ya cerrados:
 
 ## 4. Orden cloud
 
-Ari deja la cuenta antes que el resto. El detalle de EC2, RDS, security groups y EIP está en su inventario.
+Ari dejó la cuenta el 28-nov-2026. El detalle de EC2, RDS, security groups y EIP está en su inventario. Estos son los valores que usa el diagrama.
 
-1. Ari: Elastic IP en A, B, C y D. RDS Catálogo y RDS Solicitudes, sin acceso público. Rabbit en C. Kafka en D, con la UI en el puerto **8088** (no 8080). Tópicos con 3 particiones.
-2. Ari entrega a Giannina: API ID, invoke URL y las cuatro EIP.
-3. Giannina confirma las rutas del HTTP API hacia el BFF (`/public/*`, `/api/*`, `/v1/*`, `/v2/*` o `/{proxy+}`) y el CORS de `http://localhost:3000`.
-4. Nicolás despliega Catálogo y el BFF en la EC2 A. Guía base: `infra/ec2/README.md` y `infra/ec2/start-ms-catalogo.sh`.
-5. Skarlett despliega Solicitudes en la EC2 B.
-6. Frontend: `REACT_APP_API_BASE_URL` = invoke URL. React no apunta a una IP de EC2.
+| Rol | EIP | IP privada |
+| --- | --- | --- |
+| EC2 A · Catálogo + BFF | `184.196.102.98` | `172.31.17.69` |
+| EC2 B · Solicitudes | `3.221.105.184` | `172.31.23.125` |
+| EC2 C · RabbitMQ | `32.199.222.166` | `172.31.18.133` |
+| EC2 D · Kafka | `52.207.167.121` | `172.31.19.10` |
 
-Comprobación del borde, cuando exista la invoke URL:
+1. Ari: Elastic IP en A, B, C y D. RDS Catálogo y RDS Solicitudes, sin acceso público. Rabbit en C. Kafka en D, con la UI en el puerto **8088** (no 8080). Tópicos con 3 particiones. Bootstrap desde A y B: `172.31.19.10:9092`.
+2. API Gateway ya creado: nombre `mesatech-ep3-api`, API ID `v2khybjs2j`, etapa `$default`. Invoke URL: `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`.
+3. Ruta: **`ANY /{proxy+}`**. La integración es HTTP `ANY` hacia `http://184.196.102.98:8080/{proxy}`. No hace falta una ruta distinta por cada path de `/v1` y `/v2`: el `proxy+` las reenvía al BFF. El Gateway no lleva JWT Authorizer.
+4. CORS del Gateway, como lo dejó Ari: origen `http://localhost:5173`. El frontend de este proyecto es Create React App y corre en **`http://localhost:3000`**. Ari tiene que cambiar el origen permitido a `http://localhost:3000`. Si queda en 5173, el navegador bloquea la llamada aunque la ruta esté bien. Métodos ya permitidos: GET, POST, PUT, PATCH, DELETE, OPTIONS. Headers: `authorization`, `content-type`.
+5. Nicolás despliega Catálogo y el BFF en la EC2 A. Guía base: `infra/ec2/README.md` y `infra/ec2/start-ms-catalogo.sh`.
+6. Skarlett despliega Solicitudes en la EC2 B. Esa parte ya tiene pruebas del 29-nov en `../Skarlett/Evidencias/2026-11-29/`.
+7. Frontend en cloud: `REACT_APP_API_BASE_URL` = invoke URL, sin barra final. React no apunta a una IP de EC2. En local se deja `http://localhost:8080`.
+
+Comprobación del borde:
 
 ```text
-curl -i <invoke URL>/v1/solicitudes
+curl -i https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes
 ```
 
-Sin header `Authorization` la respuesta esperada es **401**. Con un access token de Entra del scope `access_as_user` y un rol permitido, **200**. Esas dos capturas son `Evidencias/NIN-EP3-02` y `NIN-EP3-03`.
+Sin header `Authorization`, la respuesta esperada es **401** cuando el BFF escucha en la EC2 A, puerto 8080. Con un access token de Entra del scope `access_as_user` y un rol permitido, **200**. Esas dos capturas son `Evidencias/NIN-EP3-02` y `NIN-EP3-03`. El 29-nov la misma URL respondió **503**, porque el BFF no estaba levantado. Un 401 obtenido directo en `127.0.0.1:8081` de la EC2 B no reemplaza esas capturas: tienen que salir por la invoke URL.
 
 ---
 
