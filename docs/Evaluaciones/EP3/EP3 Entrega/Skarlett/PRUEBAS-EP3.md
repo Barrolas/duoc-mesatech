@@ -4,36 +4,61 @@ Completar una fila por prueba ejecutada.
 
 Resultados de la ejecución del 29-nov-2026: [Evidencias/2026-11-29/PRUEBAS-EP3-RESULTADOS.md](Evidencias/2026-11-29/PRUEBAS-EP3-RESULTADOS.md).
 
+Informe: [INFORME-EP3.md](INFORME-EP3.md).
+
 ## Continuidad EP2
 
 | # | Entrada | Esperado | Obtenido | Evidencia |
 | --- | --- | --- | --- | --- |
-| C1 | POST categoría vía app | Copia en RDS Solicitudes (Rabbit) | | SKA3-01 |
-| C2 | Crear solicitud con categoría | HTTP 2xx | | SKA3-02 |
-| C3 | v1 vs v2 | Respuesta según versión | | SKA3-03 |
-| C4 | Sin token en Gateway | 401 | | SKA3-04 |
+| C1 | POST categoría vía app | Copia en RDS Solicitudes (Rabbit) | Pendiente. El 29-nov y el 1-dic-2026 el laboratorio no permitió el login: el Invoke URL responde 503. | SKA3-01 |
+| C2 | Crear solicitud con categoría | HTTP 2xx | Pendiente. Misma causa que C1. | SKA3-02 |
+| C3 | v1 vs v2 | Respuesta según versión | Parcial. En la EC2 B, sin token, `/v1/solicitudes` y `/v2/solicitudes/mias` responden 401. Falta la misma llamada con token por el Gateway. | SKA3-03 |
+| C4 | Sin token en Gateway | 401 | El 29-nov y el 1-dic-2026 `GET https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` responde **503** `{"message":"Service Unavailable"}`. En B, `curl http://127.0.0.1:8081/v1/solicitudes` responde **401**. | SKA3-04 |
+| C-Rabbit | Consumidor Rabbit EP2 tras el deploy Kafka | Conexión AMQP | OK. `amqp://solicitudes_consumidor@172.31.18.133:5672/mesatech` y `ESTAB` hacia `172.31.18.133:5672` a las 23:32:50. | `capturas/02-b-ss-rabbit-curl-401.png` |
 
 ## Tres flujos Kafka
 
-| Tópico | Evento | Key | Partición | RDS | Log |
+Ejecutados el 29-nov-2026 en la EC2 B, con eventos publicados en el broker de la EC2 D. El alta desde React queda en C2.
+
+| Tópico | Evento | Key | Partición | RDS / decisión | Log |
 | --- | --- | --- | --- | --- | --- |
-| solicitud.creada | | | | | SKA3-10 |
-| solicitud.estado | | | | | SKA3-11 |
-| catalogo.prioridad | (evidencia Nico) | | | | SKA3-12 |
+| solicitud.creada | `1523699b-6c1a-4790-a88a-5d0ae1a1f302` · solicitud 910001 · nivel 5 | `910001` | 0 offset 0 | `CONSUMIDO_GUARDADO_PREFERENTE` | SKA3-10 |
+| solicitud.creada | `ec679d1f-5f61-4f06-9040-164fa940025b` · solicitud 930001 | `930001` | 2 offset 0 | `CONSUMIDO_GUARDADO_NORMAL` | SKA3-10 · lote de lag |
+| solicitud.estado | `b4f25f63-dcb5-4bf0-a9ec-4edd85901c06` · CREADA→ASIGNADA | `910001` | 0 offset 0 | `CONSUMIDO_GUARDADO_CONTINUA_EN_SEGUIMIENTO` | SKA3-11 |
+| solicitud.estado | `e6f7863a-4452-47b4-95a9-baca9e9ce852` · EN_PROCESO→RESUELTA | `910003` | 1 offset 1 | `CONSUMIDO_GUARDADO_SALIO_DE_ATENCION` | SKA3-21 |
+| catalogo.prioridad | Evidencia de Nico. Este servicio no consume ese tópico. | | | | SKA3-12 |
 
 ## Validación DTO (por tópico)
 
 | Tópico | Inválido (motivo) | Válido misma key | Evidencia |
 | --- | --- | --- | --- |
-| | | | SKA3-20.. |
+| solicitud.creada | key `910002`, `prioridadNivel: debe estar entre 1 y 5` → DLQ | key `910002`, nivel 5, `CONSUMIDO_GUARDADO_PREFERENTE` p1 off 1 | SKA3-20 · `dlq-mesatech.dlq.eventos.txt` |
+| solicitud.estado | key `910003`, `estadoNuevo: debe pertenecer a EstadoSolicitud` (`FINALIZADA`) → DLQ | key `910003`, EN_PROCESO→RESUELTA, `CONSUMIDO_GUARDADO_SALIO_DE_ATENCION` p1 off 1 | SKA3-21 |
+| catalogo.prioridad | Nico | Nico | SKA3-22 |
+
+Idempotencia: el mismo `eventId` de creada y de estado se volvió a publicar y quedó `IGNORADO_DUPLICADO_IDEMPOTENTE` (offsets 1).
 
 ## Concurrencia
 
+Lote de 90 eventos en `mesatech.solicitud.creada`. `mesatech.solicitud.estado` se mantuvo en lag 0. El tiempo es desde la asignación de particiones hasta lag 0. El arranque de Spring (~13 s) no entra en esa cifra.
+
 | Run | concurrency | Volumen lote | Tiempo recuperación | Evidencia |
 | --- | --- | --- | --- | --- |
-| 1 | 1 | | | SKA3-30 |
-| 2 | 3 | | | SKA3-31 |
+| 1 | 1 | 90 (keys 931001–931090). Lag p0=30, p1=34, p2=26. Un listener con las 3 particiones de creada. | ~4 s (23:31:58 → 23:32:02) | SKA3-30 · `lag-conc1-while-stopped.txt`, `lag-conc1-recovery.txt` |
+| 2 | 3 | 90 (keys 930001–930090). Lag p0=26, p1=37, p2=27. Un listener por partición. | ~3 s (23:29:37 → 23:29:40) | SKA3-31 · `lag-conc3-while-stopped.txt`, `lag-conc3-recovery.txt` |
 
 ## Lag
 
-Ver [`PROCEDIMIENTO-CONSUMER-LAG.md`](PROCEDIMIENTO-CONSUMER-LAG.md). Evidencias SKA3-40..42.
+Ver [`PROCEDIMIENTO-CONSUMER-LAG.md`](PROCEDIMIENTO-CONSUMER-LAG.md).
+
+| Momento | Evidencia |
+| --- | --- |
+| Antes / durante, concurrencia 3 | `lag-conc3-while-stopped.txt` |
+| Después, concurrencia 3 | `lag-conc3-recovery.txt` |
+| Antes / durante, concurrencia 1 | `lag-conc1-while-stopped.txt` |
+| Después, concurrencia 1 | `lag-conc1-recovery.txt` |
+| Cierre con concurrencia 3 y lag 0 | `lag-final-conc3.txt` |
+
+## Búsqueda por eventId
+
+En `Evidencias/2026-11-29/operacion.jsonl`, `eventId` `1523699b-6c1a-4790-a88a-5d0ae1a1f302` aparece dos veces en `mesatech.solicitud.creada`, partición 0: offset 0 `CONSUMIDO_GUARDADO_PREFERENTE` y offset 1 `IGNORADO_DUPLICADO_IDEMPOTENTE`. SKA3-50.
