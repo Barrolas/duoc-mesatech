@@ -12,4 +12,4 @@
 
 **Gateway (consola 1-dic-2026):** API ID `v2khybjs2j`. Invoke URL `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`. Ruta `ANY /{proxy+}` sin autorizador, integrada a `http://184.196.102.98:8080/{proxy}`. CORS en `http://localhost:3000`. El JWT lo valida el BFF. Capturas en [`Evidencias/`](Evidencias/CHECKLIST-GIANNINA.md).
 
-**Pendiente de capturas:** 401 y 200 por la invoke URL, cuando el BFF escuche en la EC2 A puerto 8080. Hoy esa URL responde 503.
+**Pruebas por la invoke URL (1-dic-2026):** sin token, `/v1/solicitudes` respondió 401. Con Bearer, respondió 200. Capturas `Evidencias/NIN-EP3-02-401-sin-token.jpg` y `Evidencias/NIN-EP3-03-200-con-token.jpg`.
