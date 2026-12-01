@@ -12,8 +12,8 @@ Informe: [INFORME-EP3.md](INFORME-EP3.md).
 | --- | --- | --- | --- | --- |
 | C1 | POST categoría vía app | Copia en RDS Solicitudes (Rabbit) | Pendiente. El 29-nov y el 1-dic-2026 el laboratorio no permitió el login: el Invoke URL responde 503. | SKA3-01 |
 | C2 | Crear solicitud con categoría | HTTP 2xx | Pendiente. Misma causa que C1. | SKA3-02 |
-| C3 | v1 vs v2 | Respuesta según versión | Parcial. En la EC2 B, sin token, `/v1/solicitudes` y `/v2/solicitudes/mias` responden 401. Falta la misma llamada con token por el Gateway. | SKA3-03 |
-| C4 | Sin token en Gateway | 401 | El 29-nov y el 1-dic-2026 `GET https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` responde **503** `{"message":"Service Unavailable"}`. En B, `curl http://127.0.0.1:8081/v1/solicitudes` responde **401**. | SKA3-04 |
+| C3 | v1 vs v2 | Respuesta según versión | Parcial. El 1-dic-2026, sin token, el Gateway responde 401 en `/v1/solicitudes` y en `/v2/solicitudes/mias`. Falta la misma llamada con token. | SKA3-03 |
+| C4 | Sin token en Gateway | 401 | Hecho el 1-dic-2026, con el BFF escuchando en A:8080. `GET https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` y `/v2/solicitudes/mias` responden **401**. | SKA3-04 |
 | C-Rabbit | Consumidor Rabbit EP2 tras el deploy Kafka | Conexión AMQP | OK. `amqp://solicitudes_consumidor@172.31.18.133:5672/mesatech` y `ESTAB` hacia `172.31.18.133:5672` a las 23:32:50. | `capturas/02-b-ss-rabbit-curl-401.png` |
 
 ## Tres flujos Kafka
@@ -26,6 +26,8 @@ Ejecutados el 29-nov-2026 en la EC2 B, con eventos publicados en el broker de la
 | solicitud.creada | `ec679d1f-5f61-4f06-9040-164fa940025b` · solicitud 930001 | `930001` | 2 offset 0 | `CONSUMIDO_GUARDADO_NORMAL` | SKA3-10 · lote de lag |
 | solicitud.estado | `b4f25f63-dcb5-4bf0-a9ec-4edd85901c06` · CREADA→ASIGNADA | `910001` | 0 offset 0 | `CONSUMIDO_GUARDADO_CONTINUA_EN_SEGUIMIENTO` | SKA3-11 |
 | solicitud.estado | `e6f7863a-4452-47b4-95a9-baca9e9ce852` · EN_PROCESO→RESUELTA | `910003` | 1 offset 1 | `CONSUMIDO_GUARDADO_SALIO_DE_ATENCION` | SKA3-21 |
+| solicitud.estado | `6d052163-e5ea-4cef-a9c1-c9d6feb007f4` · ASIGNADA→EN_PROCESO · solicitud 940010 | `solicitud-940010` | 2 offset 0 | `CONSUMIDO_GUARDADO_CONTINUA_EN_SEGUIMIENTO` · RDS `en_atencion=t` | 1-dic-2026 |
+| solicitud.estado | `67c25718-c88a-4d32-9f8d-dbedb4080eb8` · EN_PROCESO→RESUELTA · misma solicitud | `solicitud-940010` | 2 offset 1 | `CONSUMIDO_GUARDADO_SALIO_DE_ATENCION` · RDS `en_atencion=f` | 1-dic-2026 |
 | catalogo.prioridad | Evidencia de Nico. Este servicio no consume ese tópico. | | | | SKA3-12 |
 
 ## Validación DTO (por tópico)

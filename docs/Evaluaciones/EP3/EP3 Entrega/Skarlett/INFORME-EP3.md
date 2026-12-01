@@ -41,9 +41,9 @@ Entrada, esperado, obtenido y archivo están en [PRUEBAS-EP3.md](PRUEBAS-EP3.md)
 
 **Kafka y lag, hechos.** El inválido de creada (`prioridadNivel` 9, key `910002`) fue a la DLQ y el válido siguiente, con la misma key, se guardó en la partición 1, offset 1. El inválido de estado (`FINALIZADA`, key `910003`) siguió el mismo camino. Con el consumidor detenido se publicaron 90 eventos solo en `mesatech.solicitud.creada`; `mesatech.solicitud.estado` quedó en lag 0. Concurrencia 3: un listener por partición, lag 26+37+27, recuperación ~3 s (~30 eventos/s). Concurrencia 1: un listener con las tres particiones, lag 30+34+26, recuperación ~4 s (~22 eventos/s). La diferencia visible es la asignación, no el reloj: con 90 mensajes ambos lotes se vacían en pocos segundos. Si una partición se quedara atrás, el operador mira ese listener y las keys de esa partición.
 
-**Afinidad de key.** `910001` en `mesatech.solicitud.creada` ocupa la partición 0 en el offset 0 y, al reenviar el mismo evento, el offset 1. La misma key en `mesatech.solicitud.estado` también cae en la partición 0, offsets 0 y 1. El orden dentro de la partición se conserva.
+**Afinidad de key.** `910001` en `mesatech.solicitud.creada` ocupa la partición 0 en el offset 0 y, al reenviar el mismo evento, el offset 1. El 1-dic-2026 la solicitud `940010`, key `solicitud-940010`, tuvo dos cambios seguidos en `mesatech.solicitud.estado`, partición 2: offset 0 `ASIGNADA→EN_PROCESO` (`en_atencion=true`) y offset 1 `EN_PROCESO→RESUELTA` (`en_atencion=false`). Las filas están en `historial_estado_solicitud`.
 
-**Continuidad EP2, a medias.** Después de cada reinicio, B siguió conectado a Rabbit (`solicitudes_consumidor` en `172.31.18.133:5672`). Sin token, el 8081 responde 401 en `/v1/solicitudes` y en `/v2/solicitudes/mias`. Crear la categoría desde React, ver la copia en `categorias_locales` y crear la solicitud por la app quedan pendientes: el Gateway `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` responde 503 porque el BFF de la EC2 A no está arriba. El 1-dic-2026 se volvió a consultar y la respuesta fue la misma.
+**Continuidad EP2, a medias.** El 1-dic-2026 B sigue conectado a Rabbit (`solicitudes_consumidor` en `172.31.18.133:5672`). El BFF volvió a escuchar en A:8080 y el Gateway responde **401** sin token en `/v1/solicitudes` y en `/v2/solicitudes/mias`. El catálogo escucha en A:8082 y también responde 401 sin token. Crear la categoría desde React y crear la solicitud por la app siguen pendientes: hace falta un usuario logueado en Entra.
 
 Los eventos del 29-nov se publicaron en el broker de D para probar el consumidor, la DLQ y el lag. El productor de `ms-solicitudes` (POST y PATCH) está en el código de `dev`. La captura del evento nacido de esa operación HTTP queda junto con C2, cuando el laboratorio y el token estén disponibles.
 
@@ -63,14 +63,16 @@ WHERE event_id = '1523699b-6c1a-4790-a88a-5d0ae1a1f302';
 
 SELECT event_id, solicitud_id, estado_anterior, estado_nuevo, en_atencion, particion, offset_kafka
 FROM historial_estado_solicitud
-WHERE solicitud_id IN (910001, 910003)
+WHERE solicitud_id IN (910001, 910003, 940010)
 ORDER BY solicitud_id, offset_kafka;
 ```
 
-## 5. Al encender el lab
+El 1-dic-2026, con el lab encendido, la consulta de `940010` devolvió dos filas: partición 2, offsets 0 y 1, `en_atencion` verdadero y después falso.
 
-1. Confirmar que las EIP de la sección 1 siguen asociadas.
-2. Repetir el `GET` del Gateway sin token. El 401 de esa URL sale cuando el BFF escuche en A:8080.
-3. Desde React, crear una categoría y comprobar la fila en `categorias_locales`.
+## 5. Lo que sigue, con el lab encendido
+
+1. Las EIP de la sección 1 siguen asociadas. Kafka, Rabbit, `ms-solicitudes`, el BFF (A:8080) y el catálogo (A:8082) quedaron escuchando.
+2. El Gateway sin token ya responde 401 en v1 y en v2.
+3. Desde React, con un usuario de Entra, crear una categoría y comprobar la fila en `categorias_locales`.
 4. Crear una solicitud con esa categoría y guardar el envío confirmado del productor más la fila de `seguimiento_solicitud`.
-5. Dos cambios de estado distintos de la misma solicitud, misma key. Deben quedar en la misma partición, con offsets crecientes. En el log del 29-nov cada solicitud tiene un solo cambio de estado.
+5. Los dos cambios de estado de la misma solicitud quedaron hechos: key `solicitud-940010`, partición 2, offsets 0 y 1.
