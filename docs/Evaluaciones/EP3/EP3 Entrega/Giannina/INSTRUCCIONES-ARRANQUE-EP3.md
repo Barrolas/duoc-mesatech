@@ -82,7 +82,7 @@ Ari dejó la cuenta el 28-nov-2026. El detalle de EC2, RDS, security groups y EI
 1. Ari: Elastic IP en A, B, C y D. RDS Catálogo y RDS Solicitudes, sin acceso público. Rabbit en C. Kafka en D, con la UI en el puerto **8088** (no 8080). Tópicos con 3 particiones. Bootstrap desde A y B: `172.31.19.10:9092`.
 2. API Gateway ya creado: nombre `mesatech-ep3-api`, API ID `v2khybjs2j`, etapa `$default`. Invoke URL: `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`.
 3. Ruta: **`ANY /{proxy+}`**. La integración es HTTP `ANY` hacia `http://184.196.102.98:8080/{proxy}`. No hace falta una ruta distinta por cada path de `/v1` y `/v2`: el `proxy+` las reenvía al BFF. El Gateway no lleva JWT Authorizer.
-4. CORS del Gateway, como lo dejó Ari: origen `http://localhost:5173`. El frontend de este proyecto es Create React App y corre en **`http://localhost:3000`**. Ari tiene que cambiar el origen permitido a `http://localhost:3000`. Si queda en 5173, el navegador bloquea la llamada aunque la ruta esté bien. Métodos ya permitidos: GET, POST, PUT, PATCH, DELETE, OPTIONS. Headers: `authorization`, `content-type`.
+4. CORS del Gateway, confirmado en consola el 1-dic-2026: origen `http://localhost:3000`, que es donde corre el frontend. Métodos: GET, POST, PUT, PATCH, DELETE, OPTIONS. Headers: `authorization`, `content-type`. Captura: `Evidencias/NIN-EP3-01-cors.jpg`.
 5. Nicolás despliega Catálogo y el BFF en la EC2 A. Guía base: `infra/ec2/README.md` y `infra/ec2/start-ms-catalogo.sh`.
 6. Skarlett despliega Solicitudes en la EC2 B. Esa parte ya tiene pruebas del 29-nov en `../Skarlett/Evidencias/2026-11-29/`.
 7. Frontend en cloud: `REACT_APP_API_BASE_URL` = invoke URL, sin barra final. React no apunta a una IP de EC2. En local se deja `http://localhost:8080`.

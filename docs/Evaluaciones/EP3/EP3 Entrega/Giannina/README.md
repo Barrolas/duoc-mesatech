@@ -10,8 +10,6 @@
 **Evidencias:** [`Evidencias/CHECKLIST-GIANNINA.md`](Evidencias/CHECKLIST-GIANNINA.md)  
 **Acuerdos arquitectura:** [`../ARQUITECTURA-ACUERDOS.md`](../ARQUITECTURA-ACUERDOS.md)
 
-**Gateway:** API ID `v2khybjs2j`. Invoke URL `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`. Ruta `ANY /{proxy+}`. El JWT lo valida el BFF.
-
-**Pendiente con Ari:** cambiar el CORS del Gateway de `http://localhost:5173` a `http://localhost:3000`.
+**Gateway (consola 1-dic-2026):** API ID `v2khybjs2j`. Invoke URL `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`. Ruta `ANY /{proxy+}` sin autorizador, integrada a `http://184.196.102.98:8080/{proxy}`. CORS en `http://localhost:3000`. El JWT lo valida el BFF. Capturas en [`Evidencias/`](Evidencias/CHECKLIST-GIANNINA.md).
 
 **Pendiente de capturas:** 401 y 200 por la invoke URL, cuando el BFF escuche en la EC2 A puerto 8080. Hoy esa URL responde 503.
