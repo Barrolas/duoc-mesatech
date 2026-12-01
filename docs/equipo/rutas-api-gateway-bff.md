@@ -1,5 +1,11 @@
 # Rutas HTTP — React → API Gateway → BFF
 
+**EP3 (30-nov-2026).** El HTTP API publicado es `mesatech-ep3-api` (`v2khybjs2j`). La ruta es una sola: `ANY /{proxy+}`, integrada a `http://184.196.102.98:8080/{proxy}`. Cubre `/v1` y `/v2`. El Gateway no valida el JWT: lo revalida el BFF. El párrafo de más abajo que pide un JWT Authorizer en el Gateway es el criterio de la EP2 y no se usa en esta evaluación.
+
+El front en desarrollo corre en `http://localhost:3000`. El 1-dic-2026 el CORS del Gateway quedó en ese origen, con headers `authorization` y `content-type`. La captura está en `docs/Evaluaciones/EP3/EP3 Entrega/Giannina/Evidencias/NIN-EP3-01-cors.jpg`.
+
+Invoke URL, sin barra final: `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`.
+
 Referencia para **Ninna** (HTTP API en AWS) y **Skarlet** (Axios). El front **no** arma URLs a microservicios: solo `${REACT_APP_API_BASE_URL}` + path (ver `frontend/src/authConfig.js` y `frontend/src/api/http.js`).
 
 En **local**, `REACT_APP_API_BASE_URL=http://localhost:8080` (BFF directo).  

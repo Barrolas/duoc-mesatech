@@ -89,7 +89,7 @@ Credenciales (admin de la UI y usuarios de aplicación) solo por canal privado, 
 | Integración BFF | HTTP `ANY` `http://184.196.102.98:8080/{proxy}` |
 | Ruta | `ANY /{proxy+}` |
 | Etapa | `$default` (implementación automática) |
-| CORS | Origin `http://localhost:5173`; métodos GET, POST, PUT, PATCH, DELETE, OPTIONS; headers `authorization`, `content-type` |
+| CORS | Origin `http://localhost:3000` desde el 1-dic-2026 (antes `http://localhost:5173`); métodos GET, POST, PUT, PATCH, DELETE, OPTIONS; headers `authorization`, `content-type`. Captura: `../Giannina/Evidencias/NIN-EP3-01-cors.jpg` |
 
 Responde **503** hasta que el BFF esté levantado en A:8080. Las rutas v1/v2 las ajusta Giannina.
 

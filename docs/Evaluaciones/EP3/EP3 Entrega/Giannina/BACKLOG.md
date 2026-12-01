@@ -11,7 +11,9 @@
 
 ---
 
-## G1 — API Gateway (cuenta nueva)
+## G1 — API Gateway
+
+Estado 1-dic-2026: consola del Gateway guardada en `Evidencias/`. Ruta `ANY /{proxy+}` sin autorizador. CORS en `http://localhost:3000`. Capturas 401 y 200 esperan al BFF en A:8080.
 
 | Subpaso | Acción |
 | --- | --- |
@@ -38,6 +40,8 @@
 ---
 
 ## G3 — Diagrama despliegue EP3
+
+Estado 30-nov-2026: EIP, IP privadas, endpoints RDS, API ID e invoke URL anotados en el HTML y en el PNG. Fuente: inventario de Ari del 28-nov.
 
 1. Partir de diagrama EP2.
 2. Añadir EC2 D Kafka, **EIP**, flechas Kafka A/B→D, mantener Rabbit.

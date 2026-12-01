@@ -119,7 +119,7 @@
       <h1>MESATECH CLOUD · Despliegue EP3</h1>
       <div class="sub">DSY1107 · Cloud Native · us-east-1 · Learner Lab · 4 EC2 + 2 RDS · RabbitMQ se mantiene · Kafka es el borde nuevo</div>
     </div>
-    <div class="right">Alternativa 1 · cuenta nueva<br/>EIP pendiente · sin secretos</div>
+    <div class="right">Alternativa 1 · misma cuenta que la EP2<br/>Inventario Ari 28-nov · sin secretos</div>
   </header>
 
   <div class="layers" id="layers">
@@ -185,9 +185,9 @@
         <div class="leg-sec notes-sec">
           <h3>Notas</h3>
           <ul>
-            <li>BFF en EC2 A. Sin token, el BFF responde 401.</li>
-            <li>EIP y API ID: inventario de Ari, todavía vacío.</li>
-            <li>Cuenta nueva. Las IP de la EP2 no se copian.</li>
+            <li>Ruta ANY /{proxy+}. Cubre /v1 y /v2. El JWT lo valida el BFF.</li>
+            <li>API v2khybjs2j. CORS permitido: localhost:3000.</li>
+            <li>Misma cuenta Learner Lab que la EP2. Kafka es la EC2 nueva.</li>
           </ul>
         </div>
       </section>
@@ -201,8 +201,8 @@
             <div class="hd t">API Gateway</div>
             <div class="bd">
               <p>HTTP API · pass-through</p>
-              <p>/public · /api · /v1 · /v2</p>
-              <p class="em">Invoke URL pendiente</p>
+              <p>ANY /{proxy+} · v1 y v2</p>
+              <p class="em">JWT lo valida el BFF</p>
             </div>
           </div>
           <div class="node" id="n-bff">
@@ -260,7 +260,7 @@
             <div class="hd a">EC2 D · Kafka</div>
             <div class="bd">
               <p>3 tópicos · 3 particiones · RF 1</p>
-              <p class="em">bootstrap privada :9092 · UI :8088</p>
+              <p class="em">172.31.19.10:9092 · UI :8088</p>
               <div class="topics">
                 <div class="box"><strong>solicitud.creada</strong><span>key solicitud-{id} · nivel ≥ 4 preferente</span></div>
                 <div class="box"><strong>solicitud.estado</strong><span>key solicitud-{id} · RESUELTA/CERRADA sale</span></div>
@@ -296,15 +296,16 @@
         <p>React → solo Gateway</p>
         <p>MS no expuestos a Internet</p>
         <hr/>
-        <p class="em">EIP pendiente de número</p>
-        <p class="em">Kafka y Rabbit: IP privada</p>
+        <p class="em">EIP A–D en la tabla</p>
+        <p class="em">Kafka 172.31.19.10:9092</p>
+        <p class="em">Rabbit 172.31.18.133:5672</p>
         <p class="em">Sin contraseñas ni secretos</p>
       </div>
     </div>
   </div>
 
   <section class="inv" id="inv">
-    <h2>Inventario EP3 (IDs pendientes de Ari · sin IP ni secretos)</h2>
+    <h2>Inventario EP3 · Ari 28-nov-2026 · sin contraseñas</h2>
     <table>
       <thead>
         <tr>
@@ -320,58 +321,58 @@
         <tr>
           <td class="n">EC2 A</td>
           <td class="n">Catálogo + BFF</td>
-          <td>pendiente</td>
-          <td>privada A</td>
+          <td>184.196.102.98</td>
+          <td>172.31.17.69</td>
           <td>8082 · 8080</td>
-          <td>auditoria_prioridad · grupo mesatech-catalogo-kafka</td>
+          <td>BFF valida el JWT · grupo mesatech-catalogo-kafka</td>
         </tr>
         <tr>
           <td class="n">EC2 B</td>
           <td class="n">Solicitudes</td>
-          <td>pendiente</td>
-          <td>privada B</td>
+          <td>3.221.105.184</td>
+          <td>172.31.23.125</td>
           <td>8081</td>
           <td>seguimiento_solicitud · historial_estado_solicitud</td>
         </tr>
         <tr>
           <td class="n">EC2 C</td>
           <td class="n">RabbitMQ</td>
-          <td>pendiente</td>
-          <td>privada C</td>
+          <td>32.199.222.166</td>
+          <td>172.31.18.133</td>
           <td>5672</td>
           <td>catalogo.exchange · categoria.creada · cola durable</td>
         </tr>
         <tr>
           <td class="n">EC2 D</td>
           <td class="n">Kafka</td>
-          <td>pendiente</td>
-          <td>privada D</td>
+          <td>52.207.167.121</td>
+          <td>172.31.19.10</td>
           <td>9092</td>
-          <td>3 tópicos × 3 particiones · UI 8088</td>
+          <td>bootstrap privada · 3 tópicos × 3 particiones · UI 8088</td>
         </tr>
         <tr>
           <td class="n">RDS Cat</td>
           <td class="n">mesatech_catalogo</td>
-          <td>endpoint pendiente</td>
+          <td>sin EIP</td>
           <td>privado</td>
           <td>5432</td>
-          <td>dueño Nicolás · solo SG de EC2 A</td>
+          <td>mesatech-ep2-catalogo.cg33a3yt7ns0.us-east-1.rds.amazonaws.com · solo SG A</td>
         </tr>
         <tr>
           <td class="n">RDS Sol</td>
           <td class="n">mesatech_solicitudes</td>
-          <td>endpoint pendiente</td>
+          <td>sin EIP</td>
           <td>privado</td>
           <td>5432</td>
-          <td>dueña Skarlett · solo SG de EC2 B</td>
+          <td>mesatech-ep2-solicitudes.cg33a3yt7ns0.us-east-1.rds.amazonaws.com · solo SG B</td>
         </tr>
         <tr>
           <td class="n">Gateway</td>
-          <td class="n">HTTP API</td>
-          <td>invoke URL pendiente</td>
+          <td class="n">mesatech-ep3-api</td>
+          <td>v2khybjs2j</td>
           <td>pública</td>
           <td>443</td>
-          <td>pass-through · el JWT se valida en el BFF</td>
+          <td>https://v2khybjs2j.execute-api.us-east-1.amazonaws.com · ANY /{proxy+} · JWT en el BFF</td>
         </tr>
       </tbody>
     </table>
@@ -379,7 +380,7 @@
 
   <footer class="foot">
     <span>Equipo: Ari Araya · Nicolás Barra · Giannina Guerrero · Skarlett Tropan</span>
-    <span>Documento de despliegue EP3 · Alternativa 1 · coincidente con ARQUITECTURA-ACUERDOS</span>
+    <span>EP3 · Alternativa 1 · ARQUITECTURA-ACUERDOS</span>
   </footer>
 </div>
 
