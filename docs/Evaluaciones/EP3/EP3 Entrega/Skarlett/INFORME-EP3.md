@@ -43,9 +43,9 @@ Entrada, esperado, obtenido y archivo están en [PRUEBAS-EP3.md](PRUEBAS-EP3.md)
 
 **Afinidad de key.** `910001` en `mesatech.solicitud.creada` ocupa la partición 0 en el offset 0 y, al reenviar el mismo evento, el offset 1. El 1-dic-2026 la solicitud `940010`, key `solicitud-940010`, tuvo dos cambios seguidos en `mesatech.solicitud.estado`, partición 2: offset 0 `ASIGNADA→EN_PROCESO` (`en_atencion=true`) y offset 1 `EN_PROCESO→RESUELTA` (`en_atencion=false`). Las filas están en `historial_estado_solicitud`.
 
-**Continuidad EP2, a medias.** El 1-dic-2026 B sigue conectado a Rabbit (`solicitudes_consumidor` en `172.31.18.133:5672`). El BFF volvió a escuchar en A:8080 y el Gateway responde **401** sin token en `/v1/solicitudes` y en `/v2/solicitudes/mias`. El catálogo escucha en A:8082 y también responde 401 sin token. Crear la categoría desde React y crear la solicitud por la app siguen pendientes: hace falta un usuario logueado en Entra.
+**Continuidad EP2.** El 1-dic-2026 B sigue conectado a Rabbit (`solicitudes_consumidor` en `172.31.18.133:5672`). El BFF volvió a escuchar en A:8080 y el Gateway responde **401** sin token en `/v1/solicitudes` y en `/v2/solicitudes/mias`. El catálogo escucha en A:8082 y también responde 401 sin token. El 2-dic-2026, con la sesión de administrador en React, se creó la categoría `EP3-captura-SKA3` y la solicitud folio 0003 (`Captura SKA3-02`, estado CREADA, prioridad Alta).
 
-Los eventos del 29-nov se publicaron en el broker de D para probar el consumidor, la DLQ y el lag. El productor de `ms-solicitudes` (POST y PATCH) está en el código de `dev`. La captura del evento nacido de esa operación HTTP queda junto con C2, cuando el laboratorio y el token estén disponibles.
+Los eventos del 29-nov se publicaron en el broker de D para probar el consumidor, la DLQ y el lag. El alta del 2-dic nació del POST de la aplicación. En `/home/ubuntu/apps/logs/operacion.jsonl` de la EC2 B, a las 18:35:57 UTC, quedó `PRODUCTOR_ENVIADO_ACK` en `mesatech.solicitud.creada`, key `solicitud-3`, eventId `d76e10d5-6344-4593-95bb-666ddc5ba99a`, partición 0, offset 58. La fila de `seguimiento_solicitud` repite esa partición y ese offset: prioridad Alta, nivel 4, tipo de atención PREFERENTE.
 
 ## 4. Búsqueda por eventId
 
@@ -69,10 +69,12 @@ ORDER BY solicitud_id, offset_kafka;
 
 El 1-dic-2026, con el lab encendido, la consulta de `940010` devolvió dos filas: partición 2, offsets 0 y 1, `en_atencion` verdadero y después falso.
 
+El 2-dic-2026 la solicitud 3 (`Captura SKA3-02`) devolvió una fila: key `solicitud-3`, partición 0, offset 58, `prioridad_nivel` 4, `tipo_atencion` PREFERENTE.
+
 ## 5. Lo que sigue, con el lab encendido
 
 1. Las EIP de la sección 1 siguen asociadas. Kafka, Rabbit, `ms-solicitudes`, el BFF (A:8080) y el catálogo (A:8082) quedaron escuchando.
 2. El Gateway sin token ya responde 401 en v1 y en v2.
-3. Desde React, con un usuario de Entra, crear una categoría y comprobar la fila en `categorias_locales`.
-4. Crear una solicitud con esa categoría y guardar el envío confirmado del productor más la fila de `seguimiento_solicitud`.
+3. Hecho el 2-dic-2026: la categoría `EP3-captura-SKA3` se creó desde React y quedó disponible al armar la solicitud.
+4. Hecho el 2-dic-2026: la solicitud 3 tiene `PRODUCTOR_ENVIADO_ACK` y fila en `seguimiento_solicitud` (partición 0, offset 58, PREFERENTE).
 5. Los dos cambios de estado de la misma solicitud quedaron hechos: key `solicitud-940010`, partición 2, offsets 0 y 1.
