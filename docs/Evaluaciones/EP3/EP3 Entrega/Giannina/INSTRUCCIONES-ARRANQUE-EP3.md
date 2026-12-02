@@ -93,7 +93,7 @@ Comprobación del borde:
 curl -i https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes
 ```
 
-Sin header `Authorization`, la respuesta es **401** cuando el BFF escucha en la EC2 A, puerto 8080. Con un access token de Entra del scope `access_as_user` y un rol permitido, **200**. El 1-dic-2026 Ari obtuvo las dos por la invoke URL: `Evidencias/NIN-EP3-02-401-sin-token.jpg` y `Evidencias/NIN-EP3-03-200-con-token.jpg`. El 29-nov la misma URL había respondido **503**, porque el BFF no estaba levantado. Un 401 obtenido directo en `127.0.0.1:8081` de la EC2 B no reemplaza estas capturas.
+Sin header `Authorization`, la respuesta es **401** cuando el BFF escucha en la EC2 A, puerto 8080. Con un access token de Entra del scope `access_as_user` y rol de Operador o Administrador, **200**. Un token sin ese rol responde **403**. El 1-dic-2026 Ari obtuvo el 401 y el 200 por la invoke URL: `Evidencias/NIN-EP3-02-401-sin-token.jpg` y `Evidencias/NIN-EP3-03-200-con-token.jpg`. El 29-nov la misma URL había respondido **503**, porque el BFF no estaba levantado. Un 401 obtenido directo en `127.0.0.1:8081` de la EC2 B no reemplaza estas capturas.
 
 ---
 

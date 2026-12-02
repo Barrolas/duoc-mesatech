@@ -1,6 +1,7 @@
 # Skarlett — EP3 Solicitudes + Kafka + pruebas + informe
 
 **Backlog:** [`BACKLOG.md`](BACKLOG.md)  
+**Informe:** [`INFORME-EP3.md`](INFORME-EP3.md)  
 **Pruebas aceptación:** [`PRUEBAS-EP3.md`](PRUEBAS-EP3.md)  
 **Consumer lag:** [`PROCEDIMIENTO-CONSUMER-LAG.md`](PROCEDIMIENTO-CONSUMER-LAG.md)  
 **Evidencias:** [`Evidencias/CHECKLIST-SKARLETT-EP3.md`](Evidencias/CHECKLIST-SKARLETT-EP3.md)  

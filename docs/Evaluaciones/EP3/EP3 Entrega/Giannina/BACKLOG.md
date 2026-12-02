@@ -13,7 +13,7 @@
 
 ## G1 — API Gateway
 
-Estado 1-dic-2026: consola del Gateway, 401 sin token y 200 con Bearer guardados en `Evidencias/`. Ruta `ANY /{proxy+}` sin autorizador. CORS en `http://localhost:3000`.
+Estado 1-dic-2026: consola del Gateway, 401 sin token y 200 con token de Administrador guardados en `Evidencias/`. Ruta `ANY /{proxy+}` sin autorizador. CORS en `http://localhost:3000`. Un token sin rol de Operador o Administrador respondió 403.
 
 | Subpaso | Acción |
 | --- | --- |
