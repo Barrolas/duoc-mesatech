@@ -115,7 +115,7 @@ Migración: `ddl-auto=update` documentado en README Nico (o script SQL en `infra
 | 3.4 | Listener | `@Valid`, `MethodValidationException` / `ConstraintViolation` → log, **no** INSERT |
 | 3.5 | Servicio auditoría | Regla contrato §2.3 |
 | 3.6 | Ack manual | `acknowledge()` solo tras `save` exitoso |
-| 3.7 | Tests unitarios | Tests de `VentaService` (formato vs sustantivo); validación `VentaDTO` |
+| 3.7 | Tests unitarios | Tests `CatalogoPrioridadService` + validación `PrioridadRenombradaDTO` (ver borrador Skarlett `ms-catalogo-kafka.diff`) |
 
 **Criterio de hecho:** PUT prioridad en local → fila en `auditoria_prioridad`; Rabbit categoría sin cambios en tests existentes.
 
@@ -191,5 +191,5 @@ Marcar al cerrar cada fase (fecha + commit hash):
 | 1 | ☑ | rama `feature/nico-ep3-kafka`, `infra/kafka/*` |
 | 2 | ☑ | spring-kafka, validation, KafkaConfig, env |
 | 3 | ☑ | PrioridadRenombradaDTO, CatalogoConsumer, auditoria_prioridad |
-| 4 | ☐ | |
+| 4 | ☑ | JUnit + Cucumber `nic3_catalogo_prioridad.feature` (ver `Evidencias/README-NIC3-AUTOMATICO.md`) |
 | 5 | ☐ | |
