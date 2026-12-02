@@ -13,7 +13,7 @@
 
 ## G1 — API Gateway
 
-Estado 1-dic-2026: consola del Gateway guardada en `Evidencias/`. Ruta `ANY /{proxy+}` sin autorizador. CORS en `http://localhost:3000`. Capturas 401 y 200 esperan al BFF en A:8080.
+Estado 1-dic-2026: consola del Gateway guardada en `Evidencias/`. Ruta `ANY /{proxy+}` sin autorizador. CORS en `http://localhost:3000`. Con el BFF en A:8080, `GET /v1/solicitudes` por la invoke URL respondió 401 sin token y 200 con token de Administrador. Capturas enviadas a Giannina.
 
 | Subpaso | Acción |
 | --- | --- |
