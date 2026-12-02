@@ -4,7 +4,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string] $PemPath,
-    [string] $HostIp = "3.85.193.219",
+    [string] $HostIp = "184.196.102.98",
     [string] $User = "ubuntu"
 )
 

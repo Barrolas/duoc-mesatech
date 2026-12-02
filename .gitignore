@@ -4,6 +4,7 @@ _refs/
 # Node
 frontend/node_modules/
 frontend/build/
+infra/nic3-capturas/node_modules/
 
 # Maven
 **/target/
@@ -17,9 +18,11 @@ frontend/.env
 frontend/.env.local
 infra/ec2/ms-catalogo.env
 infra/ec2/ms-solicitudes.env
+infra/ec2/bff.env
 **/application-local.properties
 infra/ec2/ms-catalogo.env
 infra/ec2/ms-solicitudes.env
+infra/ec2/bff.env
 
 # Claves de EC2 / SSH (nunca versionar)
 *.pem
