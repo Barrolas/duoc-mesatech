@@ -39,6 +39,9 @@ infra/ec2/ms-solicitudes.env
 # Excepción: evidencias EP3 de Skarlett (29-nov-2026)
 !docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-11-29/capturas/
 !docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-11-29/capturas/**
+# Excepción: evidencias EP3 de Skarlett (2-dic-2026)
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-12-02/capturas/
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-12-02/capturas/**
 __pycache__/
 _draw_arquitectura.py
 
