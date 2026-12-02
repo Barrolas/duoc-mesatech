@@ -69,7 +69,7 @@ ORDER BY solicitud_id, offset_kafka;
 
 El 1-dic-2026, con el lab encendido, la consulta de `940010` devolvió dos filas: partición 2, offsets 0 y 1, `en_atencion` verdadero y después falso.
 
-El 2-dic-2026 la solicitud 3 (`Captura SKA3-02`) devolvió una fila: key `solicitud-3`, partición 0, offset 58, `prioridad_nivel` 4, `tipo_atencion` PREFERENTE.
+El 2-dic-2026 la solicitud 3 (`Captura SKA3-02`) devolvió una fila: key `solicitud-3`, partición 0, offset 58, `prioridad_nivel` 4, `tipo_atencion` PREFERENTE. La categoría `EP3-captura-SKA3` está en `categorias_locales` (id 7, eventId `0fec4571-2fb5-4e65-a893-2d27d3412e5e`). El PATCH de esa solicitud, de CREADA a ASIGNADA, dejó `PRODUCTOR_ENVIADO_ACK` en `mesatech.solicitud.estado` (partición 0, offset 2, eventId `cba0e88e-2af4-4ea6-9c29-e1f7e93df236`) y la fila correspondiente en `historial_estado_solicitud`, con `en_atencion` verdadero.
 
 ## 5. Lo que sigue, con el lab encendido
 

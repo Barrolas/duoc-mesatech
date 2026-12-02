@@ -25,6 +25,7 @@ Ejecutados el 29-nov-2026 en la EC2 B, con eventos publicados en el broker de la
 | Tópico | Evento | Key | Partición | RDS / decisión | Log |
 | --- | --- | --- | --- | --- | --- |
 | solicitud.creada | `d76e10d5-6344-4593-95bb-666ddc5ba99a` · solicitud 3 · folio 0003 · nivel 4 · nacida del POST de la app | `solicitud-3` | 0 offset 58 | `PRODUCTOR_ENVIADO_ACK` y fila PREFERENTE en `seguimiento_solicitud` | SKA3-02 · 2-dic-2026 |
+| solicitud.estado | `cba0e88e-2af4-4ea6-9c29-e1f7e93df236` · solicitud 3 · CREADA→ASIGNADA · nacida del PATCH de la app | `solicitud-3` | 0 offset 2 | `PRODUCTOR_ENVIADO_ACK` y fila en `historial_estado_solicitud`, `en_atencion=t` | 2-dic-2026 |
 | solicitud.creada | `1523699b-6c1a-4790-a88a-5d0ae1a1f302` · solicitud 910001 · nivel 5 | `910001` | 0 offset 0 | `CONSUMIDO_GUARDADO_PREFERENTE` | SKA3-10 |
 | solicitud.creada | `ec679d1f-5f61-4f06-9040-164fa940025b` · solicitud 930001 | `930001` | 2 offset 0 | `CONSUMIDO_GUARDADO_NORMAL` | SKA3-10 · lote de lag |
 | solicitud.estado | `b4f25f63-dcb5-4bf0-a9ec-4edd85901c06` · CREADA→ASIGNADA | `910001` | 0 offset 0 | `CONSUMIDO_GUARDADO_CONTINUA_EN_SEGUIMIENTO` | SKA3-11 |
