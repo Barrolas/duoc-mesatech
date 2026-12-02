@@ -10,9 +10,9 @@ Informe: [INFORME-EP3.md](INFORME-EP3.md).
 
 | # | Entrada | Esperado | Obtenido | Evidencia |
 | --- | --- | --- | --- | --- |
-| C1 | POST categoría vía app | Copia en RDS Solicitudes (Rabbit) | Pendiente. El 29-nov y el 1-dic-2026 el laboratorio no permitió el login: el Invoke URL responde 503. | SKA3-01 |
-| C2 | Crear solicitud con categoría | HTTP 2xx | Pendiente. Misma causa que C1. | SKA3-02 |
-| C3 | v1 vs v2 | Respuesta según versión | Parcial. El 1-dic-2026, sin token, el Gateway responde 401 en `/v1/solicitudes` y en `/v2/solicitudes/mias`. Falta la misma llamada con token. | SKA3-03 |
+| C1 | POST categoría vía app | Copia en RDS Solicitudes (Rabbit) | Hecho el 2-dic-2026. `EP3-captura-SKA3` quedó en Catálogo y apareció al crear la solicitud. | SKA3-01 · `2026-12-02/capturas/SKA3-01-categoria-catalogo.png` |
+| C2 | Crear solicitud con categoría | HTTP 2xx | Hecho el 2-dic-2026. Solicitud CREADA, categoría `EP3-captura-SKA3`, prioridad Alta, cuenta administrador. | SKA3-02 · `2026-12-02/capturas/SKA3-02-solicitud-creada.png` |
+| C3 | v1 vs v2 | Respuesta según versión | Hecho el 2-dic-2026 con token de Administrador. Bandeja general (v1) lista folios. Mis solicitudes (v2) muestra la fila nueva. | SKA3-03 · `2026-12-02/capturas/SKA3-03-bandeja-v1-con-token.png` |
 | C4 | Sin token en Gateway | 401 | Hecho el 1-dic-2026, con el BFF escuchando en A:8080. `GET https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` y `/v2/solicitudes/mias` responden **401**. | SKA3-04 |
 | C-Rabbit | Consumidor Rabbit EP2 tras el deploy Kafka | Conexión AMQP | OK. `amqp://solicitudes_consumidor@172.31.18.133:5672/mesatech` y `ESTAB` hacia `172.31.18.133:5672` a las 23:32:50. | `capturas/02-b-ss-rabbit-curl-401.png` |
 
