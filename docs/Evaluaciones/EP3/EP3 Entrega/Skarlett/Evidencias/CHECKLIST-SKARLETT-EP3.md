@@ -10,7 +10,7 @@ Detalle en [PRUEBAS-EP3.md](../PRUEBAS-EP3.md) y [INFORME-EP3.md](../INFORME-EP3
 | SKA3-04 | 401 del Gateway sin token | Hecho. 401 en v1 y v2 el 1-dic-2026, con el BFF en A:8080. |
 | SKA3-05 | Consumidor Rabbit EP2 sigue conectado | Hecho. `capturas/02-b-ss-rabbit-curl-401.png` |
 | SKA3-10 | `mesatech.solicitud.creada` preferente y normal | Hecho. `operacion-funcionales.jsonl` y lote `operacion.jsonl` |
-| SKA3-11 | `mesatech.solicitud.estado` sigue en seguimiento y sale de atención | Hecho. El 2-dic-2026 el PATCH de la solicitud 3 (CREADA→ASIGNADA) dejó `PRODUCTOR_ENVIADO_ACK` en partición 0, offset 2, y la fila en `historial_estado_solicitud` con `en_atencion` verdadero. Los casos del 29-nov y del 1-dic cubren la salida de atención. |
+| SKA3-11 | `mesatech.solicitud.estado` sigue en seguimiento y sale de atención | Hecho el 2-dic-2026 desde la bandeja, solicitud 3. ASIGNADA→EN_PROCESO sigue en atención (`capturas/SKA3-11-en-proceso.png`, offset 3). EN_PROCESO→RESUELTA sale de atención (`capturas/SKA3-11-resuelta.png`, offset 4, `en_atencion` falso). |
 | SKA3-12 | `mesatech.catalogo.prioridad` | Nico |
 | SKA3-20 | DTO inválido y válido, misma key, creada | Hecho. DLQ + offset siguiente |
 | SKA3-21 | DTO inválido y válido, misma key, estado | Hecho. DLQ + RESUELTA |

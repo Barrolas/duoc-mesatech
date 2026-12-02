@@ -39,3 +39,14 @@ PATCH de la solicitud 3, de CREADA a ASIGNADA. La fila de `solicitudes` quedó e
 | estado_anterior | estado_nuevo | en_atencion | particion | offset_kafka | evento_key | event_id |
 | --- | --- | --- | --- | --- | --- | --- |
 | CREADA | ASIGNADA | verdadero | 0 | 2 | solicitud-3 | cba0e88e-2af4-4ea6-9c29-e1f7e93df236 |
+| ASIGNADA | EN_PROCESO | verdadero | 0 | 3 | solicitud-3 | 78aed0f5-4e8c-415f-8581-3e65bc4cf3eb |
+| EN_PROCESO | RESUELTA | falso | 0 | 4 | solicitud-3 | 32c9d3a4-af38-4c0e-8edf-2e02e15883e2 |
+
+Las dos últimas salieron de la bandeja. Capturas: `capturas/SKA3-11-en-proceso.png` y `capturas/SKA3-11-resuelta.png`.
+
+```json
+{"timestampUtc":"2026-12-02T20:49:47.034884885Z","nivel":"INFO","servicio":"ms-solicitudes","grupo":"mesatech-solicitudes-kafka","topico":"mesatech.solicitud.estado","particion":0,"offset":3,"key":"solicitud-3","eventId":"78aed0f5-4e8c-415f-8581-3e65bc4cf3eb","resultado":"PRODUCTOR_ENVIADO_ACK"}
+{"timestampUtc":"2026-12-02T20:50:14.026124721Z","nivel":"INFO","servicio":"ms-solicitudes","grupo":"mesatech-solicitudes-kafka","topico":"mesatech.solicitud.estado","particion":0,"offset":4,"key":"solicitud-3","eventId":"32c9d3a4-af38-4c0e-8edf-2e02e15883e2","resultado":"PRODUCTOR_ENVIADO_ACK"}
+```
+
+RESUELTA quedó con `en_atencion` falso: salió de atención.
