@@ -1,7 +1,7 @@
 # Backlog Ari — Infraestructura EP3
 
 **Criterios pauta:** Continuidad EP2, red, broker Kafka estable, soporte a lag.  
-**Estado (2026-11-28, America/Santiago):** A0–A8 **hechos**. Inventario enviado al equipo.
+**Estado (2026-12-01, America/Santiago):** A0–A8 **hechos**. BFF y Catálogo con Kafka quedaron arriba en A. El Gateway respondió 401 y 200. ARI3-L01 enviado al informe.
 
 ---
 
@@ -44,7 +44,7 @@ Broker de la EP2 **reutilizado y verificado**: `~/rabbitmq/compose.yaml`, imagen
 
 ## A5 — Kafka en D — Hecho (2026-11-27/28)
 
-Compose en `~/kafka/compose.yaml`: `apache/kafka:3.8.0` (KRaft) + Kafka UI en 8088. `KAFKA_ADVERTISED_LISTENERS`: `PLAINTEXT://172.31.19.10:9092`. Tópicos `mesatech.solicitud.creada`, `mesatech.solicitud.estado` y `mesatech.catalogo.prioridad` con 3 particiones y RF=1.
+Compose en `~/kafka/compose.yaml`: `apache/kafka:3.8.0` (KRaft) + Kafka UI en 8088. `KAFKA_ADVERTISED_LISTENERS`: `PLAINTEXT://172.31.19.10:9092`. Tópicos `mesatech.solicitud.creada`, `mesatech.solicitud.estado` y `mesatech.catalogo.prioridad` con 3 particiones y RF=1. El 29-nov se agregó `mesatech.dlq.eventos`, también con 3 particiones. El 1-dic los cuatro seguían presentes al prender el lab.
 
 ---
 
@@ -56,7 +56,7 @@ Matriz según inventario. El 28-nov se corrigió la regla 15672 del SG de Rabbit
 
 ## A7 — API Gateway (base AWS) — Hecho (2026-11-28)
 
-API HTTP `mesatech-ep3-api`, ID `v2khybjs2j`, invoke URL y CORS listos. Integración `ANY` hacia `http://184.196.102.98:8080/{proxy}`. Las rutas v1/v2 las ajusta Giannina. Hoy responde **503** hasta que el BFF esté en A.
+API HTTP `mesatech-ep3-api`, ID `v2khybjs2j`, invoke URL y CORS listos. Integración `ANY` hacia `http://184.196.102.98:8080/{proxy}`. Las rutas v1/v2 las ajusta Giannina. El 1-dic-2026, con el BFF arriba, `GET /v1/solicitudes` respondió **401** sin token y **200** con token de Administrador.
 
 ---
 
@@ -66,11 +66,19 @@ Inventario completado (EIP, privadas, JDBC, brokers, API ID) y **enviado al equi
 
 ---
 
+## Hecho el 1-dic-2026
+
+| Qué | Nota |
+| --- | --- |
+| BFF + Catálogo con Kafka en A | `bff.jar` en 8080 y `ms-catalogo.jar` en 8082. Bootstrap `172.31.19.10:9092`, grupo `mesatech-catalogo-kafka`, 3 particiones de `mesatech.catalogo.prioridad`. Sin systemd. |
+| Gateway 401 y 200 | Invoke URL, `GET /v1/solicitudes`. Capturas enviadas a Giannina (NIN-EP3-02 y NIN-EP3-03). |
+| ARI3-L01 | Medición del 29-nov en `../Skarlett/Evidencias/2026-11-29/lag-conc*.txt`. Resumen con offsets enviado a Giannina para el informe. |
+| Aporte al informe | Versiones, qué EC2 es cuál, dueño de cada RDS y Elastic IP frente a IP privada, enviados a Giannina. |
+
 ## Pendientes
 
 | Qué | Con quién | Nota |
 | --- | --- | --- |
-| Deploy BFF + JAR de catálogo con Kafka en A | Nico (sábado) | Hasta entonces el Gateway sigue en 503 |
-| Soporte consumer lag (ARI3-L01) | Skarlett | `kafka-consumer-groups --describe` en D, antes / durante / después; concurrencia 1 y 3 |
-| Aporte al informe y defensa | Equipo | Versiones, EC2, dueño de cada RDS; EIP vs IP privada; key → partición → offset |
+| Prender el lab y rearrancar BFF y Catálogo | Ari | Antes de la defensa del 2-dic. Rabbit, Kafka y Solicitudes vuelven solos. |
+| Defensa | Equipo | key → partición → offset; Kafka y Rabbit no se anuncian con la Elastic IP |
 | Revisar PR #22 | Skarlett | Opcional |

@@ -5,8 +5,8 @@ Consola de API Gateway enviada por Ari el 1-dic-2026. Cuenta Learner Lab, regió
 | ID | Qué capturar | Estado |
 | --- | --- | --- |
 | NIN-EP3-01 | API Gateway creado / rutas | Listo. Cinco capturas de consola, abajo. La ruta no tiene autorizador: el JWT lo valida el BFF. |
-| NIN-EP3-02 | 401 sin JWT vía invoke URL | Pendiente. Estas capturas no muestran el código HTTP. Sigue esperando al BFF en A:8080. |
-| NIN-EP3-03 | 200 con JWT en ruta protegida | Pendiente. Misma causa que NIN-EP3-02. |
+| NIN-EP3-02 | 401 sin JWT vía invoke URL | Hecho el 1-dic-2026. `curl` desde el PC a `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` respondió **401**. Captura enviada a Giannina; el archivo todavía no está en esta carpeta. |
+| NIN-EP3-03 | 200 con JWT en ruta protegida | Hecho el 1-dic-2026. El mismo `curl` con token de Administrador respondió **200**. Captura enviada a Giannina; el archivo todavía no está en esta carpeta. |
 | NIN-EP3-04 | Diagrama EP3 (Kafka + EIP) | Listo en `../Diagrama-despliegue-EP3-source.html` y `../Diagrama-despliegue-EP3.png`. |
 
 ## NIN-EP3-01 · consola del 1-dic-2026

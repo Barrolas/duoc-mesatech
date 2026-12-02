@@ -2,7 +2,7 @@
 
 **Cuenta:** AWS Academy Learner Lab, la **misma cuenta de la EP2 reutilizada** (decisión del 2026-11-27 por créditos restantes). ID `4329-7071-7799`, región `us-east-1`.
 
-**Estado (2026-11-28, America/Santiago):** infraestructura lista (4 EC2 con EIP, 2 RDS, Rabbit, Kafka y API Gateway base). Inventario enviado al equipo. El BFF en A todavía no está desplegado: el Gateway responde 503 hasta el deploy del sábado con Nico.
+**Estado (2026-12-01, America/Santiago):** infraestructura lista (4 EC2 con EIP, 2 RDS, Rabbit, Kafka y API Gateway). En la EC2 A quedaron el BFF en el puerto 8080 y Catálogo en el 8082, con Kafka en `172.31.19.10:9092`. La invoke URL respondió **401** sin token y **200** con token de Administrador. El lag (ARI3-L01) ya está medido y el resumen se envió a Giannina para el informe.
 
 ## Documentos
 
@@ -17,7 +17,6 @@
 
 ## Pendientes de Ari
 
-- Deploy del sábado con Nico: BFF y JAR de catálogo con Kafka en A.
-- Soporte a la prueba de consumer lag con Skarlett (ARI3-L01).
-- Aporte al informe y preparación de la defensa.
+- Mañana, antes de la defensa: prender el Learner Lab y volver a arrancar el BFF y Catálogo en A. No tienen systemd. Rabbit, Kafka y Solicitudes vuelven solos.
+- Decir en la defensa: key → partición → offset, y por qué Kafka y Rabbit se anuncian con la IP privada.
 - Opcional: revisar el PR #22 de Skarlett.

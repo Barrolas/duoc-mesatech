@@ -6,7 +6,7 @@
 **VPC:** `vpc-003265ec261b137e2`  
 **AZ EC2:** us-east-1b  
 **AZ RDS:** us-east-1d (misma VPC; se conectan sin problema)  
-**Última actualización:** 2026-11-28 (America/Santiago)
+**Última actualización:** 2026-12-01 (America/Santiago)
 
 > Sin contraseñas en este archivo. Tras cada reinicio del lab, confirmar que las **EIP** siguen asociadas (ver [§ 8. Operación del lab](#8-operación-del-lab)).
 
@@ -35,10 +35,10 @@
 
 | EC2 | Estado |
 | --- | --- |
-| A · Catálogo | Solo `~/apps/ms-catalogo.jar` de la EP2 (4 nov), sin systemd y sin procesos en 8080/8082. BFF y JAR con Kafka: deploy del sábado con Nico. |
-| B · Solicitudes | No se revisó el runtime en esta ronda. Deploy pendiente con Skarlett. |
-| C · Rabbit | Arriba (reutilizado de EP2). Ver [§ 3](#3-rabbit-c). |
-| D · Kafka | Arriba, tópicos creados. Ver [§ 4](#4-kafka-d). |
+| A · Catálogo + BFF | 1-dic-2026: `~/apps/bff.jar` en **8080** y `~/apps/ms-catalogo.jar` (build de esta rama, Java 17.0.21) en **8082**. Catálogo usa `KAFKA_BOOTSTRAP_SERVERS=172.31.19.10:9092` y el grupo `mesatech-catalogo-kafka`, suscrito a las 3 particiones de `mesatech.catalogo.prioridad`. RDS `mesatech-ep2-catalogo` conectado; Hibernate creó `auditoria_prioridad`. El JAR del 4-nov quedó como `~/apps/ms-catalogo.jar.ep2-20261104`. No hay systemd: BFF y Catálogo se arrancan con `nohup` y no vuelven solos si se apaga el lab. |
+| B · Solicitudes | 1-dic-2026: `mesatech-ms-solicitudes` habilitado y en ejecución. `curl` a `127.0.0.1:8081/v1/solicitudes` respondió **401**. |
+| C · Rabbit | Arriba al iniciar el lab (reutilizado de EP2). Ver [§ 3](#3-rabbit-c). |
+| D · Kafka | Arriba al iniciar el lab. Tópicos de negocio y DLQ presentes. Ver [§ 4](#4-kafka-d). |
 
 ## 2. RDS
 
@@ -71,7 +71,7 @@ Credenciales (admin de la UI y usuarios de aplicación) solo por canal privado, 
 | --- | --- |
 | Bootstrap (desde A/B) | `172.31.19.10:9092` |
 | UI (opcional) | `http://52.207.167.121:8088` |
-| Tópicos | `mesatech.solicitud.creada`, `mesatech.solicitud.estado`, `mesatech.catalogo.prioridad` (3 particiones, RF=1) |
+| Tópicos | `mesatech.solicitud.creada`, `mesatech.solicitud.estado`, `mesatech.catalogo.prioridad` y `mesatech.dlq.eventos` (3 particiones, RF=1). La DLQ la creó Skarlett el 29-nov. |
 
 - Docker 29.10.1 · Compose v5.8.1.
 - Compose: `~/kafka/compose.yaml` — `apache/kafka:3.8.0` (KRaft) + `provectuslabs/kafka-ui` (`8088:8080`).
@@ -91,7 +91,7 @@ Credenciales (admin de la UI y usuarios de aplicación) solo por canal privado, 
 | Etapa | `$default` (implementación automática) |
 | CORS | Origin `http://localhost:3000` desde el 1-dic-2026 (antes `http://localhost:5173`); métodos GET, POST, PUT, PATCH, DELETE, OPTIONS; headers `authorization`, `content-type`. Captura: `../Giannina/Evidencias/NIN-EP3-01-cors.jpg` |
 
-Responde **503** hasta que el BFF esté levantado en A:8080. Las rutas v1/v2 las ajusta Giannina.
+El 1-dic-2026, con el BFF en A:8080, `GET /v1/solicitudes` por la invoke URL respondió **401** sin token y **200** con token de Administrador. Un token sin rol de Operador o Administrador respondió **403**. El 29-nov la misma URL respondía **503** porque el BFF no estaba levantado. Las rutas v1/v2 las ajusta Giannina.
 
 ## 6. IP admin SSH/SG
 
@@ -117,6 +117,7 @@ Enviado al equipo el 2026-11-28 (America/Santiago).
 - Después de un reinicio, confirmar en este archivo la **Última actualización** y que cada EIP sigue asociada a su instancia.
 - Si cambia la IP de casa, actualizar la regla `/32` en los SG (lección de la EP2).
 - Los RDS y la VPC no cambian al reiniciar las EC2.
+- Rabbit (C) y Kafka (D) vuelven con Docker al prender la EC2. Solicitudes (B) vuelve porque `mesatech-ms-solicitudes` está habilitado en systemd. El BFF y Catálogo en A no: hay que repetir el `nohup` del BFF y `~/apps/start-ms-catalogo.sh`.
 
 ## 9. Comandos de verificación
 
