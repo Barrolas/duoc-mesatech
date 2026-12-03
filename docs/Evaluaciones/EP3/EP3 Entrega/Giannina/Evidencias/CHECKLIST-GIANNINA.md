@@ -5,8 +5,8 @@ Consola de API Gateway enviada por Ari el 1-dic-2026. Cuenta Learner Lab, regió
 | ID | Qué capturar | Estado |
 | --- | --- | --- |
 | NIN-EP3-01 | API Gateway creado / rutas | Listo. Cinco capturas de consola, abajo. La ruta no tiene autorizador: el JWT lo valida el BFF. |
-| NIN-EP3-02 | 401 sin JWT vía invoke URL | Hecho el 1-dic-2026. `curl` desde el PC a `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes` respondió **401**. Captura enviada a Giannina; el archivo todavía no está en esta carpeta. |
-| NIN-EP3-03 | 200 con JWT en ruta protegida | Hecho el 1-dic-2026. El mismo `curl` con token de Administrador respondió **200**. Captura enviada a Giannina; el archivo todavía no está en esta carpeta. |
+| NIN-EP3-02 | 401 sin JWT vía invoke URL | Listo. `NIN-EP3-02-401-sin-token.jpg`. 1-dic-2026 13:15. `curl` sin `Authorization` a `/v1/solicitudes` respondió 401. El header `www-authenticate` apunta al BFF `184.196.102.98:8080`. |
+| NIN-EP3-03 | 200 con JWT en ruta protegida | Listo. `NIN-EP3-03-200-con-token.jpg`. 1-dic-2026 13:28. La misma URL con token de Administrador respondió 200. El token no queda en la captura: va en la variable `$TOKEN`. Ari también registró un 403 cuando el token no tiene rol de Operador o Administrador. |
 | NIN-EP3-04 | Diagrama EP3 (Kafka + EIP) | Listo en `../Diagrama-despliegue-EP3-source.html` y `../Diagrama-despliegue-EP3.png`. |
 
 ## NIN-EP3-01 · consola del 1-dic-2026
@@ -18,3 +18,12 @@ Consola de API Gateway enviada por Ari el 1-dic-2026. Cuenta Learner Lab, regió
 | `NIN-EP3-01-integracion.jpg` | Integración `klh8o6d`: `ANY http://184.196.102.98:8080/{proxy}`. |
 | `NIN-EP3-01-cors.jpg` | Origen `http://localhost:3000`. Headers `authorization` y `content-type`. Métodos GET, POST, PATCH, PUT, DELETE, OPTIONS. |
 | `NIN-EP3-01-etapa.jpg` | Etapa `$default`. Invoke URL `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com`. Última actualización 1-dic-2026 12:12. |
+
+## NIN-EP3-02 y NIN-EP3-03 · invoke URL del 1-dic-2026
+
+URL: `https://v2khybjs2j.execute-api.us-east-1.amazonaws.com/v1/solicitudes`.
+
+| Archivo | Qué muestra |
+| --- | --- |
+| `NIN-EP3-02-401-sin-token.jpg` | Sin header `Authorization`. Respuesta `HTTP/1.1 401 Unauthorized`. `www-authenticate` cita el BFF en `184.196.102.98:8080`. Hora 13:15. |
+| `NIN-EP3-03-200-con-token.jpg` | Con `Authorization: Bearer $TOKEN`. Respuesta `HTTP/1.1 200 OK` y un arreglo JSON. Hora 13:28. |

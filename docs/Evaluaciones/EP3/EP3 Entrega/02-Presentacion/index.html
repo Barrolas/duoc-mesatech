@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F4C5C" />
+  <title>MesaTech Cloud · EP3 · DSY1107</title>
+  <script>if (/[?&]capture\b/.test(location.search)) document.documentElement.classList.add("is-capture");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/deck.css?v=ep2d" />
+  <link rel="stylesheet" href="css/ep2.css?v=ep3ab" />
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h4l1 4-2.5 1.5a12 12 0 006 6L17 12l4 1v4a2 2 0 01-2 2A16 16 0 015 7a2 2 0 012-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2H9l-4 4V7a2 2 0 012-2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 6h8M12 8v8"/></symbol>
+    <symbol id="i-gateway" viewBox="0 0 24 24"><path d="M4 11h16M4 11l4-6h8l4 6M4 11v8h16v-8"/><path d="M10 19v-4h4v4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 12l9-9M17 4l3 3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 00.4-8 6 6 0 00-11.5-1.5A4 4 0 007 18z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 19c1.8-.4 5-1.8 5-5"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 4h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M14 4v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/></symbol>
+    <symbol id="i-spa" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-bff" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8M12 8v8"/></symbol>
+  </svg>
+
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="progress"><span></span></div>
+      <div class="slides">
+
+        <section class="slide cover cover-hero" data-section="Portada" data-who="Giannina" data-time="30 s" data-say="Buenas noches. Somos MesaTech Cloud: Ari, Nicolás, Skarlett y yo. El caso sigue igual: alguien pide soporte y el operador tiene que saber qué atender primero. Lo que cambió es dónde queda escrito. En la EP1, Solicitudes se quedaba esperando a Catálogo. En la EP2, Catálogo publica y sigue. Ese mensaje lo mantenemos. Kafka entra para el seguimiento. La persona igual recibe su respuesta en el momento." data-hint="Desde las 20:00: «buenas noches». No ofrecer demo en vivo. Si preguntan por el portal: el trámite del usuario sigue igual. La pregunta de la EP3 es el seguimiento con Kafka. RabbitMQ no se apaga." data-notes="Buenas noches. Somos MesaTech Cloud: Ari, Nicolás, Skarlett y yo. El caso sigue igual: alguien pide soporte y el operador tiene que saber qué atender primero. Lo que cambió es dónde queda escrito. En la EP1, Solicitudes se quedaba esperando a Catálogo. En la EP2, Catálogo publica y sigue. Ese mensaje lo mantenemos. Kafka entra para el seguimiento. La persona igual recibe su respuesta en el momento.">
+          <div class="deco cover-visual" aria-hidden="true"><img src="img/corporativas/mesatech-logo-wallpaper-16x9.png" alt="" /></div>
+          <div class="deco cover-scrim" aria-hidden="true"></div>
+          <header class="cover-top anim">
+            <img class="cover-duoc" src="img/marca/duoc-uc-white.png" alt="Duoc UC" />
+            <p class="cover-course">Desarrollo Cloud Native I · DSY1107 · Diciembre 2026</p>
+          </header>
+          <div class="cover-main">
+            <img class="cover-mark anim" src="img/marca/logo-white.png" alt="" />
+            <p class="kicker anim d1">Evaluación parcial n.° 3</p>
+            <h1 class="anim d2">MesaTech<br />Cloud</h1>
+            <p class="cover-sub anim d3">Kafka agrega el seguimiento</p>
+            <p class="cover-case anim d4">En la EP2, Catálogo publica y Solicitudes lee cuando puede. En la EP3 ese mensaje de RabbitMQ se mantiene. Kafka agrega el seguimiento. La petición del usuario sigue en línea.</p>
+          </div>
+          <footer class="cover-foot anim d5">
+            <p class="cover-team">Ari&nbsp;Araya · Nicolás&nbsp;Barra · Giannina&nbsp;Guerrero · Skarlett&nbsp;Tropan</p>
+            <p class="cover-docente"><span>Docente</span><strong>Paulo Andrés Berríos Díaz</strong></p>
+          </footer>
+        </section>
+
+        <section class="slide" data-section="Cambio" data-who="Ari" data-time="50 s" data-say="Para poder separarlos, Catálogo dejó de esperar la respuesta. En la EP1, Solicitudes pedía la categoría por API y las dos bases estaban en el mismo Postgres. Si uno se caía, el otro no podía seguir. Ahora Catálogo guarda la categoría, publica categoria.creada y sigue. Si Solicitudes está detenido, el mensaje se queda en la cola. El exchange es direct porque el aviso es solo para Solicitudes. La copia llega un poco después, con el mismo id. En P2 fue Redes-EP2-AWS. Kafka no reemplaza ese viaje." data-hint="Consistencia eventual: las bases quedan iguales después de un breve tiempo, no en el mismo instante. Fanout copiaría el mensaje a varias colas. Aquí hay un solo consumidor. Si preguntan por qué no seguir con la API: los dos servicios tenían que estar disponibles al mismo tiempo." data-notes="Para poder separarlos, Catálogo dejó de esperar la respuesta. En la EP1, Solicitudes pedía la categoría por API y las dos bases estaban en el mismo Postgres. Si uno se caía, el otro no podía seguir. Ahora Catálogo guarda la categoría, publica categoria.creada y sigue. Si Solicitudes está detenido, el mensaje se queda en la cola. El exchange es direct porque el aviso es solo para Solicitudes. La copia llega un poco después, con el mismo id. En P2 fue Redes-EP2-AWS. Kafka no reemplaza ese viaje.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">01 · Cambio <small>Ari</small></div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker anim">Por qué dejamos la llamada en el momento</p>
+              <h2 class="anim d1">La respuesta ya no se espera.</h2>
+              <p class="lede anim d2">En la EP1 los dos servicios tenían que estar arriba juntos: la categoría se pedía por API, ahí mismo. Ahora Catálogo guarda, publica y sigue. Solicitudes lee el mensaje cuando puede. En P2 ese mensaje fue «Redes-EP2-AWS», id 1 en las dos bases.</p>
+              <div class="facts">
+                <article class="fact anim d3"><span class="mark"><svg class="ico"><use href="#i-flow"></use></svg></span><div><h3>Catálogo no espera</h3><p>Si Solicitudes está detenido, la categoría igual queda guardada. El aviso espera en la cola hasta que el servicio vuelva.</p></div></article>
+                <article class="fact anim d4"><span class="mark"><svg class="ico"><use href="#i-db"></use></svg></span><div><h3>Cada uno escribe lo suyo</h3><p>Solicitudes no abre la base de Catálogo. El formulario usa la copia local, la que ya llegó por el aviso.</p></div></article>
+                <article class="fact anim d5"><span class="mark"><svg class="ico"><use href="#i-mail"></use></svg></span><div><h3>Un solo destinatario</h3><p>El aviso llega solo a Solicitudes, que es quien arma la solicitud. Exchange direct: una etiqueta, una cola.</p></div></article>
+              </div>
+            </div>
+            <div class="scene scene-compare is-three anim d2" aria-hidden="true">
+              <div class="cmp-block cmp-before">
+                <span class="scene-label">EP1 · síncrono</span>
+                <div class="cmp-row">
+                  <div class="cmp-node"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><strong>ms-solicitudes</strong></div>
+                  <div class="cmp-link"><span>GET por API</span></div>
+                  <div class="cmp-node"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><strong>ms-catalogo</strong></div>
+                </div>
+                <div class="cmp-base"><svg class="ico"><use href="#i-db"></use></svg>Un Postgres en Docker con las dos bases</div>
+              </div>
+              <div class="cmp-block cmp-after">
+                <span class="scene-label">EP2 · asíncrono</span>
+                <div class="cmp-row cmp-row-4">
+                  <div class="cmp-node"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><strong>Catálogo</strong><small>publica</small></div>
+                  <div class="cmp-link is-async"><span>evento</span></div>
+                  <div class="cmp-node cmp-broker"><span class="mark"><svg class="ico"><use href="#i-mail"></use></svg></span><strong>RabbitMQ</strong><small>exchange → cola</small></div>
+                  <div class="cmp-link is-async"><span>consume</span></div>
+                  <div class="cmp-node"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><strong>Solicitudes</strong><small>copia local</small></div>
+                </div>
+                <div class="cmp-dbs">
+                  <div class="cmp-base"><svg class="ico"><use href="#i-db"></use></svg>RDS Catálogo</div>
+                  <div class="cmp-base"><svg class="ico"><use href="#i-db"></use></svg>RDS Solicitudes</div>
+                </div>
+              </div>
+              <div class="cmp-block cmp-ep3">
+                <span class="scene-label">EP3 · seguimiento</span>
+                <div class="cmp-row cmp-row-4">
+                  <div class="cmp-node"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><strong>Catálogo y Solicitudes</strong><small>publican</small></div>
+                  <div class="cmp-link is-async"><span>evento</span></div>
+                  <div class="cmp-node cmp-kafka"><span class="mark"><svg class="ico"><use href="#i-flow"></use></svg></span><strong>Kafka</strong><small>3 tópicos</small></div>
+                  <div class="cmp-link is-async"><span>consume</span></div>
+                  <div class="cmp-node"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><strong>El mismo servicio</strong><small>guarda en su RDS</small></div>
+                </div>
+                <div class="cmp-base"><svg class="ico"><use href="#i-mail"></use></svg>RabbitMQ de la EP2 se mantiene</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide-arch" data-section="Arquitectura" data-who="Giannina" data-time="50 s" data-say="En el dibujo hay tres recorridos. El de la persona responde en el momento: React, Entra ID, el Gateway y el BFF. El BFF llama a Catálogo en el 8082 y a Solicitudes en el 8081. El de la categoría puede esperar: sale de la EC2 A, pasa por el exchange y la cola en la C, y llega a la B. Esa es la línea punteada. Kafka está abajo, al centro. Catálogo publica y lee prioridad. Solicitudes publica y lee sus dos tópicos. Kafka no lleva el dato de A hacia B. Cada uno escribe en su base. Ari cuenta por qué están separados." data-hint="Las dos flechas salen del BFF: 8082 a Catálogo y 8081 a Solicitudes. Seguir la línea punteada. No leer IDs ni direcciones. El BFF está en la EC2 A, puerto 8080. El 1 de diciembre la invoke URL respondió 401 sin token y 200 con token. Las capturas P2 y P8 son de la EP2, cuando el BFF corría en el PC." data-notes="En el dibujo hay tres recorridos. El de la persona responde en el momento: React, Entra ID, el Gateway y el BFF. El BFF llama a Catálogo en el 8082 y a Solicitudes en el 8081. El de la categoría puede esperar: sale de la EC2 A, pasa por el exchange y la cola en la C, y llega a la B. Esa es la línea punteada. Kafka está abajo, al centro. Catálogo publica y lee prioridad. Solicitudes publica y lee sus dos tópicos. Kafka no lleva el dato de A hacia B. Cada uno escribe en su base. Ari cuenta por qué están separados.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">02 · Arquitectura <small>Giannina</small></div>
+          </div>
+          <div class="lead anim">
+            <p class="kicker">Dónde espera el mensaje</p>
+            <h2 class="anim d1">El broker queda entre los dos.</h2>
+          </div>
+          <figure class="arch">
+            <div class="arch-board">
+              <div class="arch-top">
+                <div class="arch-side">
+                  <p class="arch-zone">Fuera de AWS · la llamada</p>
+                  <div class="arch-chain">
+                    <article class="arch-card">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-users"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">Entrada</p>
+                          <h3>Usuario</h3>
+                        </div>
+                      </div>
+                      <p class="arch-role">Cliente, operador o administrador.</p>
+                    </article>
+                    <div class="arr" aria-hidden="true"><span>1</span></div>
+                    <article class="arch-card is-ep1">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-key"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">EP1</p>
+                          <h3>Entra ID <span class="ep1">EP1</span></h3>
+                        </div>
+                      </div>
+                      <p class="arch-role">Entrega el token v2 a React.</p>
+                      <p class="arch-meta">access_as_user</p>
+                    </article>
+                    <div class="arr" aria-hidden="true"><span>2</span></div>
+                    <article class="arch-card">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-monitor"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">Paso 3</p>
+                          <h3>React</h3>
+                        </div>
+                        <span class="arch-badges"><span>3</span></span>
+                      </div>
+                      <p class="arch-role">Solo llama al Gateway.</p>
+                      <p class="arch-meta">sin IPs de las EC2</p>
+                    </article>
+                    <div class="arr" aria-hidden="true"><span>443</span></div>
+                  </div>
+                  <p class="arch-note">React no llama a las EC2. La única puerta es el Gateway, por el puerto 443.</p>
+                  <ul class="sg-bar">
+                    <li><strong>Perímetro</strong></li>
+                    <li><code>5672</code><span>solo SG A + SG B</span></li>
+                    <li><code>15672</code><span>admin /32</span></li>
+                    <li><code>22</code><span>admin /32</span></li>
+                    <li><code>5432</code><span>cada RDS, solo su SG</span></li>
+                    <li><code>9092</code><span>Kafka, solo SG A + SG B</span></li>
+                    <li><code>8088</code><span>UI Kafka · admin /32</span></li>
+                    <li><span>RDS sin Internet · sin secretos · inventario Ari</span></li>
+                  </ul>
+                </div>
+
+                <div class="arch-aws">
+                  <header class="arch-aws-head">
+                    <p><strong>AWS VPC · us-east-1</strong><span>EC2 us-east-1b · RDS us-east-1d</span></p>
+                  </header>
+                  <div class="arch-grid">
+                    <article class="arch-card g-gw">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-gateway"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">Paso 4 <span class="arch-badges"><span>4</span></span></p>
+                          <h3>API Gateway</h3>
+                        </div>
+                      </div>
+                      <p class="arch-role">Reenvía al BFF.</p>
+                      <p class="arch-meta">HTTPS 443 · reenvía</p>
+                    </article>
+                    <div class="arr g-a80" aria-hidden="true"><span>8080</span></div>
+                    <article class="arch-card is-ep1 g-bff">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-bff"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">Paso 5</p>
+                          <h3>BFF <span class="ep1">EP1</span></h3>
+                        </div>
+                        <span class="arch-badges"><span>5</span></span>
+                      </div>
+                      <p class="arch-role">Llama a Catálogo y a Solicitudes.</p>
+                      <p class="arch-meta">HTTP 8080 · sin JPA · EC2 A</p>
+                    </article>
+
+                    <div class="arch-under">
+                    <div class="fork g-fork" aria-hidden="true">
+                      <span class="fork-bar"></span>
+                      <span class="fork-tag">llama a los dos</span>
+                      <span class="fork-drop is-left"><em><b>8082</b> · Catálogo</em></span>
+                      <span class="fork-drop is-right"><em><b>8081</b> · Solicitudes</em></span>
+                    </div>
+
+                    <article class="arch-card g-cat">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-server"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">EC2 A <span class="arch-badges"><span>6</span><span class="is-msg">7</span></span></p>
+                          <h3>Catálogo</h3>
+                        </div>
+                      </div>
+                      <p class="arch-role">Guarda la categoría y publica.</p>
+                      <p class="arch-meta">puerto 8082</p>
+                    </article>
+                    <div class="arr is-amqp g-aa" aria-hidden="true"><span>publica</span></div>
+                    <article class="arch-card is-broker g-mq">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-mail"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">EC2 C · 5672</p>
+                          <h3>RabbitMQ</h3>
+                        </div>
+                      </div>
+                      <ul class="mq-list">
+                        <li><span>exchange</span><b>catalogo.exchange</b></li>
+                        <li><span>key</span><b>categoria.creada</b></li>
+                        <li><span>cola</span><b>solicitudes.<wbr>catalogo.queue</b></li>
+                      </ul>
+                      <p class="arch-meta">sin guest · mesatech</p>
+                    </article>
+                    <div class="arr is-amqp g-ab" aria-hidden="true"><span>consume</span></div>
+                    <article class="arch-card g-sol">
+                      <div class="arch-head">
+                        <span class="arch-ico"><svg class="ico"><use href="#i-server"></use></svg></span>
+                        <div class="arch-id">
+                          <p class="arch-kicker">EC2 B <span class="arch-badges"><span class="is-msg">8</span></span></p>
+                          <h3>Solicitudes</h3>
+                        </div>
+                      </div>
+                      <p class="arch-role">Guarda la copia local.</p>
+                      <p class="arch-meta">categoriaId</p>
+                    </article>
+
+                    <div class="varr g-d6">5432</div>
+                    <p class="fork-note g-n2">El broker no guarda categorías.</p>
+                    <div class="varr g-d8">5432</div>
+
+                    <article class="arch-card is-rds g-rds1">
+                      <h3><span class="arch-ico"><svg class="ico"><use href="#i-db"></use></svg></span>RDS Catálogo</h3>
+                      <p class="arch-k">mesatech_<wbr>catalogo</p>
+                      <p class="arch-meta">solo SG A</p>
+                    </article>
+                    <article class="arch-card is-rds g-rds2">
+                      <h3><span class="arch-ico"><svg class="ico"><use href="#i-db"></use></svg></span>RDS Solicitudes</h3>
+                      <p class="arch-k">mesatech_<wbr>solicitudes</p>
+                      <p class="arch-meta">solo SG B</p>
+                    </article>
+                    <p class="kfk-side g-kl"><b>Catálogo</b>publica y lee prioridad</p>
+                    <div class="arch-kfk g-kfk">
+                      <strong>EC2 D · Kafka</strong>
+                      <span>IP privada :9092 · 3 tópicos · no va de A hacia B</span>
+                    </div>
+                    <p class="kfk-side g-kr"><b>Solicitudes</b>publica y lee sus dos tópicos</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-flow">
+              <ol class="arch-steps">
+                <li><span>1</span><span>Login en Entra</span></li>
+                <li><span>2</span><span>Token a la SPA</span></li>
+                <li><span>3</span><span>Llama al Gateway</span></li>
+                <li><span>4</span><span>Reenvía al BFF</span></li>
+                <li><span>5</span><span>Orquesta los JAR</span></li>
+                <li><span>6</span><span>Escribe en su RDS</span></li>
+                <li class="is-msg"><span>7</span><span>Publica el aviso</span></li>
+                <li class="is-msg"><span>8</span><span>Guarda la copia</span></li>
+              </ol>
+              <p class="arch-flow-note">La línea punteada es Rabbit: de Catálogo a Solicitudes. Kafka no hace ese viaje. Cada servicio publica y lee lo suyo.</p>
+            </div>
+          </figure>
+        </section>
+
+        <section class="slide" data-section="Infraestructura" data-who="Ari" data-time="55 s" data-say="El mensaje sirve si un servicio se puede detener y el otro sigue. En us-east-1 dejé tres EC2 t3.medium para Catálogo, Solicitudes y RabbitMQ, y en esta etapa sumé una cuarta para Kafka. Cada una tiene su security group. Hay dos RDS PostgreSQL, db.t3.micro, sin acceso público. Si compartieran base, aunque fuera con esquemas distintos, volveríamos a la EP1. Los JAR corren con OpenJDK 17. La captura es de cuando se crearon. El 28 de noviembre las dos bases ya figuraban sin acceso público." data-hint="Las bases son mesatech_catalogo y mesatech_solicitudes. El usuario maestro está fuera del repositorio. No leer los IDs de instancia. Si preguntan si son públicas, el botón bajo la captura abre las dos consolas del 28 de noviembre." data-notes="El mensaje sirve si un servicio se puede detener y el otro sigue. En us-east-1 dejé tres EC2 t3.medium para Catálogo, Solicitudes y RabbitMQ, y en esta etapa sumé una cuarta para Kafka. Cada una tiene su security group. Hay dos RDS PostgreSQL, db.t3.micro, sin acceso público. Si compartieran base, aunque fuera con esquemas distintos, volveríamos a la EP1. Los JAR corren con OpenJDK 17. La captura es de cuando se crearon. El 28 de noviembre las dos bases ya figuraban sin acceso público.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">03 · Infraestructura <small>Ari</small></div>
+          </div>
+          <div class="split split-deploy">
+            <div>
+              <p class="kicker anim">Caer por separado</p>
+              <h2 class="anim d1">Si uno se detiene, el otro sigue.</h2>
+              <p class="lede anim d2">Cada servicio va en su máquina, con su base. Desde afuera se entra por la Elastic IP. Kafka y Rabbit, entre las aplicaciones, usan la IP privada.</p>
+              <div class="stack anim d2">
+                <article class="stack-row"><span class="lane">EC2 A</span><div><strong>mesatech-ep2-catalogo</strong><p>Crea la categoría y publica el aviso · OpenJDK 17</p></div></article>
+                <article class="stack-row"><span class="lane">EC2 B</span><div><strong>mesatech-ep2-solicitudes</strong><p>Lee el aviso y guarda la copia · OpenJDK 17</p></div></article>
+                <article class="stack-row"><span class="lane">EC2 C</span><div><strong>mesatech-ep2-rabbitmq</strong><p>Solo el intermediario. No guarda categorías</p></div></article>
+                <article class="stack-row"><span class="lane">EC2 D</span><div><strong>mesatech-ep3-kafka</strong><p>Seguimiento. No lleva la categoría de A hacia B</p></div></article>
+                <article class="stack-row"><span class="lane">2 RDS</span><div><strong>PostgreSQL · db.t3.micro</strong><p>Cada base acepta solo a la EC2 de su servicio</p></div></article>
+              </div>
+            </div>
+            <div class="deploy-shots">
+              <figure class="shot anim d3">
+                <div class="shot-card frame-aws">
+                  <div class="frame-bar"><span class="frame-dots"><i></i><i></i><i></i></span>EC2 · Instancias</div>
+                  <button type="button" class="shot-zoom" aria-label="Ampliar captura" data-zoom="img/capturas/ep2/ari-ec2-instancias.png">
+                    <img src="img/capturas/ep2/ari-ec2-instancias.png" alt="Consola EC2 con las instancias mesatech-ep2-catalogo, mesatech-ep2-rabbitmq y mesatech-ep2-solicitudes, tipo t3.medium" />
+                    <span class="shot-hint"><svg class="ico"><use href="#i-zoom"></use></svg></span>
+                  </button>
+                </div>
+                <figcaption>Tres máquinas de la EP2. En la EP3 se suma la EC2 D, Kafka.</figcaption>
+              </figure>
+              <figure class="shot anim d4">
+                <div class="shot-card frame-aws">
+                  <div class="frame-bar"><span class="frame-dots"><i></i><i></i><i></i></span>Aurora and RDS · Bases de datos</div>
+                  <button type="button" class="shot-zoom" aria-label="Ampliar captura" data-zoom="img/capturas/ep2/ari-rds-bases.png">
+                    <img src="img/capturas/ep2/ari-rds-bases.png" alt="Consola RDS con las bases mesatech-ep2-catalogo y mesatech-ep2-solicitudes, PostgreSQL db.t3.micro" />
+                    <span class="shot-hint"><svg class="ico"><use href="#i-zoom"></use></svg></span>
+                  </button>
+                </div>
+                <figcaption>Dos bases privadas. La captura es del momento en que Solicitudes aún se estaba creando.</figcaption>
+                <button type="button" class="support" data-shots='[{"src":"img/capturas/ep3/rds-catalogo.png","alt":"RDS de Catálogo el 28 de noviembre: acceso público No y puerto 5432","cap":"28 de noviembre. RDS de Catálogo. Accesible públicamente: No. Puerto 5432, us-east-1d."},{"src":"img/capturas/ep3/rds-solicitudes.png","alt":"RDS de Solicitudes el 28 de noviembre: acceso público No y puerto 5432","cap":"28 de noviembre. RDS de Solicitudes. Accesible públicamente: No. Puerto 5432, us-east-1d."}]'>28 de noviembre: sin acceso público</button>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-section="RabbitMQ" data-who="Ari" data-time="45 s" data-say="Si el mensaje se pierde, Solicitudes no se entera de la categoría. Por eso la imagen queda fija en rabbitmq 4.2-management, un solo nodo, y el hostname es mesatech-rabbitmq: RabbitMQ guarda los datos según el nombre del nodo. El 5672 es el puerto de las aplicaciones. El 15672 es la consola. Para que la cola aguante al recrear el contenedor hacen falta las tres cosas juntas: exchange durable, cola durable y mensaje persistente, más el volumen. Si falta una, el mensaje se va. Eso lo vimos en P5." data-hint="Las credenciales van en un .env en la EC2, fuera de git. Sin volumen, o con el mensaje solo en memoria, recrear el contenedor pierde la cola. No hay segundo nodo ni cookie de Erlang." data-notes="Si el mensaje se pierde, Solicitudes no se entera de la categoría. Por eso la imagen queda fija en rabbitmq 4.2-management, un solo nodo, y el hostname es mesatech-rabbitmq: RabbitMQ guarda los datos según el nombre del nodo. El 5672 es el puerto de las aplicaciones. El 15672 es la consola. Para que la cola aguante al recrear el contenedor hacen falta las tres cosas juntas: exchange durable, cola durable y mensaje persistente, más el volumen. Si falta una, el mensaje se va. Eso lo vimos en P5.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">04 · RabbitMQ <small>Ari</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">Si el aviso se pierde</p>
+            <h2 class="anim d1">Por eso se escribe a disco.</h2>
+            <p class="lede anim d2">Si el aviso se pierde, Solicitudes nunca se entera. La imagen queda fija en 4.2, el nodo no cambia de nombre y el mensaje se escribe a disco. Si se recrea el contenedor, la cola sigue. P5 lo comprobó.</p>
+          </div>
+          <div class="spec-row anim d2">
+            <article class="spec"><span>Sistema</span><strong>Ubuntu 24.04 LTS</strong></article>
+            <article class="spec"><span>Docker Engine</span><strong>29.9.2</strong></article>
+            <article class="spec"><span>Compose</span><strong>v5.6.1</strong></article>
+            <article class="spec spec-accent"><span>Imagen</span><strong>rabbitmq:4.2-management</strong></article>
+          </div>
+          <div class="pills compose-pills anim d3">
+            <span class="pill">hostname mesatech-rabbitmq</span>
+            <span class="pill">5672 · AMQP</span>
+            <span class="pill">15672 · consola</span>
+            <span class="pill">volumen /var/lib/rabbitmq</span>
+            <span class="pill">mensaje persistente</span>
+            <span class="pill">restart: unless-stopped</span>
+            <span class="pill warn">credenciales en .env fuera de git</span>
+          </div>
+          <figure class="shot fill anim d3">
+            <div class="shot-card frame-terminal shot-contain">
+              <div class="frame-bar"><span class="frame-dots"><i></i><i></i><i></i></span>EC2 C · docker compose pull · up -d · ps</div>
+              <button type="button" class="shot-zoom" aria-label="Ampliar captura" data-zoom="img/capturas/ep2/ari-compose-ps.png">
+                <img src="img/capturas/ep2/ari-compose-ps.png" alt="Terminal con docker compose: imagen rabbitmq:4.2-management descargada, red y volumen creados, contenedor iniciado" />
+                <span class="shot-hint"><svg class="ico"><use href="#i-zoom"></use></svg></span>
+              </button>
+            </div>
+            <figcaption>5672 es el puerto por donde hablan Catálogo y Solicitudes. 15672 es la consola, solo para administrar.</figcaption>
+          </figure>
+        </section>
+
+        <section class="slide" data-section="Red" data-who="Ari" data-time="45 s" data-say="Al poner el broker aparece un puerto que antes no teníamos. Lo abrimos solo para Catálogo y Solicitudes. El 5672 acepta a sus security groups. La consola y el SSH quedan en una IP, máscara /32. Cada base acepta el 5432 desde su propia EC2. El permiso apunta al security group, porque la dirección puede cambiar. Cada EC2 tiene Elastic IP para entrar desde afuera. Kafka y Rabbit, desde las aplicaciones, usan la IP privada. Cada aplicación entra con su usuario." data-hint="/32 es una sola dirección. Las RDS no tienen acceso público. Los puertos 8081 y 8082 se abren solo desde el BFF, al desplegar." data-notes="Al poner el broker aparece un puerto que antes no teníamos. Lo abrimos solo para Catálogo y Solicitudes. El 5672 acepta a sus security groups. La consola y el SSH quedan en una IP, máscara /32. Cada base acepta el 5432 desde su propia EC2. El permiso apunta al security group, porque la dirección puede cambiar. Cada EC2 tiene Elastic IP para entrar desde afuera. Kafka y Rabbit, desde las aplicaciones, usan la IP privada. Cada aplicación entra con su usuario.">
+          <div class="deco deco-side" aria-hidden="true"><img src="img/corporativas/mesatech-gateway-identidad.png" alt="" /></div>
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">05 · Red <small>Ari</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">Un acceso que antes no existía</p>
+            <h2 class="anim d1">El broker no queda abierto.</h2>
+            <p class="lede anim d2">Al poner un intermediario aparece un puerto nuevo. Solo Catálogo y Solicitudes pueden usarlo. Ninguno de los dos entra a la base del otro.</p>
+          </div>
+          <div class="net-layout">
+            <table class="sg-table anim d2">
+              <thead>
+                <tr><th>Destino</th><th>Puerto</th><th>Origen permitido</th><th>Para qué</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>EC2 C · RabbitMQ</strong></td><td><code>5672</code> AMQP</td><td>SG de EC2 A y SG de EC2 B</td><td>Solo A y B hablan con el broker</td></tr>
+                <tr><td><strong>EC2 D · Kafka</strong></td><td><code>9092</code></td><td>SG de EC2 A y SG de EC2 B</td><td>Las aplicaciones usan la IP privada</td></tr>
+                <tr><td><strong>EC2 C · RabbitMQ</strong></td><td><code>15672</code> consola</td><td>IP de administración /32</td><td>La consola no queda en internet</td></tr>
+                <tr><td><strong>EC2 A, B, C y D</strong></td><td><code>22</code> SSH</td><td>IP de administración /32</td><td>SSH solo desde esa IP</td></tr>
+                <tr><td><strong>RDS Catálogo</strong></td><td><code>5432</code></td><td>Solo SG de EC2 A</td><td>Solicitudes no entra aquí</td></tr>
+                <tr><td><strong>RDS Solicitudes</strong></td><td><code>5432</code></td><td>Solo SG de EC2 B</td><td>Catálogo no entra aquí</td></tr>
+              </tbody>
+            </table>
+            <div class="facts net-facts">
+              <article class="fact anim d3"><span class="mark"><svg class="ico"><use href="#i-lock"></use></svg></span><div><h3>Las bases no son públicas</h3><p>Desde internet no hay camino a PostgreSQL. Entra solo la EC2 dueña, por el puerto 5432.</p></div></article>
+              <article class="fact anim d4"><span class="mark"><svg class="ico"><use href="#i-shield"></use></svg></span><div><h3>El permiso no usa la IP</h3><p>Apunta al security group, no a la dirección. La Elastic IP queda para SSH y para el Gateway. Kafka y Rabbit usan la IP privada.</p></div></article>
+              <article class="fact anim d5"><span class="mark"><svg class="ico"><use href="#i-ban"></use></svg></span><div><h3>Sin usuario de prueba</h3><p>RabbitMQ no usa guest. Catálogo publica con un usuario y Solicitudes lee con otro.</p></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-section="Mensajería" data-who="Ari" data-time="45 s" data-say="Catálogo publica en un exchange. No tiene que saber el nombre de la cola. El nuestro se llama catalogo.exchange. Es direct y durable: la etiqueta categoria.creada tiene que coincidir completa, y ahí el mensaje cae en solicitudes.catalogo.queue. El exchange elige el destino. El mensaje lo guarda la cola. El vhost mesatech separa este proyecto del resto del broker. Hay un usuario para publicar y otro para leer, sin permiso de administrador. Si la etiqueta no calza, el mensaje vuelve a Catálogo." data-hint="Direct es coincidencia exacta de la etiqueta. Fanout la ignoraría y copiaría el mensaje a todas las colas. Durable es la definición del exchange y de la cola. El mensaje, además, va persistente. En la EC2 B el consumidor corre con RABBITMQ_DECLARE igual a false. Si preguntan si el enlace sigue en la máquina, el botón abre la terminal de la EC2 C." data-notes="Catálogo publica en un exchange. No tiene que saber el nombre de la cola. El nuestro se llama catalogo.exchange. Es direct y durable: la etiqueta categoria.creada tiene que coincidir completa, y ahí el mensaje cae en solicitudes.catalogo.queue. El exchange elige el destino. El mensaje lo guarda la cola. El vhost mesatech separa este proyecto del resto del broker. Hay un usuario para publicar y otro para leer, sin permiso de administrador. Si la etiqueta no calza, el mensaje vuelve a Catálogo.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">06 · Mensajería <small>Ari</small></div>
+          </div>
+          <div class="split split-deploy split-msg">
+            <div>
+              <p class="kicker anim">El productor no conoce la cola</p>
+              <h2 class="anim d1">Catálogo no escribe en la cola.</h2>
+              <p class="lede anim d2">Catálogo no elige la cola. Publica con la etiqueta <code>categoria.creada</code>. RabbitMQ deja el mensaje en la cola de Solicitudes porque esa etiqueta coincide.</p>
+              <div class="stack stack-tight anim d3">
+                <article class="stack-row"><span class="lane">Vhost</span><div><strong><code>mesatech</code></strong><p>Separa las colas de este proyecto de cualquier otra del mismo broker</p></div></article>
+                <article class="stack-row"><span class="lane">Exchange</span><div><strong><code>catalogo.exchange</code></strong><p>Recibe el aviso y elige la cola. No lo guarda</p></div></article>
+                <article class="stack-row"><span class="lane">Etiqueta</span><div><strong><code>categoria.creada</code></strong><p>Tiene que coincidir completa. Si no, el aviso vuelve a Catálogo</p></div></article>
+                <article class="stack-row"><span class="lane">Cola</span><div><strong><code>solicitudes.catalogo.queue</code></strong><p>Aquí espera el JSON, en orden, hasta que Solicitudes lo lea</p></div></article>
+                <article class="stack-row"><span class="lane">Usuarios</span><div><strong><code>catalogo_publicador</code> · <code>solicitudes_consumidor</code></strong><p>Quien publica no administra. Quien lee no puede publicar</p></div></article>
+              </div>
+            </div>
+            <div class="deploy-shots deploy-single">
+              <figure class="shot anim d3">
+                <div class="shot-card frame-browser">
+                  <div class="frame-bar"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url">RabbitMQ · Queues and Streams · solicitudes.catalogo.queue</span></div>
+                  <button type="button" class="shot-zoom" aria-label="Ampliar captura" data-zoom="img/capturas/ep2/nic-05-rabbit-binding.png">
+                    <img src="img/capturas/ep2/nic-05-rabbit-binding.png" alt="Consola de RabbitMQ: cola solicitudes.catalogo.queue durable en el vhost mesatech, enlazada a catalogo.exchange con categoria.creada" />
+                    <span class="shot-hint"><svg class="ico"><use href="#i-zoom"></use></svg></span>
+                  </button>
+                </div>
+                <figcaption>La consola muestra el enlace: catalogo.exchange entrega categoria.creada a la cola de Solicitudes.</figcaption>
+                <button type="button" class="support" data-shots='[{"src":"img/capturas/ep3/rabbit-ec2.png","alt":"Terminal de la EC2 C: binding categoria.creada en el vhost mesatech","cap":"EC2 C. El binding categoria.creada está en el vhost mesatech. El primer docker compose se ejecutó fuera de la carpeta."}]'>Ver el enlace en la EC2 C</button>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-section="Contrato" data-who="Giannina" data-time="50 s" data-say="Catálogo y Solicitudes se compilan aparte, así que lo único que comparten es este JSON, versión 1.0. En la tabla hay cinco campos. eventId es este envío. tipoEvento es categoria.creada. fechaEvento va en UTC. categoriaId es el mismo número en las dos bases. nombre es lo que ve el técnico. El mensaje puede llegar dos veces: Solicitudes actualiza la fila por categoriaId. Si falta un campo, lo rechaza. En P2, el id 1 y Redes-EP2-AWS quedaron iguales. Esto es el aviso de la categoría, por RabbitMQ. El acuerdo de Kafka lo vemos en hechos: tres tópicos, un JSON válido y uno inválido." data-hint="Contrato versión 1.0. La actualización es por categoriaId, no por eventId. Renombrar un campo obliga a subir la versión y a cambiar los dos servicios. Los seis JSON de Kafka están en la lámina de hechos." data-notes="Catálogo y Solicitudes se compilan aparte, así que lo único que comparten es este JSON, versión 1.0. En la tabla hay cinco campos. eventId es este envío. tipoEvento es categoria.creada. fechaEvento va en UTC. categoriaId es el mismo número en las dos bases. nombre es lo que ve el técnico. El mensaje puede llegar dos veces: Solicitudes actualiza la fila por categoriaId. Si falta un campo, lo rechaza. En P2, el id 1 y Redes-EP2-AWS quedaron iguales. Esto es el aviso de la categoría, por RabbitMQ. El acuerdo de Kafka lo vemos en hechos: tres tópicos, un JSON válido y uno inválido.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">07 · Contrato <small>Giannina</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">Ya no comparten la llamada</p>
+            <h2 class="anim d1">El acuerdo es el JSON, no el código.</h2>
+            <p class="lede anim d2">Antes se entendían por la respuesta de la API. Ahora solo comparten este mensaje. La entrega es al menos una vez: si el mismo id llega de nuevo, se actualiza la fila.</p>
+          </div>
+          <div class="contract">
+            <table class="sg-table field-table anim d2">
+              <thead><tr><th>Campo</th><th>Tipo</th><th>Regla</th></tr></thead>
+              <tbody>
+                <tr><td><code>eventId</code></td><td>String</td><td>Identifica este envío</td></tr>
+                <tr><td><code>tipoEvento</code></td><td>String</td><td>Solo se acepta <code>categoria.creada</code></td></tr>
+                <tr><td><code>fechaEvento</code></td><td>Instant</td><td>Cuándo se publicó, en UTC</td></tr>
+                <tr><td><code>categoriaId</code></td><td>Long</td><td>El mismo número en las dos bases</td></tr>
+                <tr><td><code>nombre</code></td><td>String</td><td>El texto que ve el técnico en el formulario</td></tr>
+              </tbody>
+            </table>
+            <figure class="shot code-shot anim d3">
+              <div class="shot-card frame-terminal">
+                <div class="frame-bar"><span class="frame-dots"><i></i><i></i><i></i></span>JSON · routing key categoria.creada<span class="frame-tag">Contrato v1.0</span></div>
+<pre class="code"><span class="p">{</span>
+  <span class="k">"eventId"</span>: <span class="s">"be46e6ed-e156-4a91-9b88-44ab7606283a"</span>,
+  <span class="k">"tipoEvento"</span>: <span class="s">"categoria.creada"</span>,
+  <span class="k">"fechaEvento"</span>: <span class="s">"2026-11-04T03:34:20Z"</span>,
+  <span class="k">"categoriaId"</span>: <span class="n">1</span>,
+  <span class="k">"nombre"</span>: <span class="s">"Redes-EP2-AWS"</span>
+<span class="p">}</span></pre>
+              </div>
+              <figcaption>En P2, el id 1 y el nombre Redes-EP2-AWS quedaron iguales en las dos bases. Si falta un campo, Solicitudes rechaza el aviso.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide slide-jwt slide-acks" data-section="Confirmaciones" data-who="Nico" data-time="55 s" data-say="Recibir el mensaje no es lo mismo que haberlo guardado. Hay dos confirmaciones, y cada una cubre un tramo. En Catálogo usamos publisher confirms: RabbitMQ avisa si recibió el mensaje. Si la etiqueta no tiene cola, lo devuelve. Eso es returned. En Solicitudes, Skarlett dejó la confirmación a mano, y solo después de guardar la copia en PostgreSQL. Si se confirma antes y la base falla, la categoría se pierde. Si el JSON está mal, no se reencola, porque leerlo de nuevo da el mismo error. En Rabbit ese inválido no se archiva. En Kafka, Solicitudes sí lo deja en la cola de rechazados. Si falla el guardado, el mensaje vuelve a la cola. Si llega dos veces, queda una sola fila." data-hint="Confirm significa que el broker recibió el mensaje. Ack significa que la copia ya está en PostgreSQL. Sin outbox: en P7, con el broker caído, Catálogo responde 503 y la fila queda solo en su base." data-notes="Recibir el mensaje no es lo mismo que haberlo guardado. Hay dos confirmaciones, y cada una cubre un tramo. En Catálogo usamos publisher confirms: RabbitMQ avisa si recibió el mensaje. Si la etiqueta no tiene cola, lo devuelve. Eso es returned. En Solicitudes, Skarlett dejó la confirmación a mano, y solo después de guardar la copia en PostgreSQL. Si se confirma antes y la base falla, la categoría se pierde. Si el JSON está mal, no se reencola, porque leerlo de nuevo da el mismo error. En Rabbit ese inválido no se archiva. En Kafka, Solicitudes sí lo deja en la cola de rechazados. Si falla el guardado, el mensaje vuelve a la cola. Si llega dos veces, queda una sola fila.">
+          <div class="deco deco-jwt" aria-hidden="true"><img src="img/corporativas/mesatech-gateway-identidad.png" alt="" /></div>
+          <div class="deco deco-jwt-scrim" aria-hidden="true"></div>
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">08 · Confirmaciones <small>Nico</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">Dos tramos, dos confirmaciones</p>
+            <h2 class="anim d1">Recibir el aviso no es haberlo guardado.</h2>
+          </div>
+          <div class="gates anim d2">
+            <div class="gate">
+              <span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span>
+              <strong>Publicador · Catálogo</strong>
+              <span>Catálogo sabe si RabbitMQ recibió el aviso. Si la etiqueta no tiene cola, el broker se lo devuelve.</span>
+              <span class="pill">En código y en AWS · Nicolás</span>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="gate">
+              <span class="mark"><svg class="ico"><use href="#i-db"></use></svg></span>
+              <strong>Consumidor · Solicitudes</strong>
+              <span>Solicitudes confirma solo cuando la copia ya está en su base. Si confirma antes y la base falla, la categoría se pierde.</span>
+              <span class="pill">En código y en AWS · Skarlett</span>
+            </div>
+          </div>
+          <div class="outcomes anim d3">
+            <article class="outcome tone-ok"><b>basicAck</b><strong>Copia guardada</strong><span>La fila ya está en PostgreSQL. Recién ahí RabbitMQ borra el aviso.</span></article>
+            <article class="outcome"><b>nack · sin reencolar</b><strong>JSON inválido</strong><span>En Rabbit, releerlo da el mismo error y se descarta. En Kafka, Solicitudes lo archiva.</span></article>
+            <article class="outcome"><b>nack · reencolar</b><strong>Falla al guardar</strong><span>La base no respondió. El aviso vuelve a la cola para intentarlo de nuevo.</span></article>
+            <article class="outcome"><b>upsert</b><strong>Mismo categoriaId</strong><span>El aviso puede llegar dos veces. La segunda deja una sola fila.</span></article>
+          </div>
+          <p class="src-note anim d4">Dos confirmaciones distintas. En Rabbit no hay DLQ. En Kafka, Solicitudes archiva el inválido.</p>
+        </section>
+
+        <section class="slide" data-section="Continuidad" data-who="Giannina" data-time="45 s" data-say="La petición de la persona sigue en línea. React pide el token a Entra ID, el Gateway lo reenvía y el BFF revisa token y rol. Sin token, el BFF responde 401. Sin el rol, 403. v1 y v2 siguen las dos. Las categorías del formulario salen de la copia local, por GET /v1/solicitudes/categorias. La ruta publicada es ANY /{proxy+}. El 1 de diciembre, sin token, la invoke URL respondió 401 a las 13:15. Con token de Administrador, 200 a las 13:28. El token lo revisa el BFF." data-hint="401 es falta de identidad. 403 es que el rol no alcanza. 409 es una transición no permitida. El 401 lo produce el BFF. El Gateway no valida el token. Las capturas del 4 de noviembre tenían el BFF en el PC. Clic en la captura: el 401, el 200 con token, la ruta del Gateway y el CORS." data-notes="La petición de la persona sigue en línea. React pide el token a Entra ID, el Gateway lo reenvía y el BFF revisa token y rol. Sin token, el BFF responde 401. Sin el rol, 403. v1 y v2 siguen las dos. Las categorías del formulario salen de la copia local, por GET /v1/solicitudes/categorias. La ruta publicada es ANY /{proxy+}. El 1 de diciembre, sin token, la invoke URL respondió 401 a las 13:15. Con token de Administrador, 200 a las 13:28. El token lo revisa el BFF.">
+          <div class="deco deco-side" aria-hidden="true"><img src="img/corporativas/mesatech-tres-roles.png" alt="" /></div>
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">09 · Continuidad <small>Giannina</small></div>
+          </div>
+          <div class="split split-cont">
+            <div>
+              <p class="kicker anim">El portal sigue igual</p>
+              <h2 class="anim d1">La petición del usuario sigue en línea.</h2>
+              <p class="lede anim d2">Quien usa el portal sigue esperando la respuesta. Las categorías del formulario salen de la copia que ya llegó, no de una llamada a Catálogo en ese momento.</p>
+              <div class="stack stack-tight anim d2">
+                <article class="stack-row"><span class="lane">Front</span><div><strong>React + MSAL</strong><p>Pide el token a Entra ID y lo manda en cada petición</p></div></article>
+                <article class="stack-row lane-entra"><span class="lane">Identidad</span><div><strong>Microsoft Entra ID</strong><p>Distingue cliente, operador y administrador</p></div></article>
+                <article class="stack-row"><span class="lane">Borde</span><div><strong>API Gateway</strong><p>Única entrada pública. Reenvía. No valida el token</p></div></article>
+                <article class="stack-row lane-entra"><span class="lane">Orquesta</span><div><strong>BFF :8080</strong><p>Vuelve a revisar token y rol. No tiene base</p></div></article>
+                <article class="stack-row"><span class="lane">Contratos</span><div><strong>v1 y v2</strong><p>«Mis solicitudes» sigue en las dos versiones</p></div></article>
+              </div>
+            </div>
+            <div class="cont-side anim d3">
+              <div class="route-card">
+                <span class="scene-label">Ruta nueva en BFF</span>
+                <p><code>GET /v1/solicitudes/categorias</code></p>
+                <span>ANY /{proxy+} reenvía este GET al BFF. El 1-dic, sin token, 401 a las 13:15. Con Administrador, 200 a las 13:28.</span>
+              </div>
+              <figure class="shot">
+                <div class="shot-card frame-browser">
+                  <div class="frame-bar"><span class="frame-dots"><i></i><i></i><i></i></span>1 dic · 13:15 · sin token</div>
+                  <button type="button" class="shot-zoom" aria-label="Ampliar capturas de continuidad" data-shots='[{"src":"img/capturas/ep3/401-sin-token.jpg","alt":"Invoke URL de /v1/solicitudes sin Authorization: 401 a las 13:15","cap":"1 de diciembre, 13:15. Sin token, la invoke URL respondió 401. El BFF estaba en la EC2 A."},{"src":"img/capturas/ep3/200-headers.png","alt":"Respuesta HTTP 200 OK el 1 de diciembre a las 16:27 GMT","cap":"1 de diciembre, 13:28. Con token de Administrador, la misma ruta respondió 200. El token no está en la captura."},{"src":"img/capturas/ep3/gw-integracion.png","alt":"Integración ANY /{proxy+} hacia el BFF en el puerto 8080","cap":"La ruta ANY /{proxy+} reenvía al BFF, puerto 8080. El Gateway no valida el token."},{"src":"img/capturas/ep3/cors.png","alt":"CORS del Gateway con origen http://localhost:3000","cap":"CORS del Gateway. El origen permitido es http://localhost:3000. Métodos GET, POST, PATCH, PUT, DELETE y OPTIONS."}]'>
+                    <img src="img/capturas/ep3/401-sin-token.jpg" alt="Invoke URL de /v1/solicitudes sin Authorization: 401 a las 13:15, con el BFF en la EC2 A" />
+                    <span class="shot-hint"><svg class="ico"><use href="#i-zoom"></use></svg></span>
+                  </button>
+                </div>
+                <figcaption>1 de diciembre, 13:15, sin token. Clic para ver el 200, la ruta y el CORS.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide-checks" data-section="Pruebas" data-who="Skarlett" data-time="45 s" data-say="Estas pruebas las corrimos en AWS el 4 de noviembre. Para hoy alcanzan tres. P3: con Solicitudes detenido, el mensaje espera en la cola. P4: al volver, guarda la copia y recién ahí confirma. P7: con RabbitMQ apagado, el alta responde 503. La categoría queda en Catálogo y no se publica sola después. Las otras cinco están en la lámina. Un clic abre la captura." data-hint="P7 es el caso para la defensa: 503, fila solo en Catálogo, sin outbox. P2 y P8 son de la etapa anterior, con el BFF en el PC. El 1 de diciembre el BFF ya estaba en la EC2 A. Clic en cualquier tarjeta abre la captura; si hay más de una, la flecha pasa a la siguiente." data-notes="Estas pruebas las corrimos en AWS el 4 de noviembre. Para hoy alcanzan tres. P3: con Solicitudes detenido, el mensaje espera en la cola. P4: al volver, guarda la copia y recién ahí confirma. P7: con RabbitMQ apagado, el alta responde 503. La categoría queda en Catálogo y no se publica sola después. Las otras cinco están en la lámina. Un clic abre la captura.">
+          <div class="deco deco-checks" aria-hidden="true"><img src="img/corporativas/mesatech-nueve-chequeos.png" alt="" /></div>
+          <div class="deco deco-checks-scrim" aria-hidden="true"></div>
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo-white.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">10 · Pruebas <small>Skarlett</small></div>
+          </div>
+          <div class="lead lead-row">
+            <div>
+              <p class="kicker anim">4 de noviembre, en AWS</p>
+              <h2 class="anim d1">Espera, confirmación y caída.</h2>
+            </div>
+            <p class="proof-lede anim d1">Tres para la defensa, del 4 de noviembre. Las otras cinco quedan abajo, con su captura.</p>
+          </div>
+          <div class="proof-scene anim d2">
+            <div class="proof-hop">
+              <span class="mark"><svg class="ico"><use href="#i-db"></use></svg></span>
+              <div><strong>Guarda</strong><small>Catálogo publica y sigue</small></div>
+            </div>
+            <div class="proof-hop">
+              <span class="mark"><svg class="ico"><use href="#i-mail"></use></svg></span>
+              <div><strong>Espera</strong><small>El aviso aguanta en la cola</small></div>
+            </div>
+            <div class="proof-hop">
+              <span class="mark"><svg class="ico"><use href="#i-check"></use></svg></span>
+              <div><strong>Confirma</strong><small>El ack va después de guardar</small></div>
+            </div>
+            <div class="proof-hop is-fall">
+              <span class="mark"><svg class="ico"><use href="#i-alert"></use></svg></span>
+              <div><strong>Cae</strong><small>Sin broker, el alta es 503</small></div>
+            </div>
+            <span class="proof-packet" aria-hidden="true"></span>
+          </div>
+          <div class="proof-grid anim d3">
+            <div class="proof-main">
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p3-cola-ready.png","alt":"P3: un aviso Ready y cero consumidores","cap":"P3 · La cola quedó con 1 Ready y 0 consumidores. El aviso espera."},{"src":"img/capturas/ep2/p3-react-detenido.jpg","alt":"P3: React no puede recargar porque Solicitudes está detenido","cap":"P3 · La recarga de React falla porque Solicitudes está caído. El alta en Catálogo sí quedó."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-clock"></use></svg></span><span><b>P3</b><strong>En espera</strong></span></span>
+              <span class="proof-body">Solicitudes detenido: 1 aviso Ready y todavía sin fila local.</span>
+              <span class="proof-more">2 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p3-cola-ready.png" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p4-consumo-diferido.png","alt":"P4: el consumidor guarda la copia y la cola vuelve a cero","cap":"P4 · Al volver, persistió Soporte-EP2-AWS y la cola quedó en 0. El ack fue después de guardar."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-check"></use></svg></span><span><b>P4</b><strong>Ack después</strong></span></span>
+              <span class="proof-body">Al volver, guardó la copia y recién entonces confirmó.</span>
+              <span class="proof-more">1 captura</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p4-consumo-diferido.png" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+<button type="button" class="proof-card is-fall" data-shots='[{"src":"img/capturas/ep2/p7-react-503.jpg","alt":"P7: React muestra Service Unavailable 503 con RabbitMQ detenido","cap":"P7 · Con RabbitMQ detenido, crear la categoría responde 503."},{"src":"img/capturas/ep2/p7-catalogo-guardada.jpg","alt":"P7: la categoría quedó en Catálogo y no tiene copia","cap":"P7 · Sin-broker-P7-AWS quedó en Catálogo. En Solicitudes no hay copia: el aviso nunca entró a la cola."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-alert"></use></svg></span><span><b>P7</b><strong>Sin broker</strong></span></span>
+              <span class="proof-body">El alta responde 503. Queda en Catálogo y no existe copia.</span>
+              <span class="proof-more">2 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p7-react-503.jpg" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+            </div>
+            <div class="proof-rest">
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p1-ec2-b.png","alt":"P1: ms-solicitudes activo en la EC2 B","cap":"P1 · La EC2 B corre ms-solicitudes, conectado a su RDS y a RabbitMQ."},{"src":"img/capturas/ep2/p1-rds-solicitudes.png","alt":"P1: tablas de la RDS de solicitudes","cap":"P1 · La base de Solicitudes es otra: categorias_locales y solicitudes, separadas de Catálogo."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-server"></use></svg></span><span><b>P1</b><strong>Separación</strong></span></span>
+              <span class="proof-body">Máquinas y bases distintas.</span>
+              <span class="proof-more">2 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p1-ec2-b.png" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p2-react-categoria.jpg","alt":"P2: React confirma la categoría Redes-EP2-AWS","cap":"P2 · React confirma Redes-EP2-AWS. El BFF corría en el PC, por túnel SSH."},{"src":"img/capturas/ep2/p2-aws-flujo.png","alt":"P2: el mismo id en Catálogo y en Solicitudes","cap":"P2 · El publicador envió el id 1 y el consumidor guardó ese mismo id."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><span><b>P2</b><strong>Mismo id</strong></span></span>
+              <span class="proof-body">El mismo id en las dos bases.</span>
+              <span class="proof-more">2 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p2-react-categoria.jpg" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p5-broker-recreado.png","alt":"P5: contenedor nuevo y el aviso sigue en la cola","cap":"P5 · Otro contenedor, el mismo hostname y el mismo volumen. El aviso seguía Ready."},{"src":"img/capturas/ep2/p5-despues.png","alt":"P5: al volver el consumidor la fila queda en la RDS","cap":"P5 · Al iniciar el consumidor, la categoría quedó en la RDS y la cola volvió a 0."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-hex"></use></svg></span><span><b>P5</b><strong>En disco</strong></span></span>
+              <span class="proof-body">El aviso sigue en la cola.</span>
+              <span class="proof-more">2 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p5-broker-recreado.png" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p6-despues.png","alt":"P6: las filas siguen después de reiniciar los JAR","cap":"P6 · Después del reinicio, categorias_locales sigue con las mismas filas."},{"src":"img/capturas/ep2/p6-react-catalogo.jpg","alt":"P6: React sigue listando las categorías ya guardadas","cap":"P6 · React sigue listando Redes-EP2-AWS y Soporte-EP2-AWS desde la RDS de Catálogo."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-code"></use></svg></span><span><b>P6</b><strong>Las filas quedan</strong></span></span>
+              <span class="proof-body">Reiniciar no las borra.</span>
+              <span class="proof-more">2 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p6-react-catalogo.jpg" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+<button type="button" class="proof-card" data-shots='[{"src":"img/capturas/ep2/p8-401.png","alt":"P8: sin token, BFF y Gateway responden 401","cap":"P8 · Sin token, BFF y Gateway responden 401. El BFF corría en el PC, por túnel."},{"src":"img/capturas/ep2/p8-403-v2.jpg","alt":"P8: el cliente recibe 403 y v1/v2 responden 200","cap":"P8 · Rol cliente: 403 en la bandeja. Con token, v1 y v2 de Mis solicitudes responden 200."},{"src":"img/capturas/ep2/p8-form-categoria.jpg","alt":"P8: el formulario ofrece la categoría copiada por el aviso","cap":"P8 · El formulario ofrece la categoría que llegó por el aviso."}]'>
+              <span class="proof-head"><span class="mark"><svg class="ico"><use href="#i-shield"></use></svg></span><span><b>P8</b><strong>La puerta</strong></span></span>
+              <span class="proof-body">Sin token 401, cliente 403, y v1/v2 en 200.</span>
+              <span class="proof-more">3 capturas</span>
+              <span class="proof-peek" aria-hidden="true"><img src="img/capturas/ep2/p8-401.png" alt="" /><span class="proof-zoom"><svg class="ico"><use href="#i-zoom"></use></svg></span></span>
+            </button>
+            </div>
+          </div>
+          <p class="proof-note anim d4">P2 y P8 usaron el BFF en el PC, por túnel. El 1 de diciembre el BFF ya estaba en la EC2 A.</p>
+        </section>
+
+        <section class="slide slide-ep3" data-section="Diciembre" data-who="Skarlett" data-time="40 s" data-say="El 2 de diciembre lo hicimos desde React, con rol Administrador, como lo haría la persona. Creamos la categoría EP3-captura-SKA3. Al crear la solicitud, esa categoría ya estaba en la lista: la copia por RabbitMQ había llegado. Quedó CREADA, con esa categoría y prioridad Alta. La bandeja que guardamos es la versión 1. La versión 2 la vimos en la misma sesión y no quedó en archivo. Esta pantalla muestra la solicitud. El ACK sí quedó escrito: solicitud-3, partición 0, offset 58, nivel 4, preferente. Foto de ese log, no hay." data-hint="Si preguntan por v2: se recorrió Mis solicitudes y no hay captura propia. Si preguntan por el evento: el ACK y la fila están en el archivo de resultados del 2 de diciembre. No hay foto del log. El botón abre EN_PROCESO y RESUELTA." data-notes="El 2 de diciembre lo hicimos desde React, con rol Administrador, como lo haría la persona. Creamos la categoría EP3-captura-SKA3. Al crear la solicitud, esa categoría ya estaba en la lista: la copia por RabbitMQ había llegado. Quedó CREADA, con esa categoría y prioridad Alta. La bandeja que guardamos es la versión 1. La versión 2 la vimos en la misma sesión y no quedó en archivo. Esta pantalla muestra la solicitud. El ACK sí quedó escrito: solicitud-3, partición 0, offset 58, nivel 4, preferente. Foto de ese log, no hay.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">11 · 2 de diciembre <small>Skarlett</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">Desde la aplicación</p>
+            <h2 class="anim d1">La categoría llegó, y con ella se creó la solicitud.</h2>
+          </div>
+          <div class="ep3-grid ep3-proof ep3-fill anim d2">
+            <figure>
+              <header class="ep3-step">
+                <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                <div><strong>Categoría</strong><em>EP3-captura-SKA3</em></div>
+              </header>
+              <button type="button" class="shot-zoom" aria-label="Ampliar la categoría" data-zoom="img/capturas/ep3/ska3-categoria.png">
+                <img src="img/capturas/ep3/ska3-categoria.png" alt="Categoría EP3-captura-SKA3 creada en Catálogo" />
+              </button>
+              <figcaption>Categoría EP3-captura-SKA3 en Catálogo.</figcaption>
+            </figure>
+            <figure class="is-wait">
+              <header class="ep3-step">
+                <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+                <div>
+                  <strong>La copia llegó</strong>
+                  <em>Ya estaba en la lista</em>
+                  <span class="ep3-packet" aria-hidden="true"><i></i></span>
+                </div>
+              </header>
+              <button type="button" class="shot-zoom" aria-label="Ampliar la solicitud" data-zoom="img/capturas/ep3/ska3-solicitud.png">
+                <img src="img/capturas/ep3/ska3-solicitud.png" alt="Solicitud CREADA con esa categoría y prioridad Alta" />
+              </button>
+              <figcaption>Solicitud CREADA, prioridad Alta. La categoría ya estaba en la lista.</figcaption>
+            </figure>
+            <figure class="is-ok">
+              <header class="ep3-step">
+                <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <div><strong>Solicitud CREADA</strong><em>Prioridad Alta · bandeja v1</em></div>
+              </header>
+              <button type="button" class="shot-zoom" aria-label="Ampliar la bandeja" data-zoom="img/capturas/ep3/ska3-bandeja.png">
+                <img src="img/capturas/ep3/ska3-bandeja.png" alt="Bandeja versión 1 con la sesión de Administrador" />
+              </button>
+              <figcaption>Bandeja v1. La v2 se recorrió y no tiene archivo propio.</figcaption>
+            </figure>
+          </div>
+          <p class="ep3-note anim d4">Esta pantalla muestra la solicitud. El ACK está escrito: key solicitud-3, partición 0, offset 58, nivel 4, PREFERENTE. No hay foto de ese log. <button type="button" class="support" data-shots='[{"src":"img/capturas/ep3/ska3-11-en-proceso.png","alt":"Bandeja v1 con el folio 0003 en estado EN_PROCESO","cap":"Bandeja v1, folio 0003, EN_PROCESO. Key solicitud-3, partición 0, offset 3. Sigue en atención."},{"src":"img/capturas/ep3/ska3-11-resuelta.png","alt":"Bandeja v1 con el folio 0003 en estado RESUELTA","cap":"Bandeja v1, folio 0003, RESUELTA. Key solicitud-3, partición 0, offset 4. Sale de atención."}]'>Ver el cambio de estado.</button></p>
+        </section>
+
+        <section class="slide slide-ep3" data-section="Seguimiento" data-who="Nico" data-time="40 s" data-say="Lo de Rabbit sigue. Kafka es otra cosa, y en Catálogo me tocó la prioridad. La petición de la persona sigue en línea. RabbitMQ sigue llevando la categoría de Catálogo a Solicitudes. Cada servicio publica lo que le pasa a sus datos y después lo lee para guardarlo en su base. Son tres tópicos, de tres particiones, con factor de replicación 1. acks=all avisa que el líder escribió el mensaje. Con un solo broker no hay otra copia. La fila queda cuando el consumidor confirma, después de guardar." data-hint="Si preguntan quién valida el token: el BFF, no el Gateway. Kafka y Rabbit usan la IP privada. acks=all no es la fila en RDS." data-notes="Lo de Rabbit sigue. Kafka es otra cosa, y en Catálogo me tocó la prioridad. La petición de la persona sigue en línea. RabbitMQ sigue llevando la categoría de Catálogo a Solicitudes. Cada servicio publica lo que le pasa a sus datos y después lo lee para guardarlo en su base. Son tres tópicos, de tres particiones, con factor de replicación 1. acks=all avisa que el líder escribió el mensaje. Con un solo broker no hay otra copia. La fila queda cuando el consumidor confirma, después de guardar.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">12 · Seguimiento <small>Nico</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">La etapa anterior sigue en pie</p>
+            <h2 class="anim d1">Rabbit se queda. Kafka entra.</h2>
+          </div>
+          <div class="ep3-grid anim d2">
+            <article class="ep3-card">
+              <h3><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>La petición sigue en línea</h3>
+              <dl>
+                <dt>Recorrido</dt>
+                <dd>React llama al Gateway. El Gateway reenvía. El BFF valida el token y el rol.</dd>
+                <dt>Sin token</dt>
+                <dd>401 a las 13:15. Con Administrador, 200 a las 13:28. Sin el rol, 403.</dd>
+                <dt>Dónde vive</dt>
+                <dd>El BFF está en la EC2 A, puerto 8080. No tiene base propia.</dd>
+              </dl>
+            </article>
+            <article class="ep3-card">
+              <h3><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></span>RabbitMQ se mantiene</h3>
+              <dl>
+                <dt>Hecho</dt>
+                <dd>Catálogo publica <code>categoria.creada</code> en <code>catalogo.exchange</code>.</dd>
+                <dt>Destino</dt>
+                <dd>La cola <code>solicitudes.catalogo.queue</code>. Solicitudes guarda la copia.</dd>
+                <dt>Dónde vive</dt>
+                <dd>EC2 C, puerto 5672. Kafka no hace este viaje.</dd>
+              </dl>
+            </article>
+            <article class="ep3-card is-new">
+              <h3><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-flow"></use></svg></span>Kafka entra</h3>
+              <dl>
+                <dt>Hechos</dt>
+                <dd>Tres tópicos. Cada uno con tres particiones. Factor de replicación 1.</dd>
+                <dt>Key</dt>
+                <dd>Junta los eventos de la misma solicitud o de la misma prioridad.</dd>
+                <dt>Dónde vive</dt>
+                <dd>EC2 D. Bootstrap <code>172.31.19.10:9092</code>.</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="ep3-ack anim d3">
+            <span><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg>acks=all · el líder escribió</span>
+            <span class="ep3-path-link" aria-hidden="true"></span>
+            <span class="is-ok"><svg class="ico" aria-hidden="true"><use href="#i-db"></use></svg>la fila queda al confirmar</span>
+          </div>
+        </section>
+
+        <section class="slide slide-ep3 slide-hechos" data-section="Hechos" data-who="Giannina" data-time="55 s" data-say="Acá está el acuerdo de Kafka. Tres tópicos, y cada uno tiene un JSON que pasa y otro que no. La key va aparte del JSON: junta lo de la misma solicitud, o de la misma prioridad. En la primera tarjeta, nivel 4 o 5 es preferente y del 1 al 3 es normal. En la segunda, RESUELTA o CERRADA sale de atención, y otro estado válido sigue. En la tercera, si el texto ya normalizado queda igual, es una corrección de formato. Si el texto cambia, es revisión. El inválido no escribe fila. El válido que viene después, con la misma key, sí. Para seguir un eventId lo buscamos en el log, vemos la key, la partición y el offset, y miramos la fila en la base de ese servicio." data-hint="Grupos: mesatech-solicitudes-kafka y mesatech-catalogo-kafka. Tópicos: mesatech.solicitud.creada, mesatech.solicitud.estado y mesatech.catalogo.prioridad. Keys: solicitud-{id} y prioridad-{id}. Solicitudes archiva el inválido en mesatech.dlq.eventos. Catálogo lo confirma y lo descarta. Solicitudes ignora un eventId repetido. En Catálogo, cada evento válido de prioridad inserta una fila. Los seis JSON están en contratos-json." data-notes="Acá está el acuerdo de Kafka. Tres tópicos, y cada uno tiene un JSON que pasa y otro que no. La key va aparte del JSON: junta lo de la misma solicitud, o de la misma prioridad. En la primera tarjeta, nivel 4 o 5 es preferente y del 1 al 3 es normal. En la segunda, RESUELTA o CERRADA sale de atención, y otro estado válido sigue. En la tercera, si el texto ya normalizado queda igual, es una corrección de formato. Si el texto cambia, es revisión. El inválido no escribe fila. El válido que viene después, con la misma key, sí. Para seguir un eventId lo buscamos en el log, vemos la key, la partición y el offset, y miramos la fila en la base de ese servicio.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">13 · Hechos <small>Giannina</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">El acuerdo de esta etapa</p>
+            <h2 class="anim d1">Tópico, key y regla.</h2>
+          </div>
+          <div class="ep3-grid anim d2">
+            <article class="ep3-card is-new">
+              <h3><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Solicitud creada</h3>
+              <dl>
+                <dt>Tópico</dt>
+                <dd><code>mesatech.solicitud.creada</code></dd>
+                <dt>Key</dt>
+                <dd><code>solicitud-{id}</code></dd>
+                <dt>Regla</dt>
+                <dd>Nivel 4 o 5: atención preferente. Del 1 al 3: atención normal.</dd>
+                <dt>Queda en</dt>
+                <dd><code>seguimiento_solicitud</code></dd>
+                <div class="ep3-split" aria-hidden="true"><span class="is-hot">4–5 preferente</span><span>1–3 normal</span></div>
+              </dl>
+            </article>
+            <article class="ep3-card is-new">
+              <h3><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-flow"></use></svg></span>Cambio de estado</h3>
+              <dl>
+                <dt>Tópico</dt>
+                <dd><code>mesatech.solicitud.estado</code></dd>
+                <dt>Key</dt>
+                <dd><code>solicitud-{id}</code></dd>
+                <dt>Regla</dt>
+                <dd>RESUELTA o CERRADA sale de atención. Otro estado válido sigue.</dd>
+                <dt>Queda en</dt>
+                <dd><code>historial_estado_solicitud</code></dd>
+                <div class="ep3-split" aria-hidden="true"><span class="is-hot">RESUELTA · CERRADA</span><span>otro estado sigue</span></div>
+              </dl>
+            </article>
+            <article class="ep3-card is-new">
+              <h3><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg></span>Nombre de prioridad</h3>
+              <dl>
+                <dt>Tópico</dt>
+                <dd><code>mesatech.catalogo.prioridad</code></dd>
+                <dt>Key</dt>
+                <dd><code>prioridad-{id}</code></dd>
+                <dt>Regla</dt>
+                <dd>Mismo texto normalizado: corrección. Si el texto cambia: revisión.</dd>
+                <dt>Queda en</dt>
+                <dd><code>auditoria_prioridad</code></dd>
+                <div class="ep3-split" aria-hidden="true"><span>mismo texto · corrección</span><span class="is-hot">texto distinto · revisión</span></div>
+              </dl>
+            </article>
+          </div>
+          <p class="ep3-note anim d3">El inválido no escribe la fila. El válido siguiente, con la misma key, sí. Solicitudes archiva el inválido. Catálogo lo confirma y lo descarta.</p>
+        </section>
+
+        <section class="slide slide-ep3 slide-lectura" data-section="Lectura" data-who="Skarlett" data-time="50 s" data-say="Si nos pasan un eventId, tenemos que poder decir qué pasó. El 29 de noviembre, en la EC2 B, operacion.jsonl dejó 188 líneas. La key 910001, partición 0, offset 0, quedó preferente, nivel 5. El offset 1 repite el eventId y se ignora: llegó dos veces y la fila es una. La key 910002 llegó con nivel 9 y se fue a la cola de rechazados. El offset siguiente, válido, sí se guardó. La key 910003 llegó con FINALIZADA, que no es un estado, y también se fue a esa cola. El válido siguiente pasó de EN_PROCESO a RESUELTA y salió de atención. Esos los publicamos para la prueba. No salieron del clic en React del 2 de diciembre." data-hint="La cola es mesatech.dlq.eventos, dos mensajes, partición 1. El corte del final es el timeout de 8 segundos del consumidor de consola. 930001 cayó en la partición 2 y es atención normal." data-notes="Si nos pasan un eventId, tenemos que poder decir qué pasó. El 29 de noviembre, en la EC2 B, operacion.jsonl dejó 188 líneas. La key 910001, partición 0, offset 0, quedó preferente, nivel 5. El offset 1 repite el eventId y se ignora: llegó dos veces y la fila es una. La key 910002 llegó con nivel 9 y se fue a la cola de rechazados. El offset siguiente, válido, sí se guardó. La key 910003 llegó con FINALIZADA, que no es un estado, y también se fue a esa cola. El válido siguiente pasó de EN_PROCESO a RESUELTA y salió de atención. Esos los publicamos para la prueba. No salieron del clic en React del 2 de diciembre.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">14 · Lectura <small>Skarlett</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">29 de noviembre · EC2 B</p>
+            <h2 class="anim d1">El log dice qué pasó con cada key.</h2>
+          </div>
+          <div class="ep3-read anim d2">
+            <div class="ep3-grid" style="grid-template-columns: 1fr;">
+              <article class="ep3-card is-new">
+                <h3>910001 · partición 0</h3>
+                <dl>
+                  <div class="is-ok">
+                    <dt>Offset 0</dt>
+                    <dd>Guardado. Nivel 5. Atención preferente.</dd>
+                  </div>
+                  <div class="is-skip">
+                    <dt>Offset 1</dt>
+                    <dd>Mismo eventId. Se ignora. No hay otra fila.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="ep3-card is-new">
+                <h3>910002 · partición 1</h3>
+                <dl>
+                  <div class="is-bad">
+                    <dt>Offset 0</dt>
+                    <dd>Nivel 9. Va a mesatech.dlq.eventos.</dd>
+                  </div>
+                  <div class="is-ok">
+                    <dt>Offset 1</dt>
+                    <dd>Nivel 5. El válido siguiente se guarda.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="ep3-card is-new">
+                <h3>910003 · partición 1</h3>
+                <dl>
+                  <div class="is-bad">
+                    <dt>Offset 0</dt>
+                    <dd>FINALIZADA no existe. Va a la misma cola.</dd>
+                  </div>
+                  <div class="is-ok">
+                    <dt>Offset 1</dt>
+                    <dd>EN_PROCESO a RESUELTA. Sale de atención.</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+            <figure class="ep3-log">
+              <div class="ep3-log-bar" aria-hidden="true"><i></i>operacion.jsonl · 188 líneas</div>
+              <button type="button" class="shot-zoom" aria-label="Ampliar el log" data-zoom="img/capturas/ep3/log-operacion.png">
+                <img src="img/capturas/ep3/log-operacion.png" alt="Log de la EC2 B el 29 de noviembre a las 23:43, keys 910001, 910002 y 910003" />
+              </button>
+              <figcaption>EC2 B, 23:43. <button type="button" data-zoom="img/capturas/ep3/dlq.png">La cola de rechazados</button> tenía esos dos inválidos.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide slide-ep3" data-section="Atraso" data-who="Skarlett" data-time="40 s" data-say="Publicamos 90 mensajes solo en mesatech.solicitud.creada. El tópico de estado quedó en lag 0. El atraso era de ese tópico. Con 3 lectores, una partición cada uno: 26, 37 y 27, unos 3 segundos. Con 1 lector, las tres juntas: 30, 34 y 26, unos 4 segundos. Antes de esa marca el lag ya iba en 41, así que 90 dividido por 3 segundos no es la tasa. Cambia el reparto. Si una partición se queda atrás, se mira ese listener y esas keys. 940010 quedó en la partición 2, offsets 0 y 1, en orden." data-hint="910001 en la partición 0, 910002 en la 1 y 930001 en la 2. 930001 es atención normal. Si una partición se queda atrás, se mira ese listener y esas keys. El botón de la frase final abre el cierre en lag 0 y, con la flecha, la asignación de particiones." data-notes="Publicamos 90 mensajes solo en mesatech.solicitud.creada. El tópico de estado quedó en lag 0. El atraso era de ese tópico. Con 3 lectores, una partición cada uno: 26, 37 y 27, unos 3 segundos. Con 1 lector, las tres juntas: 30, 34 y 26, unos 4 segundos. Antes de esa marca el lag ya iba en 41, así que 90 dividido por 3 segundos no es la tasa. Cambia el reparto. Si una partición se queda atrás, se mira ese listener y esas keys. 940010 quedó en la partición 2, offsets 0 y 1, en orden.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">15 · Atraso <small>Skarlett</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">90 mensajes, un solo tópico</p>
+            <h2 class="anim d1">Lo que cambia es el reparto.</h2>
+          </div>
+          <div class="ep3-stage lag-board anim d2">
+            <div class="lag-compare">
+              <article>
+                <header>
+                  <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                  <div>
+                    <strong>3 lectores</strong>
+                    <em>Una partición por listener</em>
+                  </div>
+                  <time>23:29:37 – 23:29:40 · 3 s</time>
+                </header>
+                <ul class="tracks">
+                  <li><b>0</b><span class="rail"><i style="--n: 26">26</i></span></li>
+                  <li><b>1</b><span class="rail"><i style="--n: 37">37</i></span></li>
+                  <li><b>2</b><span class="rail"><i style="--n: 27">27</i></span></li>
+                </ul>
+              </article>
+              <article>
+                <header>
+                  <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
+                  <div>
+                    <strong>1 lector</strong>
+                    <em>Las tres particiones juntas</em>
+                  </div>
+                  <time>23:31:58 – 23:32:02 · 4 s</time>
+                </header>
+                <ul class="tracks">
+                  <li><b>0</b><span class="rail"><i style="--n: 30">30</i></span></li>
+                  <li><b>1</b><span class="rail"><i style="--n: 34">34</i></span></li>
+                  <li><b>2</b><span class="rail"><i style="--n: 26">26</i></span></li>
+                </ul>
+              </article>
+            </div>
+            <div class="part-strip">
+              <article>
+                <b>0</b>
+                <div><strong>910001</strong><em>Atención preferente</em></div>
+              </article>
+              <article class="is-mix">
+                <b>1</b>
+                <div><strong>910002</strong><em>Inválido y después válido</em></div>
+              </article>
+              <article>
+                <b>2</b>
+                <div><strong>930001</strong><em>Atención normal · 940010, offsets 0 y 1</em></div>
+              </article>
+            </div>
+          </div>
+          <p class="ep3-note anim d4">A las 23:29:36 el lag ya iba en 41. Por eso 90 dividido en 3 segundos no es la tasa. <button type="button" class="support" data-shots='[{"src":"img/capturas/ep3/lag-cierre.png","alt":"describe del grupo mesatech-solicitudes-kafka el 29 de noviembre a las 23:42, lag 0","cap":"EC2 D, 23:42. Los dos tópicos de Solicitudes están en lag 0. Es el cierre, no el pico de 26, 37 y 27."},{"src":"img/capturas/ep3/systemctl.png","alt":"systemctl de ms-solicitudes con tres listeners y concurrencia 3","cap":"EC2 B, 23:43. El servicio está activo. La concurrencia es 3. El log nombra la partición de cada listener. Kafka se usa por la IP privada."}]'>La foto de las 23:42 es el cierre, en lag 0.</button></p>
+        </section>
+
+        <section class="slide" data-section="Estado" data-who="Nico" data-time="45 s" data-say="Al 2 de diciembre el camino en línea ya estaba. La solicitud 3, la del POST, quedó escrita: key solicitud-3, partición 0, offset 58, atención preferente. Nos falta la foto de ese log. Las dos decisiones de prioridad no están en la RDS de Catálogo: esa prueba la corrí en local. En Rabbit, si el broker se cae al crear, la categoría queda en Catálogo y no se publica sola después. Kafka tiene un solo broker, factor de replicación 1. El BFF y Catálogo no vuelven solos si se apaga el laboratorio." data-hint="Si preguntan por el informe: el Word dice lo mismo. El ACK está escrito y no hay foto del log. Si preguntan por el token: lo valida el BFF, no el Gateway. La prioridad local no reemplaza la fila en la RDS. El botón abre el describe local del tópico de prioridad: 3 particiones y replicación 1, en Docker, no en la EC2 D." data-notes="Al 2 de diciembre el camino en línea ya estaba. La solicitud 3, la del POST, quedó escrita: key solicitud-3, partición 0, offset 58, atención preferente. Nos falta la foto de ese log. Las dos decisiones de prioridad no están en la RDS de Catálogo: esa prueba la corrí en local. En Rabbit, si el broker se cae al crear, la categoría queda en Catálogo y no se publica sola después. Kafka tiene un solo broker, factor de replicación 1. El BFF y Catálogo no vuelven solos si se apaga el laboratorio.">
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">16 · Estado <small>Nico</small></div>
+          </div>
+          <div class="lead">
+            <p class="kicker anim">Al 2 de diciembre</p>
+            <h2 class="anim d1">Lo que podemos mostrar, y lo que no.</h2>
+          </div>
+          <div class="status-cols">
+            <div class="status-col anim d2">
+              <p class="status-head is-done"><svg class="ico"><use href="#i-check"></use></svg>Con evidencia</p>
+              <article class="fact"><span class="mark"><svg class="ico"><use href="#i-server"></use></svg></span><div><h3>Cuatro EC2 y dos RDS</h3><p>Elastic IP en cada máquina. Las bases no son públicas · Ari</p></div></article>
+              <article class="fact"><span class="mark"><svg class="ico"><use href="#i-check"></use></svg></span><div><h3>Camino en línea</h3><p>401 y 200 el 1 de diciembre. Categoría y solicitud el 2 de diciembre · Skarlett</p></div></article>
+              <article class="fact"><span class="mark"><svg class="ico"><use href="#i-code"></use></svg></span><div><h3>Solicitudes en Kafka</h3><p>Dos salidas, inválido y luego válido, misma key, lag de un tópico · Skarlett</p></div></article>
+              <article class="fact"><span class="mark"><svg class="ico"><use href="#i-notes"></use></svg></span><div><h3>Prioridad en código</h3><p>La regla distingue formato y revisión. La prueba del 2 de diciembre es local. <button type="button" class="support" data-shots='[{"src":"img/capturas/ep3/k01-topico.png","alt":"Describe local del tópico mesatech.catalogo.prioridad con 3 particiones y replicación 1","cap":"Prueba local, con Docker. El tópico de prioridad tiene 3 particiones y factor de replicación 1. No es la consola de la EC2 D, ni una fila de la RDS."}]'>Ver el tópico.</button> · Nico</p></div></article>
+            </div>
+            <div class="status-col status-next anim d3">
+              <p class="status-head"><svg class="ico"><use href="#i-clock"></use></svg>Sin captura todavía</p>
+              <article class="fact"><span class="mark">1</span><div><h3>La foto del log</h3><p>El ACK y la fila de la solicitud 3 están escritos: partición 0, offset 58, PREFERENTE. No hay foto de ese log.</p></div></article>
+              <article class="fact"><span class="mark">2</span><div><h3>Las dos decisiones en AWS</h3><p>Corrección de formato y revisión sustantiva no están escritas en la RDS de Catálogo.</p></div></article>
+              <article class="fact"><span class="mark">3</span><div><h3>La categoría no se republica</h3><p>Si RabbitMQ cae al crear, Catálogo responde 503. Esa fila no se publica sola cuando el broker vuelve.</p></div></article>
+              <article class="fact"><span class="mark">4</span><div><h3>Un solo broker de Kafka</h3><p>Factor de replicación 1. El BFF y Catálogo no vuelven solos si el laboratorio se detiene.</p></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide-agenda slide-route" data-section="Recorrido" data-who="Nico" data-time="60 s" data-say="Si nos piden seguir el caso, los cuatro primeros pasos son una llamada y responden en el momento. Uno: React manda el alta con el token. Dos: el Gateway lo pasa al BFF. Tres: el BFF pide rol administrador y llama a Catálogo. Cuatro: Catálogo, el servicio que mantengo, guarda la fila y saca el id. Hasta ahí espera la persona. Cinco: publica categoria.creada en el exchange. Seis: la etiqueta calza y el JSON espera en la cola de Solicitudes. Si Solicitudes está detenido, el mensaje sigue ahí. Siete: Skarlett lo lee en Solicitudes. Ocho: guarda el mismo id y recién entonces confirma. Ahí RabbitMQ puede borrar el mensaje. En Kafka es igual: primero la fila, después la confirmación." data-hint="Si el broker está caído, el paso 4 ocurre y el 5 no confirma: eso es P7. Si el consumidor está detenido, el mensaje espera en el paso 6: eso es P3 y P4." data-notes="Si nos piden seguir el caso, los cuatro primeros pasos son una llamada y responden en el momento. Uno: React manda el alta con el token. Dos: el Gateway lo pasa al BFF. Tres: el BFF pide rol administrador y llama a Catálogo. Cuatro: Catálogo, el servicio que mantengo, guarda la fila y saca el id. Hasta ahí espera la persona. Cinco: publica categoria.creada en el exchange. Seis: la etiqueta calza y el JSON espera en la cola de Solicitudes. Si Solicitudes está detenido, el mensaje sigue ahí. Siete: Skarlett lo lee en Solicitudes. Ocho: guarda el mismo id y recién entonces confirma. Ahí RabbitMQ puede borrar el mensaje. En Kafka es igual: primero la fila, después la confirmación.">
+          <div class="deco deco-agenda" aria-hidden="true"><img src="img/corporativas/mesatech-canal-unico.png" alt="" /></div>
+          <div class="deco deco-agenda-scrim" aria-hidden="true"></div>
+          <div class="brand-bar">
+            <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
+            <div class="meta">17 · Recorrido <small>Nico</small></div>
+          </div>
+          <div class="lead anim">
+            <p class="kicker">El mensaje, de la llamada al ack</p>
+            <h2 class="anim d1">La llamada responde ahora.<br>El aviso puede esperar.</h2>
+          </div>
+          <div class="route-board anim d2">
+            <section class="route-lane is-sync">
+              <header class="route-lane-head">
+                <span class="mark"><svg class="ico"><use href="#i-flow"></use></svg></span>
+                <strong>La llamada</strong>
+                <small>01 a 04 siguen en línea. Catálogo tiene que responder.</small>
+              </header>
+              <div class="route-row">
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-monitor"></use></svg></span><b>01</b></span>
+                    <strong>React envía</strong>
+                    <span>El administrador crea la categoría. La petición sale con el token.</span>
+                  </div>
+                  <span class="route-scene scene-send" aria-hidden="true"><i class="sc-screen"></i><i class="sc-bit"></i></span>
+                </article>
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-gateway"></use></svg></span><b>02</b></span>
+                    <strong>Gateway acepta</strong>
+                    <span>Valida el token y pasa la petición al BFF, en el puerto 8080.</span>
+                  </div>
+                  <span class="route-scene scene-gate" aria-hidden="true"><i class="sc-frame"></i><i class="sc-token"></i></span>
+                </article>
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-bff"></use></svg></span><b>03</b></span>
+                    <strong>El BFF autoriza</strong>
+                    <span>Exige rol administrador y llama a Catálogo en el 8082.</span>
+                  </div>
+                  <span class="route-scene scene-role" aria-hidden="true"><i class="sc-shield"></i><i class="sc-ok"></i></span>
+                </article>
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-db"></use></svg></span><b>04</b></span>
+                    <strong>Catálogo guarda</strong>
+                    <span>La fila queda en su base. Ese id es el que viaja en el aviso.</span>
+                  </div>
+                  <span class="route-scene scene-save" aria-hidden="true"><i class="sc-db"></i><i class="sc-row"></i></span>
+                </article>
+              </div>
+            </section>
+            <section class="route-lane is-async">
+              <header class="route-lane-head">
+                <span class="mark"><svg class="ico"><use href="#i-mail"></use></svg></span>
+                <strong>El aviso</strong>
+                <small>Catálogo ya guardó. El mensaje puede quedar en la cola.</small>
+              </header>
+              <div class="route-row">
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-mail"></use></svg></span><b>05</b></span>
+                    <strong>Publica</strong>
+                    <span>Lo envía a catalogo.exchange. No escribe la cola por su cuenta.</span>
+                  </div>
+                  <span class="route-scene scene-pub" aria-hidden="true"><i class="sc-node"></i><i class="sc-node sc-ex"></i><i class="sc-mail"></i></span>
+                </article>
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-layers"></use></svg></span><b>06</b></span>
+                    <strong>La etiqueta coincide</strong>
+                    <span>categoria.creada deja el JSON esperando en la cola de Solicitudes.</span>
+                  </div>
+                  <span class="route-scene scene-tag" aria-hidden="true"><i class="sc-tag sc-a"></i><i class="sc-tag sc-b"></i><i class="sc-slot"></i><i class="sc-msg"></i></span>
+                </article>
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-server"></use></svg></span><b>07</b></span>
+                    <strong>Solicitudes lee</strong>
+                    <span>Si el servicio está detenido, el aviso sigue en la cola.</span>
+                  </div>
+                  <span class="route-scene scene-read" aria-hidden="true"><i class="sc-slot"></i><i class="sc-msg"></i><i class="sc-eye"></i></span>
+                </article>
+                <article class="route-card">
+                  <div class="route-copy">
+                    <span class="route-head"><span class="mark"><svg class="ico"><use href="#i-check"></use></svg></span><b>08</b></span>
+                    <strong>Confirma después</strong>
+                    <span>Guarda el mismo id. Recién entonces RabbitMQ borra el aviso.</span>
+                  </div>
+                  <span class="route-scene scene-ack" aria-hidden="true"><i class="sc-row"></i><i class="sc-ok"></i></span>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="slide cover cover-close" data-section="Cierre" data-who="Giannina" data-time="30 s" data-say="Dejo tres cosas. Dejamos de esperar: Catálogo publica y sigue, y Solicitudes lee cuando puede. El seguimiento queda aparte: acks=all dice que el líder escribió, y la fila existe cuando el consumidor confirma. La petición de la persona sigue en línea. Ari armó las máquinas, Rabbit y Kafka. Nicolás mantiene Catálogo y la prioridad. Skarlett, Solicitudes, las pruebas y el log. Yo, el Gateway, el diagrama, los contratos y este relato. Quedamos atentos." data-hint="Después de «preguntas», esperar en silencio. Si preguntan por lo abierto en Rabbit: la fila no se republica sola y no hay un segundo nodo. En Kafka, Solicitudes sí tiene cola de fallidos. El token lo valida el BFF." data-notes="Dejo tres cosas. Dejamos de esperar: Catálogo publica y sigue, y Solicitudes lee cuando puede. El seguimiento queda aparte: acks=all dice que el líder escribió, y la fila existe cuando el consumidor confirma. La petición de la persona sigue en línea. Ari armó las máquinas, Rabbit y Kafka. Nicolás mantiene Catálogo y la prioridad. Skarlett, Solicitudes, las pruebas y el log. Yo, el Gateway, el diagrama, los contratos y este relato. Quedamos atentos.">
+          <div class="deco cover-visual" aria-hidden="true"><img src="img/corporativas/mesatech-cierre-concepto.png" alt="" /></div>
+          <div class="deco cover-scrim" aria-hidden="true"></div>
+          <header class="cover-top anim">
+            <div class="close-id">
+              <img class="cover-duoc" src="img/marca/duoc-uc-white.png" alt="Duoc UC" />
+              <p class="cover-course">Desarrollo Cloud Native I · DSY1107</p>
+            </div>
+          </header>
+          <div class="close-main">
+            <p class="kicker anim d1">Evaluación parcial n.° 3</p>
+            <h1 class="anim d2">Tres cosas, para cerrar.</h1>
+            <div class="close-points anim d3">
+              <article><em>01</em><div><strong>Dejar de esperar</strong><span>Catálogo publica y sigue. Solicitudes lee el mensaje cuando puede.</span></div></article>
+              <article><em>02</em><div><strong>Que el seguimiento quede</strong><span>acks=all dice que el líder escribió. La fila existe cuando el consumidor confirma.</span></div></article>
+              <article><em>03</em><div><strong>La petición sigue en línea</strong><span>Quien usa el portal espera su respuesta. El aviso corre entre los servicios.</span></div></article>
+            </div>
+            <p class="close-ask anim d4">Preguntas</p>
+          </div>
+          <footer class="close-foot anim d4">
+            <div class="close-team">
+              <article><em>Ari</em><span>AWS, RabbitMQ y Kafka</span></article>
+              <article><em>Giannina</em><span>Gateway, diagrama y contrato</span></article>
+              <article><em>Nicolás</em><span>Catálogo y prioridad</span></article>
+              <article><em>Skarlett</em><span>Solicitudes, pruebas y logs</span></article>
+            </div>
+            <p class="cover-docente"><span>Docente</span><strong>Paulo Andrés Berríos Díaz</strong></p>
+          </footer>
+        </section>
+
+      </div>
+
+      <aside class="speaker">
+        <strong>Guion</strong>
+        <div class="note-say">
+          <span data-note-time>Decir</span>
+          <p data-note-say></p>
+        </div>
+        <div class="note-hint">
+          <span>Si preguntan</span>
+          <p data-note-hint></p>
+        </div>
+      </aside>
+      <div class="chrome">
+        <div class="wordmark"><img src="img/marca/logo.png" alt="" /> <span class="sec-label" data-section-label>Portada</span></div>
+        <div class="dots" data-dots></div>
+        <div class="nav">
+          <button type="button" data-prev aria-label="Anterior"><svg class="ico"><use href="#i-prev"></use></svg></button>
+          <div class="counter" data-counter>01 / 14</div>
+          <button type="button" data-next aria-label="Siguiente"><svg class="ico"><use href="#i-next"></use></svg></button>
+          <button type="button" class="wide" data-notes-toggle aria-label="Notas"><svg class="ico"><use href="#i-notes"></use></svg></button>
+          <button type="button" data-full aria-label="Pantalla completa"><svg class="ico"><use href="#i-full"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" data-lightbox hidden>
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Captura anterior" hidden><svg class="ico"><use href="#i-prev"></use></svg></button>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Captura siguiente" hidden><svg class="ico"><use href="#i-next"></use></svg></button>
+    <div>
+      <img alt="" />
+      <p></p>
+    </div>
+  </div>
+
+  <div class="splash" data-splash aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-logo" aria-hidden="true">
+        <img src="img/marca/logo-color.png" alt="MesaTech Cloud" />
+      </div>
+      <div class="sp-panel">
+        <div class="sp-track">
+          <span class="sp-line"></span>
+          <span class="sp-node sp-a">
+            <svg viewBox="0 0 40 44" aria-hidden="true"><polygon points="20,1.5 38.5,12 38.5,32 20,42.5 1.5,32 1.5,12" /><circle cx="20" cy="22" r="3.1" /></svg>
+            <small>Catálogo</small>
+          </span>
+          <span class="sp-node sp-b">
+            <svg viewBox="0 0 40 44" aria-hidden="true"><polygon points="20,1.5 38.5,12 38.5,32 20,42.5 1.5,32 1.5,12" /><circle cx="20" cy="22" r="3.1" /></svg>
+            <small>RabbitMQ</small>
+          </span>
+          <span class="sp-node sp-c">
+            <svg viewBox="0 0 40 44" aria-hidden="true"><polygon points="20,1.5 38.5,12 38.5,32 20,42.5 1.5,32 1.5,12" /><circle cx="20" cy="22" r="3.1" /></svg>
+            <small>Solicitudes</small>
+          </span>
+          <span class="sp-dot"></span>
+        </div>
+        <span class="sp-split" aria-hidden="true"></span>
+        <span class="sp-node sp-d">
+          <svg viewBox="0 0 40 44" aria-hidden="true"><polygon points="20,1.5 38.5,12 38.5,32 20,42.5 1.5,32 1.5,12" /><circle cx="20" cy="22" r="3.1" /></svg>
+          <small>Kafka</small>
+        </span>
+      </div>
+      <div class="splash-copy">
+        <p class="splash-word">MESATECH <span>CLOUD</span></p>
+        <p class="splash-sub">EP3 · Seguimiento con Kafka</p>
+      </div>
+    </div>
+    <p class="splash-skip">Clic o cualquier tecla para continuar</p>
+  </div>
+  <script src="js/deck.js?v=ep2p"></script>
+  <script src="js/splash.js?v=ep3r"></script>
+</body>
+</html>
