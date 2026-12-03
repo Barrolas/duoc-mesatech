@@ -5,7 +5,7 @@
 **Implementación Java (equipo):** [`../equipo/INSTRUCCIONES-REFACTOR-KAFKA.md`](../equipo/INSTRUCCIONES-REFACTOR-KAFKA.md)  
 **Eventos:** [`Contrato-eventos-EP3.md`](Contrato-eventos-EP3.md)  
 **Diagrama EP3:** [`Diagrama-despliegue-EP3-source.html`](Diagrama-despliegue-EP3-source.html) · raster [`Diagrama-despliegue-EP3.png`](Diagrama-despliegue-EP3.png). Mismo formato que la EP2. EIP, IP privadas e invoke URL salen del inventario de Ari (28-nov-2026).  
-**Presentación:** `entregables/presentacion-ep3/index.html` (láminas 15 y 16 son el bloque EP3)  
+**Presentación:** [`../02-Presentacion/index.html`](../02-Presentacion/index.html)  
 **Arranque:** [`INSTRUCCIONES-ARRANQUE-EP3.md`](INSTRUCCIONES-ARRANQUE-EP3.md)  
 **Evidencias:** [`Evidencias/CHECKLIST-GIANNINA.md`](Evidencias/CHECKLIST-GIANNINA.md)  
 **Acuerdos arquitectura:** [`../ARQUITECTURA-ACUERDOS.md`](../ARQUITECTURA-ACUERDOS.md)

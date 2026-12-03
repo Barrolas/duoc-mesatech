@@ -47,7 +47,7 @@
     if (started) return;
     started = true;
     requestAnimationFrame(() => splash.classList.add("is-run"));
-    window.setTimeout(dismiss, reduced ? 800 : 3400);
+    window.setTimeout(dismiss, reduced ? 800 : 4200);
   }
 
   const logo = splash.querySelector(".splash-logo img");
