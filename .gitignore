@@ -45,6 +45,9 @@ infra/ec2/bff.env
 # Excepción: evidencias EP3 de Skarlett (2-dic-2026)
 !docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-12-02/capturas/
 !docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-12-02/capturas/**
+# Excepción: capturas que muestra el deck EP3
+!docs/Evaluaciones/EP3/EP3 Entrega/02-Presentacion/img/capturas/
+!docs/Evaluaciones/EP3/EP3 Entrega/02-Presentacion/img/capturas/**
 __pycache__/
 _draw_arquitectura.py
 
