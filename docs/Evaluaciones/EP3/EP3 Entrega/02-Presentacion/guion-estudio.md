@@ -48,136 +48,136 @@ Antes de grabar: laboratorio prendido. En la EC2 A, BFF en 8080 y Catálogo en 8
 
 **Giannina** · 20 s
 
-Somos MesaTech Cloud: Ari, Nicolás, Skarlett y yo. Alguien pide soporte y el operador tiene que saber qué atender primero. En la EP1, Solicitudes esperaba a Catálogo. En la EP2, Catálogo publica y sigue. Kafka entra para el seguimiento. La persona recibe su respuesta en el momento. Después de las láminas lo hacemos en el sistema.
+Somos MesaTech Cloud: Ari, Nicolás, Skarlett y yo. En esta entrega mostramos lo principal que aprendimos en Cloud Native: asegurar la entrada, desacoplar servicios y seguir eventos en tiempo real. Pasamos de llamadas directas entre servicios a un flujo con RabbitMQ, y sumamos Kafka para seguimiento. Después lo mostramos corriendo en el sistema.
 
 ## 02 · Cambio
 
 **Ari** · 25 s
 
-Catálogo guarda la categoría, publica categoria.creada y sigue. Si Solicitudes está detenido, el mensaje espera en la cola. El exchange es direct: el aviso es solo para Solicitudes. La copia llega después, con el mismo id. Kafka no reemplaza ese viaje.
+Cuando Catálogo crea una categoría, la guarda y publica `categoria.creada` sin quedar esperando a Solicitudes. Si Solicitudes está caído, el mensaje se queda en cola y se procesa cuando vuelva. Usamos exchange direct para enviar ese evento solo al servicio que corresponde. Así mantenemos el mismo id en ambos lados. Kafka acá cumple otro rol: seguimiento, no integración entre Catálogo y Solicitudes.
 
 ## 03 · Arquitectura
 
 **Giannina** · 25 s
 
-Hay tres recorridos. El de la persona es en línea: React, Entra ID, Gateway y BFF. El de la categoría puede esperar: de la EC2 A al exchange en la C y a Solicitudes en la B. Kafka está aparte. Cada servicio publica y lee sus tópicos y escribe en su base. Kafka no lleva el dato de A hacia B.
+Acá se ven tres flujos. Primero, el de acceso: React, Entra ID, Gateway y BFF validando token y rol. Segundo, el de integración: RabbitMQ conecta Catálogo con Solicitudes sin depender de que ambos estén activos al mismo tiempo. Tercero, el de eventos: Kafka deja registro de lo que pasa para poder seguir cada cambio. Así cada capa cumple su función.
 
 ## 04 · Infraestructura
 
 **Ari** · 20 s
 
-Hay cuatro EC2: Catálogo, Solicitudes, RabbitMQ y Kafka. Dos RDS PostgreSQL, sin acceso público. Si compartieran base, volveríamos a la EP1. Los JAR corren con OpenJDK 17.
+Levantamos cuatro EC2 separadas: Catálogo, Solicitudes, RabbitMQ y Kafka. También usamos dos PostgreSQL en RDS, sin acceso público. Esta separación evita volver al acoplamiento de la EP1 y nos deja fallar por componente, no todo junto. Los servicios Java corren con OpenJDK 17.
 
 ## 05 · RabbitMQ
 
 **Ari** · 20 s
 
-RabbitMQ es un nodo, imagen 4.2-management, hostname mesatech-rabbitmq. Para que el aviso sobreviva al recrear el contenedor hacen falta exchange durable, cola durable, mensaje persistente y el volumen.
+RabbitMQ corre en un nodo con imagen `4.2-management`, hostname `mesatech-rabbitmq`. Para no perder mensajes al recrear el contenedor dejamos todo persistente: exchange durable, cola durable, mensaje persistente y volumen. Esa combinación fue clave para continuidad en las pruebas.
 
 ## 06 · Red
 
 **Ari** · 20 s
 
-El 5672 solo acepta a Catálogo y Solicitudes. La consola y SSH quedan en una IP. Cada RDS acepta el 5432 solo desde su EC2. Desde afuera entramos por la Elastic IP. Kafka y Rabbit, entre las aplicaciones, usan la IP privada.
+En red aplicamos mínimo acceso. El puerto 5672 de Rabbit solo acepta Catálogo y Solicitudes. Consola y SSH quedan restringidos a una IP de administración. Cada RDS permite 5432 solo desde su instancia asociada. Desde fuera entramos por Elastic IP, y entre servicios usamos IP privada.
 
 ## 07 · Mensajería
 
 **Ari** · 20 s
 
-Catálogo publica en catalogo.exchange, direct y durable. La etiqueta categoria.creada cae en solicitudes.catalogo.queue. El vhost es mesatech. Hay un usuario para publicar y otro para leer.
+En mensajería, Catálogo publica en `catalogo.exchange`, tipo direct y durable. La routing key `categoria.creada` llega a `solicitudes.catalogo.queue`. Trabajamos en el vhost `mesatech` y separamos credenciales: un usuario publica y otro consume. Eso reduce riesgo y ordena permisos por rol técnico.
 
 ## 08 · Contrato
 
 **Giannina** · 20 s
 
-Catálogo y Solicitudes solo comparten el JSON, versión 1.0. eventId es este envío. categoriaId es el mismo número en las dos bases. Si el mensaje llega dos veces, Solicitudes actualiza por categoriaId. El acuerdo de Kafka está en la lámina de hechos.
+Aquí el punto es el contrato entre servicios. Catálogo y Solicitudes comparten un JSON versión 1.0, sin tocarse la base entre ellos. `eventId` marca cada envío y `categoriaId` mantiene la misma referencia en ambos lados. Si un mensaje se repite, se actualiza por `categoriaId` y no se duplica información. En Kafka ocupamos un contrato distinto, pensado para seguimiento.
 
 ## 09 · Confirmaciones
 
 **Nico** · 25 s
 
-Recibir el mensaje no es haberlo guardado. En Catálogo, publisher confirms: RabbitMQ avisa si recibió el aviso. En Solicitudes, el ack es manual y va después de guardar en PostgreSQL. En Kafka, un JSON inválido va a la cola de rechazados. Si llega dos veces, queda una sola fila.
+Recibir un mensaje no basta; tiene que quedar persistido. En Catálogo usamos publisher confirms para saber si Rabbit recibió. En Solicitudes el ack es manual y se envía solo después de guardar en PostgreSQL. En Kafka, un JSON inválido se deriva a rechazados. Y si llega duplicado, mantenemos una sola fila.
 
 ## 10 · Continuidad
 
 **Giannina** · 20 s
 
-React pide el token a Entra ID. El Gateway lo reenvía. El BFF revisa token y rol: 401 sin token, 403 sin el rol. La ruta es ANY /{proxy+}. El 1 de diciembre vimos 401 sin token y 200 con Administrador.
+En seguridad aplicamos el flujo completo: React pide token en Entra ID, el Gateway lo reenvía y el BFF valida token y rol. Por eso podemos diferenciar bien un 401 de un 403. Con la ruta `ANY /{proxy+}` mantenemos la misma política de acceso para todas las operaciones y evitamos reglas sueltas por endpoint.
 
 ## 11 · Pruebas
 
 **Skarlett** · 20 s
 
-De la EP2 bastan tres pruebas. Con Solicitudes detenido, el mensaje espera. Al volver, guarda y recién ahí confirma. Con RabbitMQ apagado, el alta responde 503 y la categoría no se publica sola. El recorrido de hoy lo hacemos al final, en vivo.
+Tomamos tres pruebas que muestran el comportamiento esperado. Con Solicitudes detenido, el mensaje espera en cola. Cuando vuelve, guarda y recién confirma. Con RabbitMQ apagado, el alta responde 503 y no hay publicación silenciosa. El recorrido completo lo repetimos en vivo al final.
 
 ## 12 · Diciembre
 
 **Skarlett** · 15 s
 
-El 2 de diciembre, desde React, la categoría llegó por RabbitMQ y con ella creamos la solicitud. Esa corrida ya está hecha. En el video creamos otra y seguimos el mismo eventId en el log, en el tópico y en la base.
+El 2 de diciembre validamos el flujo desde React: categoría creada, categoría replicada y solicitud registrada. Esa evidencia ya está guardada. En este video haremos una nueva corrida y seguiremos su `eventId` en log, tópico y base para comparar resultados.
 
 ## 13 · Seguimiento
 
 **Nico** · 20 s
 
-RabbitMQ sigue llevando la categoría. Kafka es el seguimiento. Tres tópicos, tres particiones, replicación 1. acks=all dice que el líder escribió. La fila existe cuando el consumidor confirma, después de guardar.
+RabbitMQ sigue resolviendo integración operativa; Kafka lo usamos para seguimiento de eventos. Definimos tres tópicos con tres particiones y replicación 1. En el productor usamos `acks=all` para confirmar escritura en broker líder. En consumo, damos por cerrado solo cuando se guarda y luego se confirma.
 
 ## 14 · Hechos
 
 **Giannina** · 25 s
 
-Tres tópicos: solicitud creada, solicitud estado y prioridad. La key junta lo de la misma solicitud o la misma prioridad. Nivel 4 o más es preferente. RESUELTA o CERRADA sale de atención. El inválido no escribe fila. Para seguir un eventId: log, key, partición, offset y la fila.
+En esta parte mostramos cómo definimos los eventos en Kafka. Tenemos tópicos separados por tipo de cambio, y la key nos permite mantener orden por solicitud o prioridad. Si una prioridad es 4 o más, queda como preferente; si pasa a RESUELTA o CERRADA, sale de atención. Los eventos inválidos no se guardan. Y cada caso lo seguimos con `eventId`, partición y offset hasta la fila final.
 
 ## 15 · Lectura
 
 **Skarlett** · 20 s
 
-operacion.jsonl deja fecha, grupo, tópico, partición, offset, key, eventId y resultado. Un eventId repetido se ignora. Un nivel o un estado inválido va a mesatech.dlq.eventos. El válido que sigue, con la misma key, sí se guarda.
+`operacion.jsonl` nos deja trazabilidad completa: fecha, grupo, tópico, partición, offset, key, `eventId` y resultado. Si un `eventId` se repite, se ignora para evitar duplicidad. Si llega estado o nivel inválido, se deriva a `mesatech.dlq.eventos`. El siguiente evento válido de esa key sí continúa su flujo.
 
 ## 16 · Atraso
 
 **Skarlett** · 15 s
 
-Noventa mensajes en mesatech.solicitud.creada. Con tres lectores, unos 3 segundos. Con uno, unos 4. Cambia el reparto, no la tasa. Si una partición se atrasa, se mira ese listener y esas keys.
+Cargamos 90 mensajes en `mesatech.solicitud.creada`. Con tres consumidores tomó cerca de 3 segundos; con uno, cerca de 4. Lo que cambia es cómo se reparte el trabajo, más que la tasa base del broker. Si aparece lag en una partición, revisamos ese listener y las keys que concentra.
 
 ## 17 · Estado
 
 **Nico** · 15 s
 
-Un solo broker, replicación 1. Si Rabbit se cae al crear, la fila queda en Catálogo y no se republica sola. El BFF y Catálogo en la EC2 A no vuelven solos. La prueba de hoy es una solicitud nueva, en AWS.
+Operamos con un broker único y replicación 1, así que dejamos explícito ese límite. Si Rabbit cae durante el alta, la categoría queda local en Catálogo y no se reenvía sola. Además, en nuestra EC2 A, BFF y Catálogo no reinician automáticamente. Por eso la prueba final se hace en entorno levantado y controlado.
 
 ## 18 · Recorrido
 
 **Nico** · 20 s
 
-React manda el alta con el token. El Gateway lo pasa al BFF. Catálogo guarda y publica categoria.creada. Solicitudes lee, guarda el mismo id y recién entonces confirma. En Kafka es igual: primero la fila, después el ack. Eso lo vemos ahora.
+El recorrido completo es este: React envía el alta con token, Gateway deriva al BFF, Catálogo guarda y publica `categoria.creada`, y Solicitudes consume, persiste y confirma. En Kafka aplicamos la misma lógica: primero persistencia, después confirmación. Ahora lo mostramos paso a paso.
 
 ## 19 · Cierre
 
 **Giannina** · 20 s
 
-Catálogo publica y sigue. Solicitudes lee cuando puede. La petición de la persona sigue en línea. Ari armó las máquinas. Nicolás, Catálogo. Skarlett, Solicitudes. Yo, el Gateway y los contratos. Pasamos al sistema.
+Como cierre, la idea es simple: dejamos una solución más ordenada y más robusta. La entrada queda segura con identidad, Catálogo y Solicitudes trabajan desacoplados, y con Kafka podemos seguir lo que pasa en cada solicitud. Ari armó infraestructura, Nicolás Catálogo, Skarlett Solicitudes y yo Gateway y contratos. Ahora pasamos a mostrarlo funcionando.
 
 ## Demo · funcionamiento
 
 **Skarlett** · 90 s
 
-La cara sigue en cuadro. En React, con rol Administrador, creo una categoría y después una solicitud con esa categoría. El alta responde en el momento. Digo el folio en voz alta: es la key `solicitud-{id}` que vamos a buscar.
+Con la cámara en cuadro, en React y con rol Administrador creo una categoría y luego una solicitud asociada. El alta responde al instante. Digo el folio en voz alta porque será la key `solicitud-{id}` que seguiremos en los siguientes pasos.
 
 ## Demo · 3.1 Log al publicar
 
 **Skarlett** · 40 s
 
-En la EC2 B abro `operacion.jsonl`. Leo la línea nueva: `PRODUCTOR_ENVIADO_ACK`, tópico `mesatech.solicitud.creada`, partición, offset, key y eventId. Ese eventId es el de esta solicitud, no el del 2 de diciembre.
+En la EC2 B abro `operacion.jsonl` y ubico la línea nueva `PRODUCTOR_ENVIADO_ACK`. Ahí mostramos tópico `mesatech.solicitud.creada`, partición, offset, key y `eventId`. Ese `eventId` corresponde a la corrida actual, no a la evidencia anterior.
 
 ## Demo · 3.2 Tópico
 
 **Ari** · 50 s
 
-En la EC2 D, Kafka UI o la consola del broker, abro `mesatech.solicitud.creada`. Muestro el mismo offset y la misma key. El broker es `172.31.19.10:9092`, tres particiones, replicación 1.
+En la EC2 D, desde Kafka UI o consola, abrimos `mesatech.solicitud.creada` y validamos la misma key y el mismo offset del log. El broker activo es `172.31.19.10:9092`, con tres particiones y replicación 1.
 
 ## Demo · 3.3 Consumidor
 
 **Skarlett** · 45 s
 
-Vuelvo a la EC2 B. Muestro la línea `CONSUMIDO_GUARDADO_…` del mismo eventId, o la fila nueva en `seguimiento_solicitud`. El ack del consumidor va después de guardar. Cierro con el folio en la bandeja.
+Vuelvo a la EC2 B y muestro la línea `CONSUMIDO_GUARDADO_…` del mismo `eventId`, o la nueva fila en `seguimiento_solicitud`. Con eso se ve que el ack del consumidor ocurre después del guardado. Cierro mostrando el folio en la bandeja.
