@@ -12,6 +12,7 @@
 | [`Inventario_AWS_EP3.md`](Inventario_AWS_EP3.md) | Única fuente de verdad de IP, EIP, RDS, brokers y Gateway |
 | [`Evidencias/CHECKLIST-ARI.md`](Evidencias/CHECKLIST-ARI.md) | Checklist de capturas |
 | [`Evidencias/Evidencia EP3 - Ari.docx`](Evidencias/Evidencia%20EP3%20-%20Ari.docx) | Capturas |
+| [`defensa/DEFENSA-ARI.md`](defensa/DEFENSA-ARI.md) | Parte de Ari en la defensa del 14-dic-2026, con el índice de evidencias |
 
 **Dependen de este inventario:** Nico (EC2 A, RDS catálogo, privadas Rabbit/Kafka), Skarlett (EC2 B, RDS solicitudes) y Giannina (EIP + invoke URL del Gateway).
 

@@ -125,9 +125,9 @@ Estas pruebas las corrimos en AWS el 4 de noviembre. Para hoy alcanzan tres. P3:
 
 **Skarlett** · 40 s
 
-El 2 de diciembre lo hicimos desde React, con rol Administrador, como lo haría la persona. Creamos la categoría EP3-captura-SKA3. Al crear la solicitud, esa categoría ya estaba en la lista: la copia por RabbitMQ había llegado. Quedó CREADA, con esa categoría y prioridad Alta. La bandeja que guardamos es la versión 1. La versión 2 la vimos en la misma sesión y no quedó en archivo. Esta pantalla muestra la solicitud. El ACK sí quedó escrito: solicitud-3, partición 0, offset 58, nivel 4, preferente. Foto de ese log, no hay.
+El 2 de diciembre lo hicimos desde React, con rol Administrador, como lo haría la persona. Creamos la categoría EP3-captura-SKA3. Al crear la solicitud, esa categoría ya estaba en la lista: la copia por RabbitMQ había llegado. Quedó CREADA, con esa categoría y prioridad Alta. La bandeja que guardamos es la versión 1. La versión 2 quedó el 10 de diciembre: el JSON en localhost:3000 lista esa solicitud. Esta pantalla muestra la solicitud. El log de la EC2 B muestra el ACK: solicitud-3, partición 0, offset 58, nivel 4, preferente.
 
-*Si preguntan.* Si preguntan por v2: se recorrió Mis solicitudes y no hay captura propia. Si preguntan por el evento: el ACK y la fila están en el archivo de resultados del 2 de diciembre. No hay foto del log. El botón abre EN_PROCESO y RESUELTA.
+*Si preguntan.* Si preguntan por v2: la captura del 10 de diciembre es el JSON con version v2 y la solicitud EP3-captura-SKA3. Si preguntan por el evento: la foto del log es el zgrep de operacion.jsonl en la EC2 B. El cliente responde 403 en /v1/solicitudes y el operador responde 403 en /v1/catalogo/categorias. El botón abre el log, la v2, los 403, EN_PROCESO y RESUELTA.
 
 ## 13 · Seguimiento
 
@@ -165,9 +165,9 @@ Publicamos 90 mensajes solo en mesatech.solicitud.creada. El tópico de estado q
 
 **Nico** · 45 s
 
-Al 2 de diciembre el camino en línea ya estaba. La solicitud 3, la del POST, quedó escrita: key solicitud-3, partición 0, offset 58, atención preferente. Nos falta la foto de ese log. Las dos decisiones de prioridad no están en la RDS de Catálogo: esa prueba la corrí en local. En Rabbit, si el broker se cae al crear, la categoría queda en Catálogo y no se publica sola después. Kafka tiene un solo broker, factor de replicación 1. El BFF y Catálogo no vuelven solos si se apaga el laboratorio.
+Al 2 de diciembre el camino en línea ya estaba. La solicitud 3, la del POST, quedó escrita: key solicitud-3, partición 0, offset 58, atención preferente. La foto de ese log está en la EC2 B, del 10 de diciembre. Las dos decisiones de prioridad no están en la RDS de Catálogo: esa prueba la corrí en local. En Rabbit, si el broker se cae al crear, la categoría queda en Catálogo y no se publica sola después. Kafka tiene un solo broker, factor de replicación 1. El BFF y Catálogo no vuelven solos si se apaga el laboratorio.
 
-*Si preguntan.* Si preguntan por el informe: el Word dice lo mismo. El ACK está escrito y no hay foto del log. Si preguntan por el token: lo valida el BFF, no el Gateway. La prioridad local no reemplaza la fila en la RDS. El botón abre el describe local del tópico de prioridad: 3 particiones y replicación 1, en Docker, no en la EC2 D.
+*Si preguntan.* Si preguntan por el informe: el Word dice lo mismo. El ACK está en la foto del log del 10 de diciembre. Si preguntan por el token: lo valida el BFF, no el Gateway. La prioridad local no reemplaza la fila en la RDS. El botón abre el describe local del tópico de prioridad: 3 particiones y replicación 1, en Docker, no en la EC2 D.
 
 ## 18 · Recorrido
 
@@ -187,6 +187,6 @@ Dejo tres cosas. Dejamos de esperar: Catálogo publica y sigue, y Solicitudes le
 
 ## El informe y las láminas
 
-El informe y las láminas 12 y 17 dicen lo mismo. La solicitud 3 quedó escrita: key `solicitud-3`, partición 0, offset 58, nivel 4, atención preferente. No hay foto de ese log.
+El informe y las láminas 12 y 17 dicen lo mismo. La solicitud 3 quedó escrita: key `solicitud-3`, partición 0, offset 58, nivel 4, atención preferente. La foto de ese log está en `Skarlett/Evidencias/2026-12-10/capturas/SKA3-LOG-solicitud-3.png`.
 
 Lo que sigue sin fila en la RDS de Catálogo son las dos decisiones de prioridad. Esa prueba la corrió Nicolás en local.

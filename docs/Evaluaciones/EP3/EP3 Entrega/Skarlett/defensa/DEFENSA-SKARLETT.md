@@ -20,7 +20,7 @@ El BFF mira el claim `roles` antes de reenviar. Lo hace `EntraRoles` y `Solicitu
 | Cambiar el estado (`PATCH /v1/solicitudes/3/estado`) | 403 | Sí | Sí |
 | Crear o editar una categoría | 403 | 403 | Sí (`CatalogoGatewayController`) |
 
-La sesión del 2-dic era de administrador. Por eso las capturas de ese día muestran la bandeja y los cambios de estado, no el 403 del cliente ni el del operador.
+La sesión del 2-dic era de administrador. Por eso las capturas de ese día muestran la bandeja y los cambios de estado. El 403 del cliente y el del operador quedaron el 10-dic, en `Evidencias/2026-12-10/capturas/`.
 
 ## 4. Secuencia de la solicitud 3
 
@@ -118,7 +118,11 @@ Kafka, en esta parte, no copia datos de Catálogo hacia Solicitudes. Eso sigue e
 | Qué | Dónde |
 | --- | --- |
 | Alta de la solicitud 3 y fila PREFERENTE | `Evidencias/2026-12-02/PRUEBAS-EP3-RESULTADOS.md` y `capturas/SKA3-02-solicitud-creada.png` |
+| Log del offset 58, key `solicitud-3` | `Evidencias/2026-12-10/capturas/SKA3-LOG-solicitud-3.png`. EC2 B, 10-dic-2026, `zgrep` de `operacion.jsonl` |
 | Bandeja v1 con token de administrador | `capturas/SKA3-03-bandeja-v1-con-token.png` |
+| Respuesta v2 | `Evidencias/2026-12-10/capturas/SKA3-V2-solicitudes.png`. `localhost:3000`, `version` v2, incluye `EP3-captura-SKA3` |
+| Cliente con 403 en la bandeja | `Evidencias/2026-12-10/capturas/SKA3-403-cliente.png`. Rol `cliente`, `/v1/solicitudes` |
+| Operador con 403 en el catálogo | `Evidencias/2026-12-10/capturas/SKA3-403-operador.png`. Rol `operador`, `/v1/catalogo/categorias` |
 | EN_PROCESO y RESUELTA desde la bandeja | `capturas/SKA3-11-en-proceso.png`, `capturas/SKA3-11-resuelta.png` |
 | Consumidor detenido y lag | `Evidencias/2026-11-29/lag-conc3-while-stopped.txt` |
 | Dos rechazos en la DLQ, partición 1 | `Evidencias/2026-11-29/dlq-mesatech.dlq.eventos.txt` (nivel 9 y estado `FINALIZADA`) |
@@ -129,12 +133,8 @@ Kafka, en esta parte, no copia datos de Catálogo hacia Solicitudes. Eso sigue e
 
 | Id | [VERIFICAR] | Lo que hay | Lo que falta |
 | --- | --- | --- | --- |
-| S-1 | Foto del log del offset 58 | La línea está copiada en `PRUEBAS-EP3-RESULTADOS.md` | No hay captura de pantalla de `operacion.jsonl` en la EC2 B |
-| S-2 | Cliente con 403 | El BFF responde 403 en la bandeja y en el cambio de estado. La bitácora dice que el 1-dic, sin rol de operador o administrador, la invoke URL dio 403 | No hay PNG de ese 403 en `Evidencias/2026-12-02/capturas/`. La foto de la EP2 (`P8-cliente-403-y-v2.jpg`) es de otra etapa y solo muestra al cliente |
-| S-3 | Operador con 403 | El operador recibe 403 si escribe el catálogo | No hay captura de esa respuesta |
-| S-4 | Pantalla de v2 | El checklist SKA3-03 dice que, en la misma sesión, Mis solicitudes v2 mostró la fila | El único archivo es `SKA3-03-bandeja-v1-con-token.png` |
 | S-5 | Lag de la partición 2 | El txt muestra lag 26 y 37, con el consumidor vacío | La bitácora suma un tercer lag de 27. Esa línea no está en `lag-conc3-while-stopped.txt`. No la uso como cifra |
-| S-6 | DLQ de 3 particiones | El volcado muestra dos mensajes en la partición 1. El script `infra/kafka/crear-topicos-ep3.sh` pide `--partitions 3` | No hay `kafka-topics --describe`. Esa salida la cierra Ari. Desde este archivo no afirmo las 3 particiones |
+| S-6 | DLQ de 3 particiones | El volcado muestra dos mensajes en la partición 1. El `--describe` del 4-dic está en la carpeta de la ET | Esa captura la cierra Ari. Desde este archivo no la uso como foto propia |
 | S-7 | Commit de `dev` | La punta remota sigue en `36e2c11` | Este documento no se sube. `dev` no se mueve |
 
 No hablo como hecho propio de la RDS de Catálogo ni de las unidades systemd de la EC2 A. Eso es de Nicolás.
@@ -151,4 +151,4 @@ El cliente ve la solicitud 3 en Mis solicitudes, versión 1 y versión 2. Si pid
 
 Confirmé el offset después de guardar. Si la base falla, Kafka reintenta. Si el evento ya estaba, no duplico la fila, pero confirmo para no trabar la partición. Si el JSON no sirve, lo dejo en la cola de rechazos. Ahí hay dos mensajes, en la partición 1: un nivel 9 y un estado que no existe. No tengo el `--describe`, así que no digo desde aquí que esa cola tenga tres particiones.
 
-Me falta la foto del log del offset 58, la foto del 403 de cliente y de operador, y la foto de la v2. El texto y el código sí están. El commit de `dev` que uso es `36e2c11`.
+La foto del log del offset 58, la del 403 de cliente, la del 403 de operador y la de la v2 están en `Evidencias/2026-12-10/capturas/`. El commit de `dev` que uso es `36e2c11`.
