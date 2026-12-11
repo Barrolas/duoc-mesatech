@@ -6,7 +6,7 @@ Consola de API Gateway enviada por Ari el 1-dic-2026. Cuenta Learner Lab, regió
 | --- | --- | --- |
 | NIN-EP3-01 | API Gateway creado / rutas | Listo. Cinco capturas de consola, abajo. La ruta no tiene autorizador: el JWT lo valida el BFF. |
 | NIN-EP3-02 | 401 sin JWT vía invoke URL | Listo. `NIN-EP3-02-401-sin-token.jpg`. 1-dic-2026 13:15. `curl` sin `Authorization` a `/v1/solicitudes` respondió 401. El header `www-authenticate` apunta al BFF `184.196.102.98:8080`. |
-| NIN-EP3-03 | 200 con JWT en ruta protegida | Listo. `NIN-EP3-03-200-con-token.jpg`. 1-dic-2026 13:28. La misma URL con token de Administrador respondió 200. El token no queda en la captura: va en la variable `$TOKEN`. Ari también registró un 403 cuando el token no tiene rol de Operador o Administrador. |
+| NIN-EP3-03 | 200 con JWT en ruta protegida | Listo. `NIN-EP3-03-200-con-token.jpg`. 1-dic-2026 13:28. La misma URL con token de Administrador respondió 200. El token no queda en la captura: va en la variable `$TOKEN`. El 10-dic-2026 el rol cliente respondió 403 en `/v1/solicitudes` y el operador en `/v1/catalogo/categorias`. Esas dos fotos están en `../../Skarlett/Evidencias/2026-12-10/capturas/`. |
 | NIN-EP3-04 | Diagrama EP3 (Kafka + EIP) | Listo en `../Diagrama-despliegue-EP3-source.html` y `../Diagrama-despliegue-EP3.png`. |
 
 ## NIN-EP3-01 · consola del 1-dic-2026
