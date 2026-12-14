@@ -1,0 +1,7 @@
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          27              53              26              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          39              73              34              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              -               -               -

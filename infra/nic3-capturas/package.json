@@ -1,0 +1,11 @@
+{
+  "name": "mesatech-nic3-capturas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capturas": "node capturar-evidencias.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

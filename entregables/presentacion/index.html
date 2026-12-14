@@ -485,7 +485,7 @@
           </div>
         </section>
 
-        <section class="slide" data-section="Perímetro" data-who="Giannina" data-time="45 s" data-say="Tercer paso: el perímetro. Las rutas de negocio llevan JWT Authorizer. Sin Bearer, el Gateway responde 401 y la petición no llega al BFF. Eso se configura en la consola; acá se ve el resultado. Ahora la derecha: ya está funcionando. El navegador está en localhost, el React de desarrollo. La API está en AWS. El Network muestra dos llamadas. OPTIONS 204: el navegador pregunta si ese origen puede mandar Authorization; el Gateway dice que sí. GET 200: la llamada de negocio respondió bien. CORS no es un login. CORS es la regla del navegador. Nosotros la configuramos; esta captura es la prueba de que quedó bien." data-hint="Preflight OPTIONS: el navegador pregunta antes del GET. 204 permitido. 200 negocio ok. La consola CORS es NIN-05 en Evidencias; no hace falta abrirla. El Authorizer corta en el borde; el BFF vuelve a validar. Para dos segundos en el Network: 204 y 200 se tienen que ver." data-notes="Tercer paso: el perímetro. Las rutas de negocio llevan JWT Authorizer. Sin Bearer, el Gateway responde 401 y la petición no llega al BFF. Eso se configura en la consola; acá se ve el resultado. Ahora la derecha: ya está funcionando. El navegador está en localhost, el React de desarrollo. La API está en AWS. El Network muestra dos llamadas. OPTIONS 204: el navegador pregunta si ese origen puede mandar Authorization; el Gateway dice que sí. GET 200: la llamada de negocio respondió bien. CORS no es un login. CORS es la regla del navegador. Nosotros la configuramos; esta captura es la prueba de que quedó bien.">
+        <section class="slide slide-lift" data-section="Perímetro" data-who="Giannina" data-time="45 s" data-say="Tercer paso: el perímetro. Las rutas de negocio llevan JWT Authorizer. Sin Bearer, el Gateway responde 401 y la petición no llega al BFF. Eso se configura en la consola; acá se ve el resultado. Ahora la derecha: ya está funcionando. El navegador está en localhost, el React de desarrollo. La API está en AWS. El Network muestra dos llamadas. OPTIONS 204: el navegador pregunta si ese origen puede mandar Authorization; el Gateway dice que sí. GET 200: la llamada de negocio respondió bien. CORS no es un login. CORS es la regla del navegador. Nosotros la configuramos; esta captura es la prueba de que quedó bien." data-hint="Preflight OPTIONS: el navegador pregunta antes del GET. 204 permitido. 200 negocio ok. La consola CORS es NIN-05 en Evidencias; no hace falta abrirla. El Authorizer corta en el borde; el BFF vuelve a validar. Para dos segundos en el Network: 204 y 200 se tienen que ver." data-notes="Tercer paso: el perímetro. Las rutas de negocio llevan JWT Authorizer. Sin Bearer, el Gateway responde 401 y la petición no llega al BFF. Eso se configura en la consola; acá se ve el resultado. Ahora la derecha: ya está funcionando. El navegador está en localhost, el React de desarrollo. La API está en AWS. El Network muestra dos llamadas. OPTIONS 204: el navegador pregunta si ese origen puede mandar Authorization; el Gateway dice que sí. GET 200: la llamada de negocio respondió bien. CORS no es un login. CORS es la regla del navegador. Nosotros la configuramos; esta captura es la prueba de que quedó bien.">
           <div class="brand-bar">
             <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
             <div class="meta">04 · Perímetro <small>Giannina</small></div>
@@ -493,6 +493,32 @@
           <div class="lead">
             <p class="kicker">Authorizer y CORS</p>
             <h2 class="anim d1">El navegador entra con Access Token.</h2>
+          </div>
+          <div class="signal anim d2">
+            <article class="signal-step">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <div>
+                <strong>JWT Authorizer</strong>
+                <em>Sin Bearer, el Gateway responde 401</em>
+              </div>
+            </article>
+            <span class="signal-link" aria-hidden="true"></span>
+            <article class="signal-step is-wait">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+              <div>
+                <strong>OPTIONS 204</strong>
+                <em>El navegador pregunta si puede enviar el token</em>
+                <span class="packet" aria-hidden="true"><i></i></span>
+              </div>
+            </article>
+            <span class="signal-link" aria-hidden="true"></span>
+            <article class="signal-step is-ok">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div>
+                <strong>GET 200</strong>
+                <em>La llamada de negocio respondió</em>
+              </div>
+            </article>
           </div>
           <div class="shot-pair">
             <figure class="shot anim d2">
@@ -522,7 +548,7 @@
           </div>
         </section>
 
-        <section class="slide" data-section="Despliegue" data-who="Nico" data-time="35 s" data-say="En EC2 se levantaron tres capas, no una sola. El BFF está en 8080. Ahí llega el Gateway. El BFF es Resource Server y no tiene JPA: no escribe base. A la derecha, los microservicios: solicitudes en 8081 y catálogo en 8082. Ellos sí persisten. El Gateway apunta al 8080, no al 8081. Si alguien llama al 8081 desde Internet, no debería entrar: eso lo vemos en red. No recitamos IPs. La guía permite una sola instancia; separamos para aislar datos, microservicios y BFF." data-hint="JPA es acceso a base desde Java. NIC-01 no muestra las tres instancias: solo la de datos. NIC-05 sí muestra 8080, 8081 y 8082 escuchando. Señala BFF, después MS. No inventes un diagrama de las tres EC2 si no está en lámina." data-notes="En EC2 se levantaron tres capas, no una sola. El BFF está en 8080. Ahí llega el Gateway. El BFF es Resource Server y no tiene JPA: no escribe base. A la derecha, los microservicios: solicitudes en 8081 y catálogo en 8082. Ellos sí persisten. El Gateway apunta al 8080, no al 8081. Si alguien llama al 8081 desde Internet, no debería entrar: eso lo vemos en red. No recitamos IPs. La guía permite una sola instancia; separamos para aislar datos, microservicios y BFF.">
+        <section class="slide slide-lift slide-deploy" data-section="Despliegue" data-who="Nico" data-time="35 s" data-say="En EC2 se levantaron tres capas, no una sola. El BFF está en 8080. Ahí llega el Gateway. El BFF es Resource Server y no tiene JPA: no escribe base. A la derecha, los microservicios: solicitudes en 8081 y catálogo en 8082. Ellos sí persisten. El Gateway apunta al 8080, no al 8081. Si alguien llama al 8081 desde Internet, no debería entrar: eso lo vemos en red. No recitamos IPs. La guía permite una sola instancia; separamos para aislar datos, microservicios y BFF." data-hint="JPA es acceso a base desde Java. NIC-01 no muestra las tres instancias: solo la de datos. NIC-05 sí muestra 8080, 8081 y 8082 escuchando. Señala BFF, después MS. No inventes un diagrama de las tres EC2 si no está en lámina." data-notes="En EC2 se levantaron tres capas, no una sola. El BFF está en 8080. Ahí llega el Gateway. El BFF es Resource Server y no tiene JPA: no escribe base. A la derecha, los microservicios: solicitudes en 8081 y catálogo en 8082. Ellos sí persisten. El Gateway apunta al 8080, no al 8081. Si alguien llama al 8081 desde Internet, no debería entrar: eso lo vemos en red. No recitamos IPs. La guía permite una sola instancia; separamos para aislar datos, microservicios y BFF.">
           <div class="brand-bar">
             <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
             <div class="meta">05 · Despliegue <small>Nico</small></div>
@@ -534,16 +560,19 @@
               <p class="lede anim d2">El BFF no tiene base de datos. Orquesta :8081 y :8082. La base no es pública.</p>
               <div class="stack anim d2">
                 <article class="stack-row">
-                  <span class="lane">Internet</span>
-                  <div><strong>BFF :8080</strong><p>Resource Server · sin JPA</p></div>
+                  <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                  <div><span class="lane">Internet</span><strong>BFF :8080</strong><p>Resource Server · sin JPA</p></div>
+                  <i class="pulse-dot" aria-hidden="true"></i>
                 </article>
                 <article class="stack-row">
-                  <span class="lane">Privado</span>
-                  <div><strong>MS :8081 / :8082</strong><p>solicitudes y catálogo</p></div>
+                  <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-server"></use></svg></span>
+                  <div><span class="lane">Privado</span><strong>MS :8081 / :8082</strong><p>solicitudes y catálogo</p></div>
+                  <i class="pulse-dot is-quiet" aria-hidden="true"></i>
                 </article>
                 <article class="stack-row">
-                  <span class="lane">Datos</span>
-                  <div><strong>PostgreSQL 16</strong><p>5432 solo desde el SG de los MS</p></div>
+                  <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-db"></use></svg></span>
+                  <div><span class="lane">Datos</span><strong>PostgreSQL 16</strong><p>5432 solo desde el SG de los MS</p></div>
+                  <i class="pulse-dot is-locked" aria-hidden="true"></i>
                 </article>
               </div>
             </div>
@@ -576,7 +605,7 @@
           </div>
         </section>
 
-        <section class="slide" data-section="Datos" data-who="Nico" data-time="35 s" data-say="La persistencia es PostgreSQL 16, en Docker, dentro de EC2. La guía lo permite; no usamos RDS. Hay dos bases: solicitudes y catálogo, porque son dos dominios. Cambiar una prioridad del catálogo no se mezcla con cambiar el estado de un ticket. El BFF no escribe en ninguna de las dos. A la derecha ya se ve el funcionamiento. Skarlett consultó de nuevo y los folios 0001 y 0002 siguen en CREADA. CREADA es el estado inicial: el ticket nació y todavía nadie lo tomó. Si se apagara el front, esos registros seguirían en Postgres." data-hint="Folio: identificador visible. Docker versus RDS: misma persistencia, más simple en Learner Lab. La captura de UI es de Skarlett; Nico habla la base. Un segundo en Docker, un segundo en los folios." data-notes="La persistencia es PostgreSQL 16, en Docker, dentro de EC2. La guía lo permite; no usamos RDS. Hay dos bases: solicitudes y catálogo, porque son dos dominios. Cambiar una prioridad del catálogo no se mezcla con cambiar el estado de un ticket. El BFF no escribe en ninguna de las dos. A la derecha ya se ve el funcionamiento. Skarlett consultó de nuevo y los folios 0001 y 0002 siguen en CREADA. CREADA es el estado inicial: el ticket nació y todavía nadie lo tomó. Si se apagara el front, esos registros seguirían en Postgres.">
+        <section class="slide slide-lift" data-section="Datos" data-who="Nico" data-time="35 s" data-say="La persistencia es PostgreSQL 16, en Docker, dentro de EC2. La guía lo permite; no usamos RDS. Hay dos bases: solicitudes y catálogo, porque son dos dominios. Cambiar una prioridad del catálogo no se mezcla con cambiar el estado de un ticket. El BFF no escribe en ninguna de las dos. A la derecha ya se ve el funcionamiento. Skarlett consultó de nuevo y los folios 0001 y 0002 siguen en CREADA. CREADA es el estado inicial: el ticket nació y todavía nadie lo tomó. Si se apagara el front, esos registros seguirían en Postgres." data-hint="Folio: identificador visible. Docker versus RDS: misma persistencia, más simple en Learner Lab. La captura de UI es de Skarlett; Nico habla la base. Un segundo en Docker, un segundo en los folios." data-notes="La persistencia es PostgreSQL 16, en Docker, dentro de EC2. La guía lo permite; no usamos RDS. Hay dos bases: solicitudes y catálogo, porque son dos dominios. Cambiar una prioridad del catálogo no se mezcla con cambiar el estado de un ticket. El BFF no escribe en ninguna de las dos. A la derecha ya se ve el funcionamiento. Skarlett consultó de nuevo y los folios 0001 y 0002 siguen en CREADA. CREADA es el estado inicial: el ticket nació y todavía nadie lo tomó. Si se apagara el front, esos registros seguirían en Postgres.">
           <div class="brand-bar">
             <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
             <div class="meta">05 · Datos <small>Nico</small></div>
@@ -584,6 +613,36 @@
           <div class="lead">
             <p class="kicker">Persistencia</p>
             <h2 class="anim d1">PostgreSQL 16 en Docker. El BFF no escribe.</h2>
+          </div>
+          <div class="signal signal-quad anim d2">
+            <article class="signal-step">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-db"></use></svg></span>
+              <div>
+                <strong>solicitudes</strong>
+                <em>Un dominio, una base</em>
+              </div>
+            </article>
+            <article class="signal-step">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div>
+                <strong>catálogo</strong>
+                <em>No se mezcla con el ticket</em>
+              </div>
+            </article>
+            <article class="signal-step">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-ban"></use></svg></span>
+              <div>
+                <strong>BFF sin JPA</strong>
+                <em>Orquesta. No persiste.</em>
+              </div>
+            </article>
+            <article class="signal-step is-ok">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <div>
+                <strong>Folios vivos</strong>
+                <em class="folios"><b>0001</b> CREADA <b>0002</b> CREADA</em>
+              </div>
+            </article>
           </div>
           <div class="shot-pair">
             <figure class="shot anim d2">
@@ -613,7 +672,7 @@
           </div>
         </section>
 
-        <section class="slide" data-section="Red" data-who="Nico" data-time="35 s" data-say="Se cerró la red. Hay que separar dos pruebas, porque las dos se piden. Primera: desde Internet, el puerto 8081 da timeout. La petición ni entra a solicitudes. Segunda: el puerto 5432 de Postgres solo acepta tráfico del security group de los microservicios. El security group es el firewall de la instancia. 401 es la aplicación diciendo no sé quién eres. Timeout es la red diciendo este puerto no es público. No es lo mismo. El BFF recibe al Gateway en 8080; los microservicios y la base no están abiertos a Internet." data-hint="0.0.0.0/0 significaría abierto a Internet; MS y base no lo están. NIC-09 tiene SG de BFF, MS y DB. En lámina está el de la base. Si preguntan por el BFF: recibe al Gateway, no a cualquier cliente en 8081." data-notes="Se cerró la red. Hay que separar dos pruebas, porque las dos se piden. Primera: desde Internet, el puerto 8081 da timeout. La petición ni entra a solicitudes. Segunda: el puerto 5432 de Postgres solo acepta tráfico del security group de los microservicios. El security group es el firewall de la instancia. 401 es la aplicación diciendo no sé quién eres. Timeout es la red diciendo este puerto no es público. No es lo mismo. El BFF recibe al Gateway en 8080; los microservicios y la base no están abiertos a Internet.">
+        <section class="slide slide-lift" data-section="Red" data-who="Nico" data-time="35 s" data-say="Se cerró la red. Hay que separar dos pruebas, porque las dos se piden. Primera: desde Internet, el puerto 8081 da timeout. La petición ni entra a solicitudes. Segunda: el puerto 5432 de Postgres solo acepta tráfico del security group de los microservicios. El security group es el firewall de la instancia. 401 es la aplicación diciendo no sé quién eres. Timeout es la red diciendo este puerto no es público. No es lo mismo. El BFF recibe al Gateway en 8080; los microservicios y la base no están abiertos a Internet." data-hint="0.0.0.0/0 significaría abierto a Internet; MS y base no lo están. NIC-09 tiene SG de BFF, MS y DB. En lámina está el de la base. Si preguntan por el BFF: recibe al Gateway, no a cualquier cliente en 8081." data-notes="Se cerró la red. Hay que separar dos pruebas, porque las dos se piden. Primera: desde Internet, el puerto 8081 da timeout. La petición ni entra a solicitudes. Segunda: el puerto 5432 de Postgres solo acepta tráfico del security group de los microservicios. El security group es el firewall de la instancia. 401 es la aplicación diciendo no sé quién eres. Timeout es la red diciendo este puerto no es público. No es lo mismo. El BFF recibe al Gateway en 8080; los microservicios y la base no están abiertos a Internet.">
           <div class="brand-bar">
             <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
             <div class="meta">05 · Red <small>Nico</small></div>
@@ -621,6 +680,31 @@
           <div class="lead">
             <p class="kicker">Seguridad de red</p>
             <h2 class="anim d1">Los microservicios no son públicos.</h2>
+          </div>
+          <div class="signal anim d2">
+            <article class="signal-step is-stop">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <div>
+                <strong>Timeout :8081</strong>
+                <em>Desde Internet la petición no entra</em>
+              </div>
+            </article>
+            <span class="signal-link is-halt" aria-hidden="true"></span>
+            <article class="signal-step">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+              <div>
+                <strong>5432 cerrado</strong>
+                <em>Solo el security group de los MS</em>
+              </div>
+            </article>
+            <span class="signal-link" aria-hidden="true"></span>
+            <article class="signal-step is-ok">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-ban"></use></svg></span>
+              <div>
+                <strong>401 y timeout</strong>
+                <em>401 es la app. Timeout es la red.</em>
+              </div>
+            </article>
           </div>
           <div class="shot-pair">
             <figure class="shot anim d2">
@@ -650,7 +734,7 @@
           </div>
         </section>
 
-        <section class="slide" data-section="Aplicación" data-who="Skarlett" data-time="45 s" data-say="Así se ve funcionando. Ari deja el login de la izquierda: no es un usuario que hayamos inventado en React. MSAL abre Entra y la persona entra con la cuenta del tenant. Cuando vuelve, React ya tiene nombre, rol y el botón Cerrar sesión. A la derecha está el cliente. Solo ve Mis solicitudes. Puede crear y consultar las suyas. No ve la bandeja general ni el catálogo. Un mismo login, tres experiencias. El operador vería la cola y los estados. El administrador vería eso más el catálogo. El menú se arma con el rol que viene en el token, no con un dato que escriba el front." data-hint="SKA-UI02 es el formulario de alta, pero es demo local sin Entra: no la pongas. Acá se usa ska-cliente, ya autenticado. Si te aceleras, para en el login y después en «solo ve Mis solicitudes»." data-notes="Así se ve funcionando. Ari deja el login de la izquierda: no es un usuario que hayamos inventado en React. MSAL abre Entra y la persona entra con la cuenta del tenant. Cuando vuelve, React ya tiene nombre, rol y el botón Cerrar sesión. A la derecha está el cliente. Solo ve Mis solicitudes. Puede crear y consultar las suyas. No ve la bandeja general ni el catálogo. Un mismo login, tres experiencias. El operador vería la cola y los estados. El administrador vería eso más el catálogo. El menú se arma con el rol que viene en el token, no con un dato que escriba el front.">
+        <section class="slide slide-lift" data-section="Aplicación" data-who="Skarlett" data-time="45 s" data-say="Así se ve funcionando. Ari deja el login de la izquierda: no es un usuario que hayamos inventado en React. MSAL abre Entra y la persona entra con la cuenta del tenant. Cuando vuelve, React ya tiene nombre, rol y el botón Cerrar sesión. A la derecha está el cliente. Solo ve Mis solicitudes. Puede crear y consultar las suyas. No ve la bandeja general ni el catálogo. Un mismo login, tres experiencias. El operador vería la cola y los estados. El administrador vería eso más el catálogo. El menú se arma con el rol que viene en el token, no con un dato que escriba el front." data-hint="SKA-UI02 es el formulario de alta, pero es demo local sin Entra: no la pongas. Acá se usa ska-cliente, ya autenticado. Si te aceleras, para en el login y después en «solo ve Mis solicitudes»." data-notes="Así se ve funcionando. Ari deja el login de la izquierda: no es un usuario que hayamos inventado en React. MSAL abre Entra y la persona entra con la cuenta del tenant. Cuando vuelve, React ya tiene nombre, rol y el botón Cerrar sesión. A la derecha está el cliente. Solo ve Mis solicitudes. Puede crear y consultar las suyas. No ve la bandeja general ni el catálogo. Un mismo login, tres experiencias. El operador vería la cola y los estados. El administrador vería eso más el catálogo. El menú se arma con el rol que viene en el token, no con un dato que escriba el front.">
           <div class="deco deco-side" aria-hidden="true"><img src="img/corporativas/mesatech-tres-roles.png" alt="" /></div>
           <div class="brand-bar">
             <div class="wordmark"><img src="img/marca/logo.png" alt="" /> MESATECH <span>CLOUD</span></div>
@@ -659,7 +743,33 @@
           <div class="lead">
             <p class="kicker">Aplicación</p>
             <h2 class="anim d1">Un login. Tres experiencias.</h2>
-            <p class="lede anim d2">Un mismo Entra ID. Cliente, operador y administrador ven pantallas distintas.</p>
+          </div>
+          <div class="roles-board anim d2">
+            <article class="role-live is-on">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div>
+                <strong>Cliente</strong>
+                <em>Crea y ve solo las suyas</em>
+              </div>
+            </article>
+            <article class="role-live">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
+              <div>
+                <strong>Operador</strong>
+                <em>Cola y estados</em>
+              </div>
+            </article>
+            <article class="role-live">
+              <span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <div>
+                <strong>Administrador</strong>
+                <em>Bandeja y catálogo</em>
+              </div>
+            </article>
+            <div class="token-track" aria-hidden="true">
+              <span>El menú sale del rol que viaja en el token</span>
+              <i></i>
+            </div>
           </div>
           <div class="shot-pair">
             <figure class="shot anim d2">

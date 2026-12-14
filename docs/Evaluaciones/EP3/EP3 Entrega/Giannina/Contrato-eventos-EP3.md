@@ -111,6 +111,8 @@ Ubicación: [`contratos-json/`](contratos-json/).
 | `*-valido.json` | Caso que pasa validación y dispara regla de negocio |
 | `*-invalido.json` | JSON sintácticamente válido; rompe una regla del §2 |
 
+Los seis `eventId` cumplen el regex UUID v4 del §1. El archivo inválido se rechaza solo por la regla del §2 (`prioridadNivel` 9, `estadoNuevo` `FINALIZADA`, `nombreNuevo` vacío). Si el `eventId` también fuera inválido, la prueba de la pauta no mostraría el campo de negocio.
+
 **Keys sugeridas al publicar en prueba:**
 
 | Archivo | Kafka key |
@@ -138,3 +140,15 @@ Ubicación: [`contratos-json/`](contratos-json/).
 | Giannina | Redacción contrato + JSON | 2026-11-24 |
 | Nicolás | Productor/consumer prioridad | pendiente review |
 | Skarlett | Productor/listeners solicitud | pendiente review |
+
+---
+
+## 7. Implementación Java (metodología lab, nombres dominio)
+
+| Contrato §2.3 | Código Nico (`ms-catalogo`) |
+| --- | --- |
+| JSON del contrato | `record PrioridadRenombradaDTO` en package `dto` |
+| Consumer Kafka | `CatalogoConsumer` en package `consumer` |
+| Regla + persistencia | `CatalogoPrioridadService` → `auditoria_prioridad` |
+
+Mismo patrón que `VentaConsumer` / `VentaService` del laboratorio; nombres alineados al **catálogo** y a esta rúbrica.

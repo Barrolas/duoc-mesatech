@@ -1,0 +1,67 @@
+START_UTC=2026-11-30T02:31:42Z label=conc1
+===== POLL 1 2026-11-30T02:31:42Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          27              53              26              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          39              73              34              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              -               -               -
+2026-11-30T02:31:42Z SUM_LAG_CREADA=90 LOG_END_CREADA=184
+===== POLL 2 2026-11-30T02:31:46Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          27              53              26              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          39              73              34              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              -               -               -
+2026-11-30T02:31:46Z SUM_LAG_CREADA=90 LOG_END_CREADA=184
+===== POLL 3 2026-11-30T02:31:49Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          27              53              26              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          39              73              34              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              -               -               -
+2026-11-30T02:31:49Z SUM_LAG_CREADA=90 LOG_END_CREADA=184
+===== POLL 4 2026-11-30T02:31:52Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          27              53              26              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          39              73              34              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              -               -               -
+2026-11-30T02:31:52Z SUM_LAG_CREADA=90 LOG_END_CREADA=184
+===== POLL 5 2026-11-30T02:31:55Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          27              53              26              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          39              73              34              -               -               -
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              -               -               -
+2026-11-30T02:31:55Z SUM_LAG_CREADA=90 LOG_END_CREADA=184
+===== POLL 6 2026-11-30T02:31:59Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               consumer-mesatech-solicitudes-kafka-1-6b9fed57-c486-4f69-abe0-3132efb1fd92 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               consumer-mesatech-solicitudes-kafka-1-6b9fed57-c486-4f69-abe0-3132efb1fd92 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.estado 2          -               0               -               consumer-mesatech-solicitudes-kafka-1-6b9fed57-c486-4f69-abe0-3132efb1fd92 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          53              53              0               consumer-mesatech-solicitudes-kafka-2-6e50f308-e2a5-49ad-8f4e-2727a41440e5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          65              73              8               consumer-mesatech-solicitudes-kafka-2-6e50f308-e2a5-49ad-8f4e-2727a41440e5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          28              58              30              consumer-mesatech-solicitudes-kafka-2-6e50f308-e2a5-49ad-8f4e-2727a41440e5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+2026-11-30T02:31:59Z SUM_LAG_CREADA=38 LOG_END_CREADA=184
+===== POLL 7 2026-11-30T02:32:02Z =====
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               consumer-mesatech-solicitudes-kafka-1-6b9fed57-c486-4f69-abe0-3132efb1fd92 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               consumer-mesatech-solicitudes-kafka-1-6b9fed57-c486-4f69-abe0-3132efb1fd92 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.estado 2          -               0               -               consumer-mesatech-solicitudes-kafka-1-6b9fed57-c486-4f69-abe0-3132efb1fd92 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          53              53              0               consumer-mesatech-solicitudes-kafka-2-6e50f308-e2a5-49ad-8f4e-2727a41440e5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          73              73              0               consumer-mesatech-solicitudes-kafka-2-6e50f308-e2a5-49ad-8f4e-2727a41440e5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          58              58              0               consumer-mesatech-solicitudes-kafka-2-6e50f308-e2a5-49ad-8f4e-2727a41440e5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+2026-11-30T02:32:02Z SUM_LAG_CREADA=0 LOG_END_CREADA=184
+LAG_ZERO elapsed_ms=22187 polls=7

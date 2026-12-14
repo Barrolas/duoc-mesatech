@@ -1,0 +1,5 @@
+﻿
+=== NIC3 evidencias automatizadas ms-catalogo ===
+Fecha: 2026-12-02T00:16:53.0726912-03:00
+
+--- Maven test (JUnit + Cucumber Gherkin NIC3) ---

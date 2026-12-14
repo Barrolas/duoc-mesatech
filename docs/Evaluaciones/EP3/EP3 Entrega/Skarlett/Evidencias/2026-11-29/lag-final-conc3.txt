@@ -1,0 +1,8 @@
+
+GROUP                      TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                HOST            CLIENT-ID
+mesatech-solicitudes-kafka mesatech.solicitud.estado 0          2               2               0               consumer-mesatech-solicitudes-kafka-1-e07c6365-dc62-41a7-b78f-6b50414c40c0 /172.31.23.125  consumer-mesatech-solicitudes-kafka-1
+mesatech-solicitudes-kafka mesatech.solicitud.creada 0          58              58              0               consumer-mesatech-solicitudes-kafka-4-de9a27b0-44b2-4b0d-a40b-00e4ce369ce6 /172.31.23.125  consumer-mesatech-solicitudes-kafka-4
+mesatech-solicitudes-kafka mesatech.solicitud.creada 1          73              73              0               consumer-mesatech-solicitudes-kafka-5-1960731a-d92f-47a8-ac94-3e60f209d4a5 /172.31.23.125  consumer-mesatech-solicitudes-kafka-5
+mesatech-solicitudes-kafka mesatech.solicitud.estado 1          2               2               0               consumer-mesatech-solicitudes-kafka-2-f453f5d8-0efb-4b69-a24f-f4237a992927 /172.31.23.125  consumer-mesatech-solicitudes-kafka-2
+mesatech-solicitudes-kafka mesatech.solicitud.creada 2          53              53              0               consumer-mesatech-solicitudes-kafka-6-bb3327a9-0068-4136-93ed-8e92a795540d /172.31.23.125  consumer-mesatech-solicitudes-kafka-6
+mesatech-solicitudes-kafka mesatech.solicitud.estado 2          -               0               -               consumer-mesatech-solicitudes-kafka-3-76bdae99-130b-48e1-98e7-03c6ff2e5be7 /172.31.23.125  consumer-mesatech-solicitudes-kafka-3

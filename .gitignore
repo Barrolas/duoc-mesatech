@@ -4,6 +4,7 @@ _refs/
 # Node
 frontend/node_modules/
 frontend/build/
+infra/nic3-capturas/node_modules/
 
 # Maven
 **/target/
@@ -17,9 +18,11 @@ frontend/.env
 frontend/.env.local
 infra/ec2/ms-catalogo.env
 infra/ec2/ms-solicitudes.env
+infra/ec2/bff.env
 **/application-local.properties
 infra/ec2/ms-catalogo.env
 infra/ec2/ms-solicitudes.env
+infra/ec2/bff.env
 
 # Claves de EC2 / SSH (nunca versionar)
 *.pem
@@ -36,6 +39,15 @@ infra/ec2/ms-solicitudes.env
 # Excepción: láminas del deck EP2 (sí se versionan)
 !entregables/presentacion-ep2/img/capturas/
 !entregables/presentacion-ep2/img/capturas/**
+# Excepción: evidencias EP3 de Skarlett (29-nov-2026)
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-11-29/capturas/
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-11-29/capturas/**
+# Excepción: evidencias EP3 de Skarlett (2-dic-2026)
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-12-02/capturas/
+!docs/Evaluaciones/EP3/EP3 Entrega/Skarlett/Evidencias/2026-12-02/capturas/**
+# Excepción: capturas que muestra el deck EP3
+!docs/Evaluaciones/EP3/EP3 Entrega/02-Presentacion/img/capturas/
+!docs/Evaluaciones/EP3/EP3 Entrega/02-Presentacion/img/capturas/**
 __pycache__/
 _draw_arquitectura.py
 
